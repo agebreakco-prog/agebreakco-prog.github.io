@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agebreakco-prog.github.io/sitemap.xml
