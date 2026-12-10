@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designer &amp; Developer Portfolio | Folio</title>
+  <meta name="description" content="Mia Lane - product designer and front-end developer portfolio.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Mia Lane</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Case study</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-dark rounded-pill" href="contact.html">Hire me <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero-folio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="d-inline-flex align-items-center gap-2 badge-available"><span class="pulse-dot" aria-hidden="true"></span> Available for new projects from January</p>
+            <h1 class="display-2 fw-bold lh-1 mb-4">Hi, I'm Mia.<br>I design <span class="hl">calm, useful</span> digital products.</h1>
+            <p class="lead text-body-secondary mb-4">Independent product designer and front-end developer. Eight years helping startups and small brands launch apps, shops and identities.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary btn-lg rounded-pill" href="#work">View my work</a>
+              <a class="btn btn-outline-dark btn-lg rounded-pill" href="resume.html"><i class="bi bi-file-earmark-person me-1" aria-hidden="true"></i> Resume</a>
+            </div>
+          </div>
+          <div class="col-lg-5"><img class="img-fluid-svg portrait" src="assets/img/portrait.svg" width="560" height="640" alt="Illustrated portrait of Mia Lane"></div>
+        </div>
+        <div class="row g-4 mt-5 text-center stats-row">
+          <div class="col-4"><p class="display-6 fw-bold mb-0">8+</p><p class="small text-body-secondary mb-0">years experience</p></div>
+          <div class="col-4"><p class="display-6 fw-bold mb-0">60</p><p class="small text-body-secondary mb-0">projects shipped</p></div>
+          <div class="col-4"><p class="display-6 fw-bold mb-0">34</p><p class="small text-body-secondary mb-0">happy clients</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><p class="eyebrow">Selected work</p><h2 class="display-6 fw-bold mb-0" id="workTitle">Recent projects</h2></div>
+          <div class="btn-group filter-group" role="group" aria-label="Filter projects">
+            <button class="btn btn-outline-dark active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="btn btn-outline-dark" type="button" data-filter="app" aria-pressed="false">Apps</button>
+            <button class="btn btn-outline-dark" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="btn btn-outline-dark" type="button" data-filter="brand" aria-pressed="false">Brand</button>
+          </div>
+        </div>
+        <div class="row g-4" id="projectGrid">
+          <div class="col-md-6 col-lg-4 project-item" data-category="app">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-1.svg" width="800" height="600" class="img-fluid-svg" alt="Tidepool banking app preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Tidepool banking app</h3><p class="small text-body-secondary mb-0">Mobile app, UX research</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-category="web">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-2.svg" width="800" height="600" class="img-fluid-svg" alt="Kiln ceramics shop preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Kiln ceramics shop</h3><p class="small text-body-secondary mb-0">E-commerce website</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-category="brand">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-3.svg" width="800" height="600" class="img-fluid-svg" alt="Northstar brand identity preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Northstar brand identity</h3><p class="small text-body-secondary mb-0">Logo and identity system</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-category="web">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-4.svg" width="800" height="600" class="img-fluid-svg" alt="Ledger SaaS dashboard preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Ledger SaaS dashboard</h3><p class="small text-body-secondary mb-0">Product design, design system</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-category="app">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-5.svg" width="800" height="600" class="img-fluid-svg" alt="Bloom habit tracker preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Bloom habit tracker</h3><p class="small text-body-secondary mb-0">iOS app, illustration</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-category="brand">
+            <a class="project-card d-block text-decoration-none" href="project.html">
+              <div class="project-thumb"><img src="assets/img/project-6.svg" width="800" height="600" class="img-fluid-svg" alt="Atlas travel magazine preview"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div><h3 class="h5 mb-0 text-body">Atlas travel magazine</h3><p class="small text-body-secondary mb-0">Editorial and print</p></div>
+                <span class="project-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-body-tertiary" aria-labelledby="servTitle">
+      <div class="container">
+        <p class="eyebrow">Services</p>
+        <h2 class="display-6 fw-bold mb-5" id="servTitle">How I can help</h2>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="service h-100"><span class="icon-box mb-3"><i class="bi bi-vector-pen" aria-hidden="true"></i></span><h3 class="h5">Product design</h3><p class="text-body-secondary mb-0">End-to-end UX and UI for web and mobile apps, from research to polished screens.</p></div></div>
+          <div class="col-md-4"><div class="service h-100"><span class="icon-box mb-3"><i class="bi bi-code-slash" aria-hidden="true"></i></span><h3 class="h5">Front-end development</h3><p class="text-body-secondary mb-0">Accessible, fast HTML, CSS and JavaScript that matches the design pixel for pixel.</p></div></div>
+          <div class="col-md-4"><div class="service h-100"><span class="icon-box mb-3"><i class="bi bi-palette" aria-hidden="true"></i></span><h3 class="h5">Brand identity</h3><p class="text-body-secondary mb-0">Logos, color systems and guidelines that make small brands look established.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="quoteTitle">
+      <div class="container">
+        <h2 class="visually-hidden" id="quoteTitle">Client testimonials</h2>
+        <div id="quotes" class="carousel slide" data-bs-ride="false">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <figure class="text-center mx-auto mb-0" style="max-width: 720px;">
+                <blockquote class="quote"><p>"Mia turned a messy brief into a clean product our users love. Fast, thoughtful and easy to work with."</p></blockquote>
+                <figcaption class="d-inline-flex align-items-center gap-3 mt-3"><img src="assets/img/client-1.svg" width="56" height="56" class="rounded-circle" alt="Portrait of Daniel Kurg"><span class="text-start"><strong class="d-block">Daniel Kurg</strong><span class="small text-body-secondary">Founder, Tidepool</span></span></figcaption>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="text-center mx-auto mb-0" style="max-width: 720px;">
+                <blockquote class="quote"><p>"Our online sales doubled after the redesign. She understood our craft better than we did."</p></blockquote>
+                <figcaption class="d-inline-flex align-items-center gap-3 mt-3"><img src="assets/img/client-2.svg" width="56" height="56" class="rounded-circle" alt="Portrait of Sara Rebane"><span class="text-start"><strong class="d-block">Sara Rebane</strong><span class="small text-body-secondary">Owner, Kiln Ceramics</span></span></figcaption>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="text-center mx-auto mb-0" style="max-width: 720px;">
+                <blockquote class="quote"><p>"Clear process, great communication and a design system our developers actually use."</p></blockquote>
+                <figcaption class="d-inline-flex align-items-center gap-3 mt-3"><img src="assets/img/client-3.svg" width="56" height="56" class="rounded-circle" alt="Portrait of Peeter Vaher"><span class="text-start"><strong class="d-block">Peeter Vaher</strong><span class="small text-body-secondary">CTO, Ledger</span></span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center gap-2 mt-4">
+            <button class="btn btn-outline-dark rounded-circle carousel-btn" type="button" data-bs-target="#quotes" data-bs-slide="prev" aria-label="Previous testimonial"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button class="btn btn-outline-dark rounded-circle carousel-btn" type="button" data-bs-target="#quotes" data-bs-slide="next" aria-label="Next testimonial"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <div class="cta-folio rounded-5 p-5 text-center">
+          <h2 class="display-5 fw-bold text-white">Have a project in mind?</h2>
+          <p class="lead text-white-75 mb-4">Tell me about it. I reply within one working day.</p>
+          <a class="btn btn-light btn-lg rounded-pill" href="contact.html">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="py-5 border-top">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <p class="mb-0 small text-body-secondary">&copy; <span data-year>2026</span> Mia Lane. Designed and built with care.</p>
+      <ul class="list-inline mb-0 social">
+        <li class="list-inline-item"><a href="#" aria-label="Dribbble"><i class="bi bi-dribbble" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="Behance"><i class="bi bi-behance" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

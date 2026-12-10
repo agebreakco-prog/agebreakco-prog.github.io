@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Folio</title>
+  <meta name="description" content="Contact Mia Lane about a new project.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Mia Lane</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Case study</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-dark rounded-pill" href="contact.html">Hire me <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p class="eyebrow">Contact</p>
+          <h1 class="display-5 fw-bold">Let's build something good together.</h1>
+          <p class="lead text-body-secondary">Share a few details about your project and timeline. No commitment needed.</p>
+          <ul class="list-unstyled mt-4 contact-list">
+            <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hello@mialane.example">hello@mialane.example</a></li>
+            <li><i class="bi bi-calendar-event" aria-hidden="true"></i><a href="#">Book a 20-minute intro call</a></li>
+            <li><i class="bi bi-clock" aria-hidden="true"></i><span>Replies within 1 working day</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <form class="contact-form p-4 p-md-5 rounded-4 needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="fName">Your name</label><input class="form-control" id="fName" type="text" autocomplete="name" required><div class="invalid-feedback">Please add your name.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="fEmail">Email</label><input class="form-control" id="fEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Please add a valid email.</div></div>
+              <div class="col-12">
+                <fieldset><legend class="form-label fs-6">I need help with</legend>
+                  <div class="d-flex flex-wrap gap-2 chip-group">
+                    <input class="btn-check" type="checkbox" id="nApp"><label class="btn btn-outline-dark rounded-pill btn-sm" for="nApp">App design</label>
+                    <input class="btn-check" type="checkbox" id="nWeb"><label class="btn btn-outline-dark rounded-pill btn-sm" for="nWeb">Website</label>
+                    <input class="btn-check" type="checkbox" id="nBrand"><label class="btn btn-outline-dark rounded-pill btn-sm" for="nBrand">Branding</label>
+                    <input class="btn-check" type="checkbox" id="nDev"><label class="btn btn-outline-dark rounded-pill btn-sm" for="nDev">Front-end build</label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-sm-6"><label class="form-label" for="fBudget">Budget</label><select class="form-select" id="fBudget"><option>Under 5k</option><option>5k - 15k</option><option>15k - 40k</option><option>40k+</option></select></div>
+              <div class="col-sm-6"><label class="form-label" for="fStart">Ideal start</label><input class="form-control" id="fStart" type="month"></div>
+              <div class="col-12"><label class="form-label" for="fMsg">Project details</label><textarea class="form-control" id="fMsg" rows="5" required></textarea><div class="invalid-feedback">Tell me a little about the project.</div></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg rounded-pill" type="submit">Send message <i class="bi bi-send ms-1" aria-hidden="true"></i></button></div>
+              <div class="col-12"><div class="alert alert-success d-none form-success mb-0" tabindex="-1" role="status">Thank you! I'll get back to you within one working day.</div></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="py-5 border-top">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <p class="mb-0 small text-body-secondary">&copy; <span data-year>2026</span> Mia Lane. Designed and built with care.</p>
+      <ul class="list-inline mb-0 social">
+        <li class="list-inline-item"><a href="#" aria-label="Dribbble"><i class="bi bi-dribbble" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li class="list-inline-item"><a href="#" aria-label="Behance"><i class="bi bi-behance" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
