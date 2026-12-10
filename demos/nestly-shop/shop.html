@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Nestly</title>
+  <meta name="description" content="Browse all Nestly products with filters and sorting.">
+  <meta name="theme-color" content="#be185d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+<div class="announce text-center small py-2">Free shipping on orders over &euro;50 &middot; 30-day returns</div>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Nestly</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html#new">New in</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Bestsellers</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-1">
+            <button class="btn btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar" aria-expanded="false" aria-controls="searchBar" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <a class="btn btn-icon" href="checkout.html" aria-label="Account"><i class="bi bi-person" aria-hidden="true"></i></a>
+            <a class="btn btn-icon position-relative" href="cart.html" aria-label="Cart, 3 items"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" data-cart-count>3</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="collapse border-bottom" id="searchBar">
+    <div class="container py-3">
+      <form class="d-flex gap-2" role="search" action="shop.html"><label class="visually-hidden" for="siteSearch">Search products</label><input class="form-control form-control-lg" id="siteSearch" type="search" placeholder="Search mugs, candles, lamps..."><button class="btn btn-primary" type="submit">Search</button></form>
+    </div>
+  </div>
+  <main id="main" class="py-5">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Shop</li></ol></nav>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" id="new">
+        <div><h1 class="display-6 fw-bold mb-1">All products</h1><p class="text-body-secondary mb-0" aria-live="polite"><span id="resultCount">8</span> products</p></div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters"><i class="bi bi-sliders me-1" aria-hidden="true"></i> Filters</button>
+          <label class="visually-hidden" for="sortBy">Sort by</label>
+          <select class="form-select" id="sortBy"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        </div>
+      </div>
+      <div class="row g-4">
+        <aside class="col-lg-3">
+          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filters" aria-labelledby="filtersLabel">
+            <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="filtersLabel">Filters</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Close"></button></div>
+            <div class="offcanvas-body d-block filter-panel">
+              <h2 class="h6 fw-bold">Category</h2>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Kitchen" id="cat0" data-cat-filter><label class="form-check-label" for="cat0">Kitchen</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Living" id="cat1" data-cat-filter><label class="form-check-label" for="cat1">Living</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Decor" id="cat2" data-cat-filter><label class="form-check-label" for="cat2">Decor</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Lighting" id="cat3" data-cat-filter><label class="form-check-label" for="cat3">Lighting</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Accessories" id="cat4" data-cat-filter><label class="form-check-label" for="cat4">Accessories</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" value="Stationery" id="cat5" data-cat-filter><label class="form-check-label" for="cat5">Stationery</label></div>
+              <h2 class="h6 fw-bold mt-4"><label for="priceMax">Max price</label>: &euro;<output id="priceOut">60</output></h2>
+              <input class="form-range" type="range" id="priceMax" min="10" max="60" step="1" value="60">
+              <h2 class="h6 fw-bold mt-4">Colour</h2>
+              <div class="d-flex flex-wrap gap-2 swatches">
+                <input class="btn-check" type="checkbox" id="swPink"><label class="swatch" for="swPink" style="--sw:#f4a6b7"><span class="visually-hidden">Pink</span></label>
+                <input class="btn-check" type="checkbox" id="swBlue"><label class="swatch" for="swBlue" style="--sw:#a9c6e8"><span class="visually-hidden">Blue</span></label>
+                <input class="btn-check" type="checkbox" id="swSage"><label class="swatch" for="swSage" style="--sw:#9fd0b5"><span class="visually-hidden">Sage</span></label>
+                <input class="btn-check" type="checkbox" id="swSand"><label class="swatch" for="swSand" style="--sw:#e8c39e"><span class="visually-hidden">Sand</span></label>
+                <input class="btn-check" type="checkbox" id="swLilac"><label class="swatch" for="swLilac" style="--sw:#c7b2e6"><span class="visually-hidden">Lilac</span></label>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <div class="col-lg-9">
+          <div class="row g-3 g-md-4" id="productGrid">
+            <div class="col-6 col-md-4 product-col" data-category="Kitchen" data-price="18">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  <span class="badge product-badge badge-new">New</span>
+                  <a href="product.html"><img src="assets/img/product-mug.svg" width="600" height="600" class="img-fluid-svg" alt="Cloud ceramic mug"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Cloud ceramic mug to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Kitchen</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Cloud ceramic mug</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.8 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(126)</span></div>
+                  <p class="fw-bold mb-0">&euro;18</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Living" data-price="34">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  <span class="badge product-badge badge-sale">Sale</span>
+                  <a href="product.html"><img src="assets/img/product-pillow.svg" width="600" height="600" class="img-fluid-svg" alt="Linen throw pillow"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Linen throw pillow to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Living</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Linen throw pillow</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.6 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(88)</span></div>
+                  <p class="fw-bold mb-0">&euro;34 <del class="text-body-secondary small">&euro;42</del></p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Living" data-price="22">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  
+                  <a href="product.html"><img src="assets/img/product-candle.svg" width="600" height="600" class="img-fluid-svg" alt="Soy candle - fig and rose"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Soy candle - fig and rose to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Living</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Soy candle - fig &amp; rose</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.9 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(214)</span></div>
+                  <p class="fw-bold mb-0">&euro;22</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Decor" data-price="29">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  
+                  <a href="product.html"><img src="assets/img/product-vase.svg" width="600" height="600" class="img-fluid-svg" alt="Ribbed glass vase"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Ribbed glass vase to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Decor</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Ribbed glass vase</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.7 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(64)</span></div>
+                  <p class="fw-bold mb-0">&euro;29</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Decor" data-price="24">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  <span class="badge product-badge badge-sale">Sale</span>
+                  <a href="product.html"><img src="assets/img/product-pot.svg" width="600" height="600" class="img-fluid-svg" alt="Terracotta planter"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Terracotta planter to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Decor</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Terracotta planter</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.5 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(51)</span></div>
+                  <p class="fw-bold mb-0">&euro;24 <del class="text-body-secondary small">&euro;30</del></p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Accessories" data-price="26">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  <span class="badge product-badge badge-new">New</span>
+                  <a href="product.html"><img src="assets/img/product-tote.svg" width="600" height="600" class="img-fluid-svg" alt="Canvas market tote"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Canvas market tote to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Accessories</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Canvas market tote</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.8 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(97)</span></div>
+                  <p class="fw-bold mb-0">&euro;26</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Lighting" data-price="59">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  <span class="badge product-badge badge-bestseller">Bestseller</span>
+                  <a href="product.html"><img src="assets/img/product-lamp.svg" width="600" height="600" class="img-fluid-svg" alt="Mushroom table lamp"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Mushroom table lamp to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Lighting</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Mushroom table lamp</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.9 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(143)</span></div>
+                  <p class="fw-bold mb-0">&euro;59</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 product-col" data-category="Stationery" data-price="14">
+              <article class="product-card h-100">
+                <div class="product-media">
+                  
+                  <a href="product.html"><img src="assets/img/product-notebook.svg" width="600" height="600" class="img-fluid-svg" alt="Dotted grid notebook"></a>
+                  <button class="btn wish-btn" type="button" aria-label="Add Dotted grid notebook to wishlist" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                  <button class="btn btn-dark quick-add" type="button" data-add-to-cart>Add to cart</button>
+                </div>
+                <div class="pt-3">
+                  <p class="small text-body-secondary mb-1">Stationery</p>
+                  <h3 class="h6 mb-1"><a class="stretched-link-off text-body" href="product.html">Dotted grid notebook</a></h3>
+                  <div class="d-flex align-items-center gap-1 small mb-1"><span class="stars" role="img" aria-label="Rated 4.6 out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span> <span class="text-body-secondary">(75)</span></div>
+                  <p class="fw-bold mb-0">&euro;14</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <nav class="mt-5" aria-label="Product pages"><ul class="pagination justify-content-center"><li class="page-item active" aria-current="page"><span class="page-link">1</span></li><li class="page-item"><a class="page-link" href="#">2</a></li><li class="page-item"><a class="page-link" href="#">3</a></li><li class="page-item"><a class="page-link" href="#" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li></ul></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="shop-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 fw-bold fs-4 text-body text-decoration-none" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> Nestly</a>
+          <p class="text-body-secondary mt-3">Soft, useful things for a calmer home. Designed in small batches.</p>
+        </div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Shop</h2><ul class="list-unstyled small"><li><a href="shop.html">All products</a></li><li><a href="shop.html">Kitchen</a></li><li><a href="shop.html">Living</a></li><li><a href="shop.html">Lighting</a></li></ul></div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Help</h2><ul class="list-unstyled small"><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold">Get 10% off your first order</h2>
+          <form class="d-flex gap-2" action="#"><label class="visually-hidden" for="nlEmail">Email address</label><input class="form-control" id="nlEmail" type="email" placeholder="Email address" required><button class="btn btn-primary" type="submit">Join</button></form>
+          <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-credit-card me-1" aria-hidden="true"></i> Secure checkout &middot; Cards, PayPal, Apple Pay</p>
+        </div>
+      </div>
+      <p class="small text-body-secondary border-top pt-4 mt-4 mb-0">&copy; <span data-year>2026</span> Nestly Home. Demo store - all products are fictional.</p>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

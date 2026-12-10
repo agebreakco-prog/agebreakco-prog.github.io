@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart | Nestly</title>
+  <meta name="description" content="Shopping cart.">
+  <meta name="theme-color" content="#be185d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+<div class="announce text-center small py-2">Free shipping on orders over &euro;50 &middot; 30-day returns</div>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Nestly</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html#new">New in</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Bestsellers</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-1">
+            <button class="btn btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar" aria-expanded="false" aria-controls="searchBar" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <a class="btn btn-icon" href="checkout.html" aria-label="Account"><i class="bi bi-person" aria-hidden="true"></i></a>
+            <a class="btn btn-icon position-relative" href="cart.html" aria-label="Cart, 3 items"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" data-cart-count>3</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="collapse border-bottom" id="searchBar">
+    <div class="container py-3">
+      <form class="d-flex gap-2" role="search" action="shop.html"><label class="visually-hidden" for="siteSearch">Search products</label><input class="form-control form-control-lg" id="siteSearch" type="search" placeholder="Search mugs, candles, lamps..."><button class="btn btn-primary" type="submit">Search</button></form>
+    </div>
+  </div>
+  <main id="main" class="py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold mb-4">Your cart</h1>
+      <div class="free-ship mb-4" aria-live="polite"><p class="small mb-2" data-free-msg>You qualify for <strong>free shipping</strong>!</p><div class="progress" role="progressbar" aria-label="Progress to free shipping" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="height:6px"><div class="progress-bar" style="width:100%" data-free-bar></div></div></div>
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <ul class="list-unstyled mb-0 border-top" id="cartList">
+              <li class="cart-item d-flex gap-3 py-4 border-bottom" data-price="59">
+                <img src="assets/img/product-lamp.svg" width="96" height="96" class="rounded-3 flex-shrink-0" alt="Mushroom table lamp">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between gap-2"><h2 class="h6 fw-bold mb-1"><a class="text-body" href="product.html">Mushroom table lamp</a></h2><span class="fw-bold line-total">&euro;59.00</span></div>
+                  <p class="small text-body-secondary mb-2">Lighting &middot; Colour: Butter</p>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="qty input-group input-group-sm">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="-1" aria-label="Decrease quantity of Mushroom table lamp"><i class="bi bi-dash" aria-hidden="true"></i></button>
+                      <label class="visually-hidden" for="cq0">Quantity of Mushroom table lamp</label><input class="form-control text-center" id="cq0" type="number" value="1" min="1" max="10">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="1" aria-label="Increase quantity of Mushroom table lamp"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                    </div>
+                    <button class="btn btn-link btn-sm text-body-secondary p-0" type="button" data-remove><i class="bi bi-trash" aria-hidden="true"></i> Remove</button>
+                  </div>
+                </div>
+              </li>
+              <li class="cart-item d-flex gap-3 py-4 border-bottom" data-price="18">
+                <img src="assets/img/product-mug.svg" width="96" height="96" class="rounded-3 flex-shrink-0" alt="Cloud ceramic mug">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between gap-2"><h2 class="h6 fw-bold mb-1"><a class="text-body" href="product.html">Cloud ceramic mug</a></h2><span class="fw-bold line-total">&euro;18.00</span></div>
+                  <p class="small text-body-secondary mb-2">Kitchen &middot; Colour: Blush</p>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="qty input-group input-group-sm">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="-1" aria-label="Decrease quantity of Cloud ceramic mug"><i class="bi bi-dash" aria-hidden="true"></i></button>
+                      <label class="visually-hidden" for="cq1">Quantity of Cloud ceramic mug</label><input class="form-control text-center" id="cq1" type="number" value="1" min="1" max="10">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="1" aria-label="Increase quantity of Cloud ceramic mug"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                    </div>
+                    <button class="btn btn-link btn-sm text-body-secondary p-0" type="button" data-remove><i class="bi bi-trash" aria-hidden="true"></i> Remove</button>
+                  </div>
+                </div>
+              </li>
+              <li class="cart-item d-flex gap-3 py-4 border-bottom" data-price="22">
+                <img src="assets/img/product-candle.svg" width="96" height="96" class="rounded-3 flex-shrink-0" alt="Soy candle - fig and rose">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between gap-2"><h2 class="h6 fw-bold mb-1"><a class="text-body" href="product.html">Soy candle - fig &amp; rose</a></h2><span class="fw-bold line-total">&euro;22.00</span></div>
+                  <p class="small text-body-secondary mb-2">Living &middot; Colour: Blush</p>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="qty input-group input-group-sm">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="-1" aria-label="Decrease quantity of Soy candle - fig and rose"><i class="bi bi-dash" aria-hidden="true"></i></button>
+                      <label class="visually-hidden" for="cq2">Quantity of Soy candle - fig and rose</label><input class="form-control text-center" id="cq2" type="number" value="1" min="1" max="10">
+                      <button class="btn btn-outline-secondary" type="button" data-qty="1" aria-label="Increase quantity of Soy candle - fig and rose"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                    </div>
+                    <button class="btn btn-link btn-sm text-body-secondary p-0" type="button" data-remove><i class="bi bi-trash" aria-hidden="true"></i> Remove</button>
+                  </div>
+                </div>
+              </li>
+          </ul>
+          <p class="d-none text-center py-5" data-empty>Your cart is empty. <a href="shop.html">Continue shopping</a></p>
+          <a class="d-inline-block mt-4" href="shop.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Continue shopping</a>
+        </div>
+        <div class="col-lg-4">
+            <div class="order-summary p-4 rounded-4">
+              <h2 class="h5 fw-bold mb-3">Order summary</h2>
+              <dl class="mb-0">
+                <div class="d-flex justify-content-between mb-2"><dt class="fw-normal">Subtotal</dt><dd class="mb-0" data-subtotal>&euro;99.00</dd></div>
+                <div class="d-flex justify-content-between mb-2"><dt class="fw-normal">Shipping</dt><dd class="mb-0 text-success" data-shipping>Free</dd></div>
+                <div class="d-flex justify-content-between border-top pt-3 mt-3 fs-5 fw-bold"><dt>Total</dt><dd class="mb-0" data-total>&euro;99.00</dd></div>
+              </dl>
+            </div>
+            <form class="d-flex gap-2 mt-3" action="#"><label class="visually-hidden" for="promo">Promo code</label><input class="form-control" id="promo" type="text" placeholder="Promo code"><button class="btn btn-outline-dark" type="submit">Apply</button></form>
+            <a class="btn btn-primary btn-lg rounded-pill w-100 mt-3" href="checkout.html">Checkout</a>
+            <p class="small text-body-secondary text-center mt-3 mb-0"><i class="bi bi-lock" aria-hidden="true"></i> Secure checkout</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="shop-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 fw-bold fs-4 text-body text-decoration-none" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> Nestly</a>
+          <p class="text-body-secondary mt-3">Soft, useful things for a calmer home. Designed in small batches.</p>
+        </div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Shop</h2><ul class="list-unstyled small"><li><a href="shop.html">All products</a></li><li><a href="shop.html">Kitchen</a></li><li><a href="shop.html">Living</a></li><li><a href="shop.html">Lighting</a></li></ul></div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Help</h2><ul class="list-unstyled small"><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold">Get 10% off your first order</h2>
+          <form class="d-flex gap-2" action="#"><label class="visually-hidden" for="nlEmail">Email address</label><input class="form-control" id="nlEmail" type="email" placeholder="Email address" required><button class="btn btn-primary" type="submit">Join</button></form>
+          <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-credit-card me-1" aria-hidden="true"></i> Secure checkout &middot; Cards, PayPal, Apple Pay</p>
+        </div>
+      </div>
+      <p class="small text-body-secondary border-top pt-4 mt-4 mb-0">&copy; <span data-year>2026</span> Nestly Home. Demo store - all products are fictional.</p>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
