@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations | Saffron</title>
+  <meta name="description" content="Book a table at Saffron.">
+  <meta name="theme-color" content="#a8431f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-cream" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Saffron</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Our story</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Visit us</a></li>
+          </ul>
+          <a class="btn btn-primary" href="reservations.html"><i class="bi bi-calendar2-check me-1" aria-hidden="true"></i> Book a table</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head text-center">
+      <div class="container"><p class="eyebrow">Reservations</p><h1 class="display-4 font-serif">Book a table</h1><p class="lead mb-0">We hold tables for 15 minutes. For groups over 12, please call us.</p></div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-5 justify-content-center">
+          <div class="col-lg-7">
+            <form class="card border-0 shadow-sm p-4 p-md-5 needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-4"><label class="form-label" for="rDate">Date</label><input class="form-control" id="rDate" type="date" required><div class="invalid-feedback">Pick a date.</div></div>
+                <div class="col-sm-4"><label class="form-label" for="rTime">Time</label><select class="form-select" id="rTime" required><option value="">Choose...</option><option>12:00</option><option>13:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select><div class="invalid-feedback">Pick a time.</div></div>
+                <div class="col-sm-4"><label class="form-label" for="rGuests">Guests</label><input class="form-control" id="rGuests" type="number" min="1" max="12" value="2" required><div class="invalid-feedback">1 to 12 guests.</div></div>
+                <div class="col-sm-6"><label class="form-label" for="rName">Name</label><input class="form-control" id="rName" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your name.</div></div>
+                <div class="col-sm-6"><label class="form-label" for="rPhone">Phone</label><input class="form-control" id="rPhone" type="tel" autocomplete="tel" required><div class="invalid-feedback">Enter a phone number.</div></div>
+                <div class="col-12"><label class="form-label" for="rEmail">Email</label><input class="form-control" id="rEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="col-12">
+                  <fieldset><legend class="form-label fs-6">Seating preference</legend>
+                    <div class="d-flex flex-wrap gap-3">
+                      <div class="form-check"><input class="form-check-input" type="radio" name="seat" id="sIn" checked><label class="form-check-label" for="sIn">Indoors</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="seat" id="sWin"><label class="form-check-label" for="sWin">By the window</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="seat" id="sOut"><label class="form-check-label" for="sOut">Terrace</label></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-12"><label class="form-label" for="rNotes">Special requests</label><textarea class="form-control" id="rNotes" rows="3" placeholder="Allergies, birthdays, high chair..."></textarea></div>
+                <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Request booking</button></div>
+                <div class="col-12"><div class="alert alert-success d-none form-success mb-0" tabindex="-1" role="status">Thank you! We will confirm your booking by email shortly.</div></div>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <div class="info-card p-4 rounded-4 mb-4">
+              <h2 class="h5 font-serif">Opening hours</h2>
+              <ul class="list-unstyled hours mb-0">
+                <li><span>Mon - Fri</span><span>08:00 - 22:00</span></li>
+                <li><span>Saturday</span><span>09:00 - 23:00</span></li>
+                <li><span>Sunday</span><span>09:00 - 17:00</span></li>
+              </ul>
+            </div>
+            <div class="info-card p-4 rounded-4">
+              <h2 class="h5 font-serif">Private events</h2>
+              <p class="mb-2">The long table seats up to 20 guests for birthdays, team dinners and small weddings.</p>
+              <a href="contact.html">Ask about events <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-dark pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 font-serif" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Saffron</a>
+          <p class="mt-3 mb-0">Seasonal kitchen &amp; coffee bar. Slow breakfasts, honest lunches and wine-friendly dinners.</p>
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Opening hours</h2>
+          <ul class="list-unstyled mb-0 small hours">
+            <li><span>Mon - Fri</span><span>08:00 - 22:00</span></li>
+            <li><span>Saturday</span><span>09:00 - 23:00</span></li>
+            <li><span>Sunday</span><span>09:00 - 17:00</span></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Find us</h2>
+          <address class="small mb-2">12 Harbour Lane, Old Town<br>Open daily, walk-ins welcome</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@saffron.example">hello@saffron.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-light-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Saffron Kitchen</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Saffron on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Saffron on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Saffron on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
