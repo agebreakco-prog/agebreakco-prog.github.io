@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homes for sale | Domora</title>
+  <meta name="description" content="Browse Domora listings with filters for type, price and bedrooms.">
+  <meta name="theme-color" content="#0f5c63">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Domora</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="listings.html">Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="mortgage.html">Mortgage</a></li>
+          <li class="nav-item"><a class="nav-link" href="agents.html">Agents</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html"><i class="bi bi-house-check me-1" aria-hidden="true"></i> Free valuation</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Homes for sale</li></ol></nav>
+        <h1 class="display-5 fw-bold mb-2">Homes for sale</h1>
+        <p class="lead mb-0">Filter by type, budget and bedrooms. Results update instantly.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="filter-bar p-3 mb-4" id="filterForm" role="search" aria-label="Filter listings">
+          <div class="row g-2 align-items-end">
+            <div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="fType">Type</label><select class="form-select" id="fType"><option value="">Any type</option><option value="House">House</option><option value="Apartment">Apartment</option><option value="Townhouse">Townhouse</option><option value="Villa">Villa</option><option value="Cabin">Cabin</option></select></div>
+            <div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="fPrice">Max price</label><select class="form-select" id="fPrice"><option value="">Any price</option><option value="300000">Up to $300,000</option><option value="500000">Up to $500,000</option><option value="750000">Up to $750,000</option><option value="1000000">Up to $1,000,000</option><option value="1500000">Up to $1,500,000</option></select></div>
+            <div class="col-6 col-md-2"><label class="form-label small fw-semibold" for="fBeds">Bedrooms</label><select class="form-select" id="fBeds"><option value="">Any beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select></div>
+            <div class="col-6 col-md-2"><label class="form-label small fw-semibold" for="fSort">Sort by</label><select class="form-select" id="fSort"><option value="newest">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="area-desc">Largest first</option></select></div>
+            <div class="col-12 col-md-2"><button class="btn btn-outline-secondary w-100" type="button" id="fReset"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset</button></div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <p class="mb-0 fw-semibold" id="resultCount" aria-live="polite">12 homes</p>
+          <p class="small text-body-secondary mb-0 d-none d-sm-block">Prices include no buyer fees</p>
+        </div>
+        <div class="row g-4" id="listingGrid">
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="585000" data-beds="4" data-area="212" data-order="1">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-1.svg" class="card-img-top" width="640" height="440" alt="Illustration of Linden Court Family Home" loading="lazy">
+                <span class="badge listing-badge">New</span><span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Linden Court Family Home"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$585,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Linden Court Family Home</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>14 Linden Court, Maple Grove</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 4 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 212 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Apartment" data-price="420000" data-beds="2" data-area="96" data-order="2">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-2.svg" class="card-img-top" width="640" height="440" alt="Illustration of Harbor View Loft" loading="lazy">
+                <span class="badge listing-type">Apartment</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Harbor View Loft"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$420,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Harbor View Loft</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>220 Quay Street, Apt 8, Old Harbor</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 2 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 2 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 96 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Cabin" data-price="315000" data-beds="2" data-area="84" data-order="3">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-3.svg" class="card-img-top" width="640" height="440" alt="Illustration of Cedar Ridge Cabin" loading="lazy">
+                <span class="badge listing-type">Cabin</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Cedar Ridge Cabin"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$315,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Cedar Ridge Cabin</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>7 Cedar Ridge Trail, Pine Hills</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 2 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 1 bath</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 84 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="1240000" data-beds="5" data-area="340" data-order="4">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-4.svg" class="card-img-top" width="640" height="440" alt="Illustration of Skyline Modern Residence" loading="lazy">
+                <span class="badge listing-badge">Featured</span><span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Skyline Modern Residence"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,240,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Skyline Modern Residence</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>3 Summit Drive, Westbank</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 5 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 4 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 340 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Townhouse" data-price="465000" data-beds="3" data-area="148" data-order="5">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-5.svg" class="card-img-top" width="640" height="440" alt="Illustration of Brookside Townhouse" loading="lazy">
+                <span class="badge listing-type">Townhouse</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Brookside Townhouse"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$465,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Brookside Townhouse</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>41 Brook Row, Riverside</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 2 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 148 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Villa" data-price="1890000" data-beds="6" data-area="460" data-order="6">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-6.svg" class="card-img-top" width="640" height="440" alt="Illustration of Olive Terrace Villa" loading="lazy">
+                <span class="badge listing-badge">Luxury</span><span class="badge listing-type">Villa</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Olive Terrace Villa"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,890,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Olive Terrace Villa</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>9 Olive Terrace, Sunset Coast</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 6 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 5 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 460 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Apartment" data-price="245000" data-beds="1" data-area="48" data-order="7">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-7.svg" class="card-img-top" width="640" height="440" alt="Illustration of Parkside Studio" loading="lazy">
+                <span class="badge listing-badge">Price cut</span><span class="badge listing-type">Apartment</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Parkside Studio"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$245,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Parkside Studio</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>88 Park Avenue, Apt 3C, Midtown</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 1 bed</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 1 bath</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 48 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="398000" data-beds="3" data-area="138" data-order="8">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-8.svg" class="card-img-top" width="640" height="440" alt="Illustration of Willow Lane Cottage" loading="lazy">
+                <span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Willow Lane Cottage"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$398,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Willow Lane Cottage</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>26 Willow Lane, Maple Grove</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 2 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 138 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Townhouse" data-price="529000" data-beds="4" data-area="176" data-order="9">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-9.svg" class="card-img-top" width="640" height="440" alt="Illustration of Northgate Townhome" loading="lazy">
+                <span class="badge listing-badge">New</span><span class="badge listing-type">Townhouse</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Northgate Townhome"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$529,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Northgate Townhome</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>12 Northgate Mews, Northgate</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 4 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 176 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="975000" data-beds="4" data-area="265" data-order="10">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-10.svg" class="card-img-top" width="640" height="440" alt="Illustration of Glasshouse on the Bluff" loading="lazy">
+                <span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Glasshouse on the Bluff"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$975,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Glasshouse on the Bluff</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>60 Bluff Road, Westbank</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 4 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 265 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Cabin" data-price="455000" data-beds="3" data-area="120" data-order="11">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-11.svg" class="card-img-top" width="640" height="440" alt="Illustration of Aspen Hollow Retreat" loading="lazy">
+                <span class="badge listing-type">Cabin</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Aspen Hollow Retreat"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$455,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Aspen Hollow Retreat</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>2 Aspen Hollow, Pine Hills</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 2 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 120 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Apartment" data-price="1150000" data-beds="3" data-area="198" data-order="12">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-12.svg" class="card-img-top" width="640" height="440" alt="Illustration of Marina Penthouse" loading="lazy">
+                <span class="badge listing-badge">Featured</span><span class="badge listing-type">Apartment</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Marina Penthouse"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,150,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Marina Penthouse</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>1 Marina Point, PH, Old Harbor</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 198 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="empty-state text-center p-5 d-none" id="noResults">
+          <i class="bi bi-house-x display-5 text-primary" aria-hidden="true"></i>
+          <h2 class="h4 mt-3">No homes match these filters</h2>
+          <p class="text-body-secondary">Try a higher budget or fewer bedrooms, or ask an agent about off-market homes.</p>
+          <a class="btn btn-primary" href="contact.html">Ask an agent</a>
+        </div>
+        <nav class="mt-5" aria-label="Listing pages">
+          <ul class="pagination justify-content-center mb-0">
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-estate pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Domora</a>
+          <p class="mt-3 mb-0">Independent real-estate agency helping families buy, sell and move with confidence since 2009.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="listings.html">Homes for sale</a></li>
+            <li><a href="property.html">Featured property</a></li>
+            <li><a href="mortgage.html">Mortgage calculator</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Agency</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="agents.html">Our agents</a></li>
+            <li><a href="contact.html">Sell your home</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Head office</h2>
+          <address class="small mb-2">48 Harbour Avenue, Suite 200<br>Westbank</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@domora.example">hello@domora.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-secondary-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Domora Realty. All listings are fictional demo content.</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Domora on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Domora on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Domora on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

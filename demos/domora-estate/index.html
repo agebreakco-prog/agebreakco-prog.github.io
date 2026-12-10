@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real Estate Agency | Domora</title>
+  <meta name="description" content="Domora - homes for sale with local real-estate agents.">
+  <meta name="theme-color" content="#0f5c63">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Domora</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="listings.html">Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="mortgage.html">Mortgage</a></li>
+          <li class="nav-item"><a class="nav-link" href="agents.html">Agents</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html"><i class="bi bi-house-check me-1" aria-hidden="true"></i> Free valuation</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero-estate">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow">Independent agency &middot; since 2009</p>
+            <h1 class="display-4 fw-bold mb-4">Find the home that <span class="text-gold-underline">fits your life</span>.</h1>
+            <p class="lead mb-4">Hand-picked houses, apartments and country retreats, with local agents who answer the phone and know every street.</p>
+            <form class="search-card p-3 p-md-4" action="listings.html" method="get" role="search" aria-label="Property search">
+              <div class="row g-2 align-items-end">
+                <div class="col-sm-6"><label class="form-label small fw-semibold" for="hType">Property type</label><select class="form-select" id="hType" name="type"><option value="">Any type</option><option value="House">House</option><option value="Apartment">Apartment</option><option value="Townhouse">Townhouse</option><option value="Villa">Villa</option><option value="Cabin">Cabin</option></select></div>
+                <div class="col-sm-6"><label class="form-label small fw-semibold" for="hPrice">Max price</label><select class="form-select" id="hPrice" name="price"><option value="">Any price</option><option value="300000">Up to $300,000</option><option value="500000">Up to $500,000</option><option value="750000">Up to $750,000</option><option value="1000000">Up to $1,000,000</option><option value="1500000">Up to $1,500,000</option></select></div>
+                <div class="col-sm-6"><label class="form-label small fw-semibold" for="hBeds">Beds</label><select class="form-select" id="hBeds" name="beds"><option value="">Any beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select></div>
+                <div class="col-sm-6"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Search homes</button></div>
+              </div>
+            </form>
+            <ul class="list-inline small mt-3 mb-0 text-body-secondary">
+              <li class="list-inline-item"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i>No buyer fees</li>
+              <li class="list-inline-item"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i>Viewings 7 days a week</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-visual">
+              <img class="img-fluid-svg rounded-4 shadow-lg" src="assets/img/home-4.svg" width="640" height="440" alt="Illustration of the Skyline Modern Residence, a two-level modern house">
+              <div class="float-chip chip-price shadow"><span class="small text-body-secondary d-block">Just listed</span><strong>$1,240,000</strong></div>
+              <div class="float-chip chip-agent shadow d-flex align-items-center gap-2"><img src="assets/img/agent-1.svg" width="40" height="40" class="rounded-circle" alt=""><span class="small"><strong class="d-block">Elena Marsh</strong>Replies in 10 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band py-4" aria-label="Agency in numbers">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-3"><p class="stat-num mb-0">1,280</p><p class="small mb-0">homes sold</p></div>
+          <div class="col-6 col-md-3"><p class="stat-num mb-0">27 days</p><p class="small mb-0">average time to sell</p></div>
+          <div class="col-6 col-md-3"><p class="stat-num mb-0">98.6%</p><p class="small mb-0">of asking price achieved</p></div>
+          <div class="col-6 col-md-3"><p class="stat-num mb-0">4.9 / 5</p><p class="small mb-0">from 640 client reviews</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featTitle">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><p class="eyebrow">Featured listings</p><h2 class="display-6 fw-bold mb-0" id="featTitle">Homes our agents love this week</h2></div>
+          <a class="btn btn-outline-primary" href="listings.html">View all 12 homes <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="1240000" data-beds="5" data-area="340" data-order="4">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-4.svg" class="card-img-top" width="640" height="440" alt="Illustration of Skyline Modern Residence" loading="lazy">
+                <span class="badge listing-badge">Featured</span><span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Skyline Modern Residence"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,240,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Skyline Modern Residence</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>3 Summit Drive, Westbank</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 5 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 4 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 340 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="House" data-price="585000" data-beds="4" data-area="212" data-order="1">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-1.svg" class="card-img-top" width="640" height="440" alt="Illustration of Linden Court Family Home" loading="lazy">
+                <span class="badge listing-badge">New</span><span class="badge listing-type">House</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Linden Court Family Home"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$585,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Linden Court Family Home</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>14 Linden Court, Maple Grove</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 4 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 212 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Apartment" data-price="1150000" data-beds="3" data-area="198" data-order="12">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-12.svg" class="card-img-top" width="640" height="440" alt="Illustration of Marina Penthouse" loading="lazy">
+                <span class="badge listing-badge">Featured</span><span class="badge listing-type">Apartment</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Marina Penthouse"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,150,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Marina Penthouse</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>1 Marina Point, PH, Old Harbor</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 3 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 198 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Townhouse" data-price="465000" data-beds="3" data-area="148" data-order="5">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-5.svg" class="card-img-top" width="640" height="440" alt="Illustration of Brookside Townhouse" loading="lazy">
+                <span class="badge listing-type">Townhouse</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Brookside Townhouse"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$465,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Brookside Townhouse</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>41 Brook Row, Riverside</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 3 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 2 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 148 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Villa" data-price="1890000" data-beds="6" data-area="460" data-order="6">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-6.svg" class="card-img-top" width="640" height="440" alt="Illustration of Olive Terrace Villa" loading="lazy">
+                <span class="badge listing-badge">Luxury</span><span class="badge listing-type">Villa</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Olive Terrace Villa"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$1,890,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Olive Terrace Villa</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>9 Olive Terrace, Sunset Coast</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 6 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 5 baths</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 460 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-type="Cabin" data-price="315000" data-beds="2" data-area="84" data-order="3">
+            <article class="card listing-card h-100">
+              <div class="listing-media">
+                <img src="assets/img/home-3.svg" class="card-img-top" width="640" height="440" alt="Illustration of Cedar Ridge Cabin" loading="lazy">
+                <span class="badge listing-type">Cabin</span>
+                <button class="btn save-btn" type="button" data-save aria-pressed="false" aria-label="Save Cedar Ridge Cabin"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              </div>
+              <div class="card-body">
+                <p class="listing-price mb-1">$315,000</p>
+                <h3 class="h5 card-title mb-1"><a class="stretched-link" href="property.html">Cedar Ridge Cabin</a></h3>
+                <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>7 Cedar Ridge Trail, Pine Hills</p>
+                <ul class="listing-meta list-unstyled mb-0">
+                  <li><i class="bi bi-door-closed" aria-hidden="true"></i> 2 beds</li>
+                  <li><i class="bi bi-droplet" aria-hidden="true"></i> 1 bath</li>
+                  <li><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> 84 m&sup2;</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-sand" aria-labelledby="typeTitle">
+      <div class="container">
+        <div class="text-center mb-5"><p class="eyebrow">Browse by type</p><h2 class="display-6 fw-bold" id="typeTitle">What are you looking for?</h2></div>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg"><a class="type-tile h-100" href="listings.html?type=House"><span class="icon-box mb-3"><i class="bi bi-house-door" aria-hidden="true"></i></span><span class="d-block fw-bold">Houses</span><span class="small text-body-secondary">4 listings</span></a></div>
+          <div class="col-6 col-md-4 col-lg"><a class="type-tile h-100" href="listings.html?type=Apartment"><span class="icon-box mb-3"><i class="bi bi-building" aria-hidden="true"></i></span><span class="d-block fw-bold">Apartments</span><span class="small text-body-secondary">3 listings</span></a></div>
+          <div class="col-6 col-md-4 col-lg"><a class="type-tile h-100" href="listings.html?type=Townhouse"><span class="icon-box mb-3"><i class="bi bi-houses" aria-hidden="true"></i></span><span class="d-block fw-bold">Townhouses</span><span class="small text-body-secondary">2 listings</span></a></div>
+          <div class="col-6 col-md-4 col-lg"><a class="type-tile h-100" href="listings.html?type=Villa"><span class="icon-box mb-3"><i class="bi bi-water" aria-hidden="true"></i></span><span class="d-block fw-bold">Villas</span><span class="small text-body-secondary">1 listings</span></a></div>
+          <div class="col-6 col-md-4 col-lg"><a class="type-tile h-100" href="listings.html?type=Cabin"><span class="icon-box mb-3"><i class="bi bi-tree" aria-hidden="true"></i></span><span class="d-block fw-bold">Cabins</span><span class="small text-body-secondary">2 listings</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5">
+            <img class="img-fluid-svg rounded-4 shadow" src="assets/img/interior-living.svg" width="640" height="440" alt="Illustration of a bright living room with sofa and large window">
+          </div>
+          <div class="col-lg-7">
+            <p class="eyebrow">How we work</p>
+            <h2 class="display-6 fw-bold" id="howTitle">From first viewing to keys in hand</h2>
+            <ol class="steps list-unstyled mt-4 mb-0">
+              <li><span class="step-num">1</span><div><h3 class="h5 mb-1">Tell us what matters</h3><p class="text-body-secondary mb-0">Budget, schools, commute, garden. Your agent builds a short list in 48 hours.</p></div></li>
+              <li><span class="step-num">2</span><div><h3 class="h5 mb-1">View and compare</h3><p class="text-body-secondary mb-0">Book viewings online, get floor plans, energy data and neighbourhood notes for each home.</p></div></li>
+              <li><span class="step-num">3</span><div><h3 class="h5 mb-1">Offer with confidence</h3><p class="text-body-secondary mb-0">We negotiate, coordinate surveys and work with your lender right up to closing day.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-navy text-white" aria-labelledby="mortTitle">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow eyebrow-gold">Plan your budget</p>
+            <h2 class="display-6 fw-bold" id="mortTitle">What could your monthly payment be?</h2>
+            <p class="opacity-85 mb-4">Try our mortgage calculator with your own numbers and see a full year-by-year repayment schedule before you talk to a lender.</p>
+            <a class="btn btn-gold btn-lg" href="mortgage.html">Open the calculator</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="mini-calc p-4 rounded-4" data-mortgage>
+              <h3 class="h5 mb-3">Quick estimate</h3>
+              <div class="row g-3">
+                <div class="col-sm-6"><label class="form-label" for="qPrice">Home price ($)</label><input class="form-control" id="qPrice" type="number" min="0" step="5000" value="585000" data-m="price"></div>
+                <div class="col-sm-6"><label class="form-label" for="qRate">Interest rate (%)</label><input class="form-control" id="qRate" type="number" min="0" max="20" step="0.05" value="6.25" data-m="rate"></div>
+                <div class="col-sm-6"><label class="form-label d-flex justify-content-between" for="qDown"><span>Down payment</span><span class="text-primary fw-semibold" data-out="downpct">20%</span></label><input class="form-range" id="qDown" type="range" min="0" max="60" step="1" value="20" data-m="down"></div>
+                <div class="col-sm-6"><label class="form-label" for="qTerm">Loan term</label><select class="form-select" id="qTerm" data-m="term"><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25">25 years</option><option value="30" selected>30 years</option></select></div>
+              </div>
+              <div class="d-flex align-items-baseline justify-content-between mt-4 pt-3 border-top border-light border-opacity-25">
+                <span>Estimated monthly</span><output class="fs-2 fw-bold text-gold" data-out="monthly" aria-live="polite">$0</output>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="agTitle">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><p class="eyebrow">Local experts</p><h2 class="display-6 fw-bold mb-0" id="agTitle">Meet a few of our agents</h2></div>
+          <a class="btn btn-outline-primary" href="agents.html">All agents <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-4">
+              <article class="agent-card text-center h-100 p-4">
+                <img src="assets/img/agent-1.svg" width="112" height="112" class="rounded-circle mb-3" alt="Portrait illustration of Elena Marsh">
+                <h3 class="h5 mb-0">Elena Marsh</h3>
+                <p class="text-primary fw-semibold small mb-1">Managing broker</p>
+                <p class="small text-body-secondary mb-0"><i class="bi bi-pin-map me-1" aria-hidden="true"></i>Westbank &amp; Summit</p>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <article class="agent-card text-center h-100 p-4">
+                <img src="assets/img/agent-2.svg" width="112" height="112" class="rounded-circle mb-3" alt="Portrait illustration of Jonas Rivera">
+                <h3 class="h5 mb-0">Jonas Rivera</h3>
+                <p class="text-primary fw-semibold small mb-1">Senior agent</p>
+                <p class="small text-body-secondary mb-0"><i class="bi bi-pin-map me-1" aria-hidden="true"></i>Old Harbor &amp; Midtown</p>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <article class="agent-card text-center h-100 p-4">
+                <img src="assets/img/agent-3.svg" width="112" height="112" class="rounded-circle mb-3" alt="Portrait illustration of Priya Lund">
+                <h3 class="h5 mb-0">Priya Lund</h3>
+                <p class="text-primary fw-semibold small mb-1">Luxury homes</p>
+                <p class="small text-body-secondary mb-0"><i class="bi bi-pin-map me-1" aria-hidden="true"></i>Sunset Coast</p>
+              </article>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0" aria-labelledby="revTitle">
+      <div class="container">
+        <h2 class="visually-hidden" id="revTitle">Client reviews</h2>
+        <div class="row g-4">
+          <div class="col-md-4"><figure class="review h-100 mb-0"><div class="stars mb-2" role="img" aria-label="5 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i></div><blockquote><p>"Sold in nine days, above asking. Elena handled every call so we did not have to."</p></blockquote><figcaption>Nora &amp; Ben, sellers in Westbank</figcaption></figure></div>
+          <div class="col-md-4"><figure class="review h-100 mb-0"><div class="stars mb-2" role="img" aria-label="5 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i></div><blockquote><p>"First-time buyers, lots of questions. Jonas explained every step and found us the loft."</p></blockquote><figcaption>Amira K., buyer in Old Harbor</figcaption></figure></div>
+          <div class="col-md-4"><figure class="review h-100 mb-0"><div class="stars mb-2" role="img" aria-label="5 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i></div><blockquote><p>"We relocated from abroad and bought a cabin after three video viewings. Smooth."</p></blockquote><figcaption>The Lindqvist family, Pine Hills</figcaption></figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <div class="cta-estate rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
+          <div><h2 class="h1 fw-bold mb-2">Thinking of selling?</h2><p class="mb-md-0">Get a free, no-obligation valuation from a local agent within 24 hours.</p></div>
+          <a class="btn btn-primary btn-lg flex-shrink-0" href="contact.html">Book a valuation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-estate pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Domora</a>
+          <p class="mt-3 mb-0">Independent real-estate agency helping families buy, sell and move with confidence since 2009.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="listings.html">Homes for sale</a></li>
+            <li><a href="property.html">Featured property</a></li>
+            <li><a href="mortgage.html">Mortgage calculator</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Agency</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="agents.html">Our agents</a></li>
+            <li><a href="contact.html">Sell your home</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Head office</h2>
+          <address class="small mb-2">48 Harbour Avenue, Suite 200<br>Westbank</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@domora.example">hello@domora.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-secondary-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Domora Realty. All listings are fictional demo content.</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Domora on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Domora on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Domora on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
