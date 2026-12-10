@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | Keynota</title>
+  <meta name="description" content="Register for Keynota 2027: attendee details, workshops and extras.">
+  <meta name="theme-color" content="#5b21d6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky navbar-ink navbar-dark" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Keynota</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="speakers.html">Speakers</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="venue.html">Venue</a></li>
+          <li class="nav-item"><a class="nav-link" href="sponsors.html">Sponsors</a></li>
+          <li class="nav-item"><a class="nav-link" href="tickets.html">Tickets</a></li>
+          </ul>
+          <a class="btn btn-lime" href="register.html">Register <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head-ink">
+      <div class="container"><p class="eyebrow eyebrow-lime">Register</p><h1 class="display-4 fw-black">Save your seat</h1><p class="lead text-white-75 mb-0">Takes two minutes. Your badge and invoice arrive by email.</p></div>
+    </section>
+    <section class="section pt-5">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <form class="reg-card p-4 p-md-5 rounded-4 needs-validation" novalidate>
+              <h2 class="h4 fw-black mb-4">Attendee details</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="rFirst">First name</label><input class="form-control" id="rFirst" type="text" autocomplete="given-name" required><div class="invalid-feedback">Enter your first name.</div></div>
+                <div class="col-md-6"><label class="form-label" for="rLast">Last name</label><input class="form-control" id="rLast" type="text" autocomplete="family-name" required><div class="invalid-feedback">Enter your last name.</div></div>
+                <div class="col-md-6"><label class="form-label" for="rEmail">Work email</label><input class="form-control" id="rEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="col-md-6"><label class="form-label" for="rCompany">Company</label><input class="form-control" id="rCompany" type="text" autocomplete="organization"></div>
+                <div class="col-md-6"><label class="form-label" for="rRole">Role</label><select class="form-select" id="rRole" required><option value="">Choose...</option><option>Engineer</option><option>Designer</option><option>Product manager</option><option>Founder / leadership</option><option>Other</option></select><div class="invalid-feedback">Choose a role.</div></div>
+                <div class="col-md-6"><label class="form-label" for="rTicket">Ticket</label><select class="form-select" id="rTicket" required><option value="t-day">Day pass - &euro;249</option><option value="t-full" selected>Full conference - &euro;549</option><option value="t-student">Student - &euro;99</option><option value="t-online">Online - &euro;79</option></select></div>
+              </div>
+              <h2 class="h5 fw-black mt-5 mb-3">Workshops <span class="small fw-normal text-body-secondary">(full conference: pick up to 2)</span></h2>
+              <div class="row g-2" id="wsGroup"><div class="col-sm-6"><div class="form-check"><input class="form-check-input ws-check" type="checkbox" id="ws1"><label class="form-check-label" for="ws1">Component libraries from scratch</label></div></div><div class="col-sm-6"><div class="form-check"><input class="form-check-input ws-check" type="checkbox" id="ws2"><label class="form-check-label" for="ws2">Zero-downtime deployments</label></div></div><div class="col-sm-6"><div class="form-check"><input class="form-check-input ws-check" type="checkbox" id="ws3"><label class="form-check-label" for="ws3">Prompt and eval pipelines</label></div></div><div class="col-sm-6"><div class="form-check"><input class="form-check-input ws-check" type="checkbox" id="ws4"><label class="form-check-label" for="ws4">Outcome-based roadmaps</label></div></div></div>
+              <p class="small text-danger d-none mt-2" id="wsMsg" role="alert">You can choose up to two workshops.</p>
+              <h2 class="h5 fw-black mt-5 mb-3">Extras</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="rShirt">T-shirt size</label><select class="form-select" id="rShirt"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>No shirt, thanks</option></select></div>
+                <div class="col-md-6"><label class="form-label" for="rDiet">Dietary needs</label><select class="form-select" id="rDiet"><option>None</option><option>Vegetarian</option><option>Vegan</option><option>Gluten free</option><option>Halal</option><option>Kosher</option></select></div>
+                <div class="col-12"><label class="form-label" for="rAccess">Accessibility requests</label><textarea class="form-control" id="rAccess" rows="2" placeholder="Seating, captions, quiet room..."></textarea></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="rCoc" required><label class="form-check-label" for="rCoc">I agree to the code of conduct.</label><div class="invalid-feedback">Please accept the code of conduct.</div></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="rNews"><label class="form-check-label" for="rNews">Send me the Keynota newsletter (monthly).</label></div></div>
+                <div class="col-12"><button class="btn btn-primary btn-lg" type="submit">Complete registration</button></div>
+                <div class="col-12"><div class="alert alert-success d-none form-success mb-0" tabindex="-1" role="status">You are registered! Check your inbox for your badge and invoice.</div></div>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <aside class="order-card p-4 rounded-4" aria-label="Event summary">
+              <p class="eyebrow mb-2">Keynota 2027</p>
+              <ul class="list-unstyled travel-list small mb-4">
+                <li><i class="bi bi-calendar-event" aria-hidden="true"></i><div><strong>14 - 16 April 2027</strong><br>Doors open 08:00</div></li>
+                <li><i class="bi bi-geo-alt" aria-hidden="true"></i><div><strong>Riverside Hall</strong><br>12 Depot Quay</div></li>
+                <li><i class="bi bi-ticket-perforated" aria-hidden="true"></i><div><strong>Free cancellation</strong><br>Until 1 March 2027</div></li>
+              </ul>
+              <a class="btn btn-outline-primary w-100" href="tickets.html">Change tickets</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-ink pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-black" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Keynota</a>
+          <p class="mt-3 mb-3">Three days of talks, workshops and hallway conversations about building better products. 14 - 16 April 2027, Riverside Hall.</p>
+          <a class="btn btn-lime btn-sm" href="register.html">Get your ticket</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Event</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="speakers.html">Speakers</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="venue.html">Venue</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Join</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="tickets.html">Tickets</a></li>
+            <li><a href="sponsors.html">Become a sponsor</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-uppercase ls-wide text-white">Contact</h2>
+          <p class="small mb-0"><a href="mailto:hello@keynota.example">hello@keynota.example</a><br><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-secondary mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Keynota Conference</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Keynota on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Keynota on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Keynota on Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
