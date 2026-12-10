@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation | Lumora</title>
+  <meta name="description" content="Lumora developer documentation and API reference.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Lumora</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Product</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="docs.html">Docs</a></li>
+          </ul>
+          <div class="d-flex gap-2 align-items-center">
+            <button class="btn btn-link nav-link px-2" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+            <a class="btn btn-outline-primary" href="signup.html">Log in</a>
+            <a class="btn btn-primary" href="signup.html">Start free trial</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="container py-5">
+    <div class="row g-5">
+      <aside class="col-lg-3">
+        <button class="btn btn-outline-secondary w-100 d-lg-none mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#docsNav" aria-controls="docsNav"><i class="bi bi-list me-1" aria-hidden="true"></i> Browse docs</button>
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="docsNav" aria-labelledby="docsNavLabel">
+          <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="docsNavLabel">Documentation</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docsNav" aria-label="Close"></button></div>
+          <div class="offcanvas-body">
+            <nav class="docs-sidebar w-100" aria-label="Docs navigation">
+              <form class="mb-3" role="search" action="#"><label class="visually-hidden" for="docSearch">Search docs</label><input class="form-control" id="docSearch" type="search" placeholder="Search docs..."><button class="visually-hidden" type="submit">Search</button></form>
+              <h3 class="docs-group">Getting started</h3>
+              <ul class="nav flex-column mb-3">
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#intro">Introduction</a></li>
+                <li class="nav-item"><a class="nav-link" href="#install">Installation</a></li>
+                <li class="nav-item"><a class="nav-link" href="#events">Tracking events</a></li>
+              </ul>
+              <h3 class="docs-group">Reference</h3>
+              <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="#api">REST API</a></li>
+                <li class="nav-item"><a class="nav-link" href="#webhooks">Webhooks</a></li>
+                <li class="nav-item"><a class="nav-link" href="#faq">Troubleshooting</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </aside>
+      <article class="col-lg-7 docs-content">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="docs.html">Docs</a></li><li class="breadcrumb-item active" aria-current="page">Getting started</li></ol></nav>
+        <h1 class="display-6 fw-bold" id="intro">Introduction</h1>
+        <p class="lead text-body-secondary">Lumora collects product events, turns them into metrics and lets you act on them. This guide gets you from zero to your first dashboard in about ten minutes.</p>
+        <div class="alert alert-info d-flex gap-2" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><div>You need an API key from <strong>Settings &rarr; API</strong> before you continue.</div></div>
+        <h2 class="h3 fw-bold mt-5" id="install">Installation</h2>
+        <p>Install the JavaScript SDK with your package manager:</p>
+        <div class="code-block"><button class="btn btn-sm btn-light copy-btn" type="button" data-copy="npm install @lumora/sdk">Copy</button><pre><code>npm install @lumora/sdk</code></pre></div>
+        <p>Then initialise it once, as early as possible in your app:</p>
+        <div class="code-block"><button class="btn btn-sm btn-light copy-btn" type="button" data-copy="import { Lumora } from '@lumora/sdk';">Copy</button><pre><code>import { Lumora } from '@lumora/sdk';
+
+const lumora = new Lumora({ apiKey: 'YOUR_API_KEY' });</code></pre></div>
+        <h2 class="h3 fw-bold mt-5" id="events">Tracking events</h2>
+        <p>Every event has a name and optional properties. Keep names short and in <code>snake_case</code>.</p>
+        <div class="code-block"><button class="btn btn-sm btn-light copy-btn" type="button" data-copy="lumora.track('plan_upgraded', { plan: 'growth' });">Copy</button><pre><code>lumora.track('plan_upgraded', { plan: 'growth', seats: 5 });</code></pre></div>
+        <h2 class="h3 fw-bold mt-5" id="api">REST API</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead><tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge text-bg-success">GET</span></td><td><code>/v1/metrics</code></td><td>List metrics in a workspace</td></tr>
+              <tr><td><span class="badge text-bg-primary">POST</span></td><td><code>/v1/events</code></td><td>Send one or many events</td></tr>
+              <tr><td><span class="badge text-bg-danger">DELETE</span></td><td><code>/v1/users/:id</code></td><td>Erase a user (GDPR)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="h3 fw-bold mt-5" id="webhooks">Webhooks</h2>
+        <p>Webhooks send a signed <code>POST</code> request to your URL whenever an automation fires. Verify the <code>X-Lumora-Signature</code> header with your signing secret.</p>
+        <h2 class="h3 fw-bold mt-5" id="faq">Troubleshooting</h2>
+        <div class="alert alert-warning" role="note"><strong>Events not showing?</strong> Check that ad blockers are not blocking <code>api.lumora.example</code> and that your API key belongs to the right workspace.</div>
+        <div class="d-flex justify-content-between border-top pt-4 mt-5">
+          <a class="btn btn-outline-secondary" href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Overview</a>
+          <a class="btn btn-outline-primary" href="#api">API reference <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <aside class="col-lg-2 d-none d-lg-block">
+        <nav class="toc small" aria-label="On this page">
+          <h2 class="h6 fw-bold">On this page</h2>
+          <ul class="list-unstyled">
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#events">Tracking events</a></li>
+            <li><a href="#api">REST API</a></li>
+            <li><a href="#webhooks">Webhooks</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer border-top pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 fw-bold fs-5 text-body text-decoration-none" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> Lumora</a>
+          <p class="text-body-secondary mt-3 mb-0">Analytics and automation for growing teams. Ship faster with clear data.</p>
+        </div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Product</h2><ul class="list-unstyled small"><li><a href="index.html#features">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Changelog</a></li></ul></div>
+        <div class="col-6 col-lg-2"><h2 class="h6 fw-bold">Resources</h2><ul class="list-unstyled small"><li><a href="docs.html">Documentation</a></li><li><a href="docs.html#api">API reference</a></li><li><a href="docs.html#faq">Support</a></li></ul></div>
+        <div class="col-lg-4">
+          <h2 class="h6 fw-bold">Stay in the loop</h2>
+          <form class="d-flex gap-2" action="#" method="post">
+            <label class="visually-hidden" for="footerEmail">Email address</label>
+            <input class="form-control" id="footerEmail" type="email" placeholder="you@company.com" required>
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-md-row justify-content-between border-top mt-4 pt-4 small text-body-secondary">
+        <p class="mb-2 mb-md-0">&copy; <span data-year>2026</span> Lumora Inc. All rights reserved.</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Lumora on GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Lumora on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Lumora on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

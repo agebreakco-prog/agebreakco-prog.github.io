@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | Lumora</title>
+  <meta name="description" content="Create a free Lumora account.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <main id="main" class="auth-split">
+    <div class="container-fluid">
+      <div class="row min-vh-100">
+        <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5">
+          <div class="w-100" style="max-width: 420px;">
+            <a class="d-inline-flex align-items-center gap-2 fw-bold fs-5 text-body text-decoration-none mb-4" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> Lumora</a>
+            <h1 class="h2 fw-bold">Create your account</h1>
+            <p class="text-body-secondary">Free for 14 days. No credit card required.</p>
+            <form class="needs-validation mt-4" novalidate>
+              <div class="mb-3"><label class="form-label" for="suName">Full name</label><input class="form-control" id="suName" type="text" autocomplete="name" required><div class="invalid-feedback">Please enter your name.</div></div>
+              <div class="mb-3"><label class="form-label" for="suEmail">Work email</label><input class="form-control" id="suEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+              <div class="mb-3"><label class="form-label" for="suPass">Password</label><input class="form-control" id="suPass" type="password" minlength="8" autocomplete="new-password" aria-describedby="passHelp" required><div id="passHelp" class="form-text">At least 8 characters.</div><div class="invalid-feedback">Password is too short.</div></div>
+              <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="suTerms" required><label class="form-check-label" for="suTerms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label><div class="invalid-feedback">You must agree before continuing.</div></div>
+              <button class="btn btn-primary w-100 btn-lg" type="submit">Create account</button>
+              <div class="alert alert-success mt-3 d-none form-success" tabindex="-1" role="status">Account created. Check your inbox to confirm.</div>
+            </form>
+            <div class="d-flex align-items-center my-4"><hr class="flex-grow-1"><span class="px-3 small text-body-secondary">or</span><hr class="flex-grow-1"></div>
+            <button class="btn btn-outline-secondary w-100" type="button"><i class="bi bi-google me-2" aria-hidden="true"></i>Continue with Google</button>
+            <p class="small text-center text-body-secondary mt-4 mb-0">Already have an account? <a href="signup.html">Log in</a></p>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-flex auth-aside align-items-center justify-content-center p-5 text-white">
+          <div style="max-width: 460px;">
+            <img class="img-fluid-svg rounded-4 shadow-lg mb-4" src="assets/img/hero-app.svg" width="880" height="560" alt="Lumora dashboard preview">
+            <h2 class="h3 fw-bold">Join 4,200 teams growing with Lumora</h2>
+            <p class="opacity-90 mb-0">"The fastest way we've found to get the whole company looking at the same numbers."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
