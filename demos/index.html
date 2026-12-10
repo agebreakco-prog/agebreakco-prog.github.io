@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Demos - AgeBreak Studio</title>
+<meta name="description" content="Live demos of AgeBreak Studio Bootstrap 5 themes: SaaS landing, admin dashboard, restaurant, portfolio and e-commerce.">
+<style>
+:root{--bg:#f7f7fb;--card:#fff;--ink:#1f2330;--mut:#5d6375;--line:#e5e7ef;--acc:#5b54e8}
+@media (prefers-color-scheme:dark){:root{--bg:#12131a;--card:#1b1d27;--ink:#eceef5;--mut:#a3a8b8;--line:#2a2d3a;--acc:#9a95ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px;letter-spacing:-.02em}
+header p{color:var(--mut);margin:0;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;padding-bottom:48px}
+@media (max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.shot:hover img{transform:scale(1.03)}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 6px}
+h2{margin:0;font-size:1.3rem}
+.sub{margin:2px 0 10px;color:var(--mut);font-size:.95rem}
+.body p:not(.cat):not(.sub){margin:0 0 16px;font-size:.95rem}
+.btn{margin-top:auto;align-self:flex-start;background:var(--acc);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.92rem}
+.btn:hover{filter:brightness(1.08)}
+footer{color:var(--mut);font-size:.85rem;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AgeBreak Studio theme demos</h1>
+  <p>Live previews of our Bootstrap 5.3 templates. Every demo is the plain HTML, CSS and JavaScript that ships in the download, with no build step and no jQuery.</p>
+</header>
+<main>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="lumora-saas/index.html"><img src="lumora-saas/preview.jpg" alt="Lumora theme home page" width="720" height="450" loading="lazy"></a>
+      <div class="body">
+        <p class="cat">Landing Pages &middot; Bootstrap 5.3 &middot; 5 pages</p>
+        <h2>Lumora</h2>
+        <p class="sub">SaaS Landing, Pricing &amp; Docs Bootstrap 5 Template</p>
+        <p>Lumora is a clean, conversion-focused Bootstrap 5.3 template for SaaS products, apps and startups.</p>
+        <a class="btn" href="lumora-saas/index.html">Live demo &rarr;</a>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="pulse-admin/index.html"><img src="pulse-admin/preview.jpg" alt="Pulse Admin theme home page" width="720" height="450" loading="lazy"></a>
+      <div class="body">
+        <p class="cat">Admin &amp; Dashboard &middot; Bootstrap 5.3 &middot; 9 pages</p>
+        <h2>Pulse Admin</h2>
+        <p class="sub">Bootstrap 5 Admin Dashboard with Chart.js</p>
+        <p>Pulse Admin is a lightweight, responsive Bootstrap 5.3 admin dashboard for stores, SaaS back offices and internal tools.</p>
+        <a class="btn" href="pulse-admin/index.html">Live demo &rarr;</a>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="saffron-cafe/index.html"><img src="saffron-cafe/preview.jpg" alt="Saffron theme home page" width="720" height="450" loading="lazy"></a>
+      <div class="body">
+        <p class="cat">Restaurant &amp; Food &middot; Bootstrap 5.3 &middot; 5 pages</p>
+        <h2>Saffron</h2>
+        <p class="sub">Restaurant &amp; Cafe Bootstrap 5 Template</p>
+        <p>Saffron is a warm, appetising Bootstrap 5.3 template for restaurants, cafes, bakeries and bistros.</p>
+        <a class="btn" href="saffron-cafe/index.html">Live demo &rarr;</a>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="folio-portfolio/index.html"><img src="folio-portfolio/preview.jpg" alt="Folio theme home page" width="720" height="450" loading="lazy"></a>
+      <div class="body">
+        <p class="cat">Portfolio &amp; Resume &middot; Bootstrap 5.3 &middot; 4 pages</p>
+        <h2>Folio</h2>
+        <p class="sub">Personal Portfolio &amp; Resume Bootstrap 5 Template</p>
+        <p>Folio is a minimal, typography-led Bootstrap 5.3 portfolio for designers, developers and freelancers.</p>
+        <a class="btn" href="folio-portfolio/index.html">Live demo &rarr;</a>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="nestly-shop/index.html"><img src="nestly-shop/preview.jpg" alt="Nestly theme home page" width="720" height="450" loading="lazy"></a>
+      <div class="body">
+        <p class="cat">E-commerce &middot; Bootstrap 5.3 &middot; 5 pages</p>
+        <h2>Nestly</h2>
+        <p class="sub">E-commerce Storefront Bootstrap 5 Template</p>
+        <p>Nestly is a soft, pastel Bootstrap 5.3 storefront template for home goods, gifts, beauty and lifestyle shops.</p>
+        <a class="btn" href="nestly-shop/index.html">Live demo &rarr;</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>&copy; AgeBreak Studio. Images in the demos are bundled SVG illustrations.</footer>
+</body>
+</html>
