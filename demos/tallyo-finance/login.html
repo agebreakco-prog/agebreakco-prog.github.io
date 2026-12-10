@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Tallyo</title>
+  <meta name="description" content="Log in to Tallyo.">
+  <meta name="theme-color" content="#0b7a5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <main id="main" class="auth">
+    <div class="row g-0 min-vh-100">
+      <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5">
+        <div class="auth-box w-100">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-5" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""><span class="fw-bold fs-4 text-body">Tallyo</span></a>
+          <h1 class="h2 fw-bold">Welcome back</h1>
+          <p class="text-body-secondary mb-4">Log in to see your balances, budgets and invoices.</p>
+          <form class="needs-validation" novalidate>
+            <div class="mb-3"><label class="form-label" for="liEmail">Email</label><input class="form-control form-control-lg" id="liEmail" type="email" autocomplete="email" placeholder="you@company.example" required><div class="invalid-feedback">Enter your email.</div></div>
+            <div class="mb-3"><div class="d-flex justify-content-between"><label class="form-label" for="liPass">Password</label><a class="small" href="#">Forgot password?</a></div>
+              <div class="input-group"><input class="form-control form-control-lg" id="liPass" type="password" autocomplete="current-password" required><button class="btn btn-outline-secondary" type="button" data-toggle-pass="#liPass" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback">Enter your password.</div></div></div>
+            <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="liRemember"><label class="form-check-label" for="liRemember">Keep me signed in for 30 days</label></div>
+            <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>
+            <div class="alert alert-success mt-3 d-none form-success" tabindex="-1" role="status">Signed in (demo). <a href="index.html">Open dashboard</a></div>
+          </form>
+          <p class="small text-center text-body-secondary mt-4 mb-0">New to Tallyo? <a href="#">Start a free 14-day trial</a></p>
+          <p class="small text-center text-body-secondary mt-2 mb-0"><i class="bi bi-lock me-1" aria-hidden="true"></i>Read-only bank connections. We never move money without you.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block auth-side">
+        <div class="h-100 d-flex flex-column justify-content-center p-5">
+          <img class="img-fluid-svg auth-art mx-auto" src="assets/img/auth-art.svg" width="720" height="820" alt="Illustration of a balance chart, spending ring and a paid invoice">
+          <blockquote class="text-white mt-4 mx-auto auth-quote"><p class="fs-5 mb-1">"I finally know where every dollar goes, and my invoices get paid faster."</p><footer class="small opacity-75">Mara Ekholm, freelance illustrator</footer></blockquote>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

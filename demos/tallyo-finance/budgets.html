@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budgets | Tallyo</title>
+  <meta name="description" content="Tallyo is a Bootstrap 5.3 finance dashboard template for personal budgets and small-business money: cashflow charts, accounts, transactions, budgets, invoices and settings.">
+  <meta name="theme-color" content="#0b7a5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    <aside class="side offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sideLabel">
+      <div class="side-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sideLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5 brand-word">Tallyo</span></a>
+        <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="side-nav" aria-label="Sidebar">
+        <p class="side-heading">Money</p>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="accounts.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Accounts</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="transactions.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Transactions</span></a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="budgets.html"><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Budgets</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="invoices.html"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><span>Invoices</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-sliders" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="side-heading">Workspace</p>
+        <div class="workspace-switch px-3">
+          <label class="visually-hidden" for="wsSelect">Workspace</label>
+          <select class="form-select form-select-sm" id="wsSelect"><option>Personal</option><option>Lindqvist Studio LLC</option><option>Household</option></select>
+        </div>
+      </nav>
+      <div class="side-card m-3 p-3">
+        <p class="fw-semibold mb-1 small">Emergency fund</p>
+        <p class="small text-body-secondary mb-2">$7,400 of $10,000</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Emergency fund progress" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar" style="width: 74%"></div></div>
+        <a class="small fw-semibold" href="budgets.html">View goals</a>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="top-search d-none d-md-block" role="search" action="transactions.html">
+          <label class="visually-hidden" for="globalSearch">Search transactions</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" name="q" type="search" placeholder="Search payees, invoices, notes...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <a class="btn btn-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1" href="transactions.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add entry</a>
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Alerts, 2 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 alert-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Alerts</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="invoices.html"><i class="bi bi-check-circle text-success" aria-hidden="true"></i><span class="small">Invoice INV-0142 was paid<br><span class="text-body-secondary">12 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="budgets.html"><i class="bi bi-exclamation-circle text-warning" aria-hidden="true"></i><span class="small">Dining budget at 91%<br><span class="text-body-secondary">This morning</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="accounts.html"><i class="bi bi-bank text-primary" aria-hidden="true"></i><span class="small">Savings interest posted<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Ava Lindqvist</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Budgets</h1>
+            <p class="text-body-secondary mb-0">Monthly limits, savings goals and a quick planner.</p>
+          </div>
+          <button class="btn btn-primary" type="button"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New budget</button>
+        </div>
+        <div class="card mb-4 budget-summary">
+          <div class="card-body d-flex flex-wrap align-items-center gap-4">
+            <div class="ring" style="--p: 83" role="img" aria-label="83% of the monthly budget used"><span>83%</span></div>
+            <div><p class="small text-body-secondary mb-1">December budget</p><p class="h3 fw-bold mb-0 tabular">$2,647 <span class="h6 text-body-secondary fw-normal">spent of $3,170</span></p><p class="small mb-0 text-body-secondary">21 days left &middot; about $24 per day to stay on plan</p></div>
+            <div class="ms-lg-auto d-flex gap-2"><span class="badge rounded-pill soft-success">5 on track</span><span class="badge rounded-pill soft-warning">2 close</span><span class="badge rounded-pill soft-danger">1 over</span></div>
+          </div>
+        </div>
+        <h2 class="h5 fw-bold mb-3">Categories</h2>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-housing"><i class="bi bi-house" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Housing</h3><span class="badge rounded-pill soft-warning ms-auto">97%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$1,450</span> <span class="text-body-secondary small">of $1,500</span></p>
+                <div class="progress" role="progressbar" aria-label="Housing budget used" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-warning" style="width: 97%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$50 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-groceries"><i class="bi bi-basket" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Groceries</h3><span class="badge rounded-pill soft-success ms-auto">69%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$412</span> <span class="text-body-secondary small">of $600</span></p>
+                <div class="progress" role="progressbar" aria-label="Groceries budget used" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 69%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$188 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-dining"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Dining</h3><span class="badge rounded-pill soft-warning ms-auto">91%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$228</span> <span class="text-body-secondary small">of $250</span></p>
+                <div class="progress" role="progressbar" aria-label="Dining budget used" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-warning" style="width: 91%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$22 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-transport"><i class="bi bi-bus-front" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Transport</h3><span class="badge rounded-pill soft-success ms-auto">53%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$96</span> <span class="text-body-secondary small">of $180</span></p>
+                <div class="progress" role="progressbar" aria-label="Transport budget used" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 53%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$84 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-utilities"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Utilities</h3><span class="badge rounded-pill soft-success ms-auto">76%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$168</span> <span class="text-body-secondary small">of $220</span></p>
+                <div class="progress" role="progressbar" aria-label="Utilities budget used" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 76%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$52 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-shopping"><i class="bi bi-bag" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Shopping</h3><span class="badge rounded-pill soft-danger ms-auto">106%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$213</span> <span class="text-body-secondary small">of $200</span></p>
+                <div class="progress" role="progressbar" aria-label="Shopping budget used" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-danger" style="width: 100%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$13 over</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-health"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Health</h3><span class="badge rounded-pill soft-success ms-auto">18%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$22</span> <span class="text-body-secondary small">of $120</span></p>
+                <div class="progress" role="progressbar" aria-label="Health budget used" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 18%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$98 left</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card budget h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="cat-ic cat-entertainment"><i class="bi bi-film" aria-hidden="true"></i></span><h3 class="h6 fw-bold mb-0">Entertainment</h3><span class="badge rounded-pill soft-success ms-auto">58%</span></div>
+                <p class="mb-1"><span class="fw-bold tabular">$58</span> <span class="text-body-secondary small">of $100</span></p>
+                <div class="progress" role="progressbar" aria-label="Entertainment budget used" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 58%"></div></div>
+                <p class="small text-body-secondary mt-2 mb-0">$42 left</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-xl-7">
+            <div class="card h-100">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Budget vs. actual</h2></div>
+              <div class="card-body"><div class="chart-box"><canvas id="budgetChart" role="img" aria-label="Bar chart comparing budget and actual spending per category">Shopping is the only category over budget.</canvas></div></div>
+            </div>
+          </div>
+          <div class="col-xl-5">
+            <div class="card mb-3 mb-md-4">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Savings goals</h2></div>
+              <div class="card-body"><ul class="list-unstyled mb-0 goals">
+              <li class="goal"><span class="icon-box icon-sm ic-primary"><i class="bi bi-shield-check" aria-hidden="true"></i></span><div class="flex-grow-1"><div class="d-flex justify-content-between"><p class="fw-semibold mb-1">Emergency fund</p><p class="small text-body-secondary mb-1">by Mar 2027</p></div><div class="progress" role="progressbar" aria-label="Emergency fund saved" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar bg-violet" style="width: 74%"></div></div><p class="small mt-1 mb-0 tabular">$7,400 of $10,000</p></div></li>
+              <li class="goal"><span class="icon-box icon-sm ic-primary"><i class="bi bi-airplane" aria-hidden="true"></i></span><div class="flex-grow-1"><div class="d-flex justify-content-between"><p class="fw-semibold mb-1">Japan trip</p><p class="small text-body-secondary mb-1">by Sep 2027</p></div><div class="progress" role="progressbar" aria-label="Japan trip saved" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar bg-violet" style="width: 51%"></div></div><p class="small mt-1 mb-0 tabular">$2,310 of $4,500</p></div></li>
+              <li class="goal"><span class="icon-box icon-sm ic-primary"><i class="bi bi-laptop" aria-hidden="true"></i></span><div class="flex-grow-1"><div class="d-flex justify-content-between"><p class="fw-semibold mb-1">New studio laptop</p><p class="small text-body-secondary mb-1">by May 2027</p></div><div class="progress" role="progressbar" aria-label="New studio laptop saved" aria-valuenow="49" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar bg-violet" style="width: 49%"></div></div><p class="small mt-1 mb-0 tabular">$1,180 of $2,400</p></div></li>
+              </ul></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">50 / 30 / 20 planner</h2></div>
+              <div class="card-body">
+                <label class="form-label" for="plIncome">Monthly take-home income</label>
+                <div class="input-group mb-3"><span class="input-group-text">$</span><input class="form-control" id="plIncome" type="number" min="0" step="50" value="6200"></div>
+                <div class="d-flex justify-content-between"><label class="form-label" for="plSave">Savings share</label><span class="small fw-semibold"><output id="plSaveOut" for="plSave">20</output>%</span></div>
+                <input class="form-range" id="plSave" type="range" min="5" max="50" value="20">
+                <div class="row g-2 text-center mt-1" aria-live="polite">
+                  <div class="col-4"><div class="plan-box"><span class="small text-body-secondary d-block">Needs</span><strong class="tabular" id="plNeeds">$3,100</strong></div></div>
+                  <div class="col-4"><div class="plan-box"><span class="small text-body-secondary d-block">Wants</span><strong class="tabular" id="plWants">$1,860</strong></div></div>
+                  <div class="col-4"><div class="plan-box plan-save"><span class="small d-block">Savings</span><strong class="tabular" id="plSavings">$1,240</strong></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Tallyo. Demo data only.</span><span><a href="settings.html">Privacy</a> &middot; <a href="settings.html">Help</a> &middot; v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions | Tallyo</title>
+  <meta name="description" content="Tallyo is a Bootstrap 5.3 finance dashboard template for personal budgets and small-business money: cashflow charts, accounts, transactions, budgets, invoices and settings.">
+  <meta name="theme-color" content="#0b7a5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    <aside class="side offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sideLabel">
+      <div class="side-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sideLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5 brand-word">Tallyo</span></a>
+        <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="side-nav" aria-label="Sidebar">
+        <p class="side-heading">Money</p>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="accounts.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Accounts</span></a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="transactions.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Transactions</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="budgets.html"><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Budgets</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="invoices.html"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><span>Invoices</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-sliders" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="side-heading">Workspace</p>
+        <div class="workspace-switch px-3">
+          <label class="visually-hidden" for="wsSelect">Workspace</label>
+          <select class="form-select form-select-sm" id="wsSelect"><option>Personal</option><option>Lindqvist Studio LLC</option><option>Household</option></select>
+        </div>
+      </nav>
+      <div class="side-card m-3 p-3">
+        <p class="fw-semibold mb-1 small">Emergency fund</p>
+        <p class="small text-body-secondary mb-2">$7,400 of $10,000</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Emergency fund progress" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar" style="width: 74%"></div></div>
+        <a class="small fw-semibold" href="budgets.html">View goals</a>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="top-search d-none d-md-block" role="search" action="transactions.html">
+          <label class="visually-hidden" for="globalSearch">Search transactions</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" name="q" type="search" placeholder="Search payees, invoices, notes...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <a class="btn btn-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1" href="transactions.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add entry</a>
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Alerts, 2 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 alert-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Alerts</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="invoices.html"><i class="bi bi-check-circle text-success" aria-hidden="true"></i><span class="small">Invoice INV-0142 was paid<br><span class="text-body-secondary">12 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="budgets.html"><i class="bi bi-exclamation-circle text-warning" aria-hidden="true"></i><span class="small">Dining budget at 91%<br><span class="text-body-secondary">This morning</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="accounts.html"><i class="bi bi-bank text-primary" aria-hidden="true"></i><span class="small">Savings interest posted<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Ava Lindqvist</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Transactions</h1>
+            <p class="text-body-secondary mb-0">Search, filter and sort every payment across your accounts.</p>
+          </div>
+          <div class="d-flex gap-2"><button class="btn btn-outline-secondary" type="button"><i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>Export CSV</button><button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#entryModal"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New entry</button></div>
+        </div>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-6 col-lg-3"><div class="card stat-mini"><div class="card-body"><p class="small text-body-secondary mb-1">Shown</p><p class="h5 fw-bold mb-0 tabular" id="txCount">14 transactions</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card stat-mini"><div class="card-body"><p class="small text-body-secondary mb-1">Money in</p><p class="h5 fw-bold mb-0 tabular amt-in" id="txIn">$0.00</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card stat-mini"><div class="card-body"><p class="small text-body-secondary mb-1">Money out</p><p class="h5 fw-bold mb-0 tabular amt-out" id="txOut">$0.00</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card stat-mini"><div class="card-body"><p class="small text-body-secondary mb-1">Net</p><p class="h5 fw-bold mb-0 tabular" id="txNet">$0.00</p></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <div class="input-group tx-search"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span><label class="visually-hidden" for="txSearch">Search transactions</label><input class="form-control" id="txSearch" type="search" placeholder="Search payee or account"></div>
+            <label class="visually-hidden" for="txCat">Category</label>
+            <select class="form-select w-auto" id="txCat"><option value="">All categories</option><option>Dining</option><option>Entertainment</option><option>Groceries</option><option>Health</option><option>Housing</option><option>Income</option><option>Shopping</option><option>Software</option><option>Transfer</option><option>Transport</option><option>Utilities</option></select>
+            <div class="btn-group" role="group" aria-label="Transaction type">
+              <input type="radio" class="btn-check" name="txType" id="tyAll" value="" checked><label class="btn btn-outline-secondary" for="tyAll">All</label>
+              <input type="radio" class="btn-check" name="txType" id="tyIn" value="income"><label class="btn btn-outline-secondary" for="tyIn">In</label>
+              <input type="radio" class="btn-check" name="txType" id="tyOut" value="expense"><label class="btn btn-outline-secondary" for="tyOut">Out</label>
+            </div>
+            <button class="btn btn-link ms-lg-auto" type="button" id="txReset">Reset filters</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 tx-table" id="txTable">
+              <thead><tr><th scope="col" class=""><button class="sort-btn" type="button" data-sort-col="0">Date <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col" class=""><button class="sort-btn" type="button" data-sort-col="1">Payee <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col" class=""><button class="sort-btn" type="button" data-sort-col="2">Category <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col" class=""><button class="sort-btn" type="button" data-sort-col="3">Account <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col">Status</th><th scope="col" class="text-end"><button class="sort-btn" type="button" data-sort-col="5">Amount <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th></tr></thead>
+              <tbody>
+              <tr data-cat="Groceries" data-type="expense">
+                <td data-sort="2026-12-09" class="text-nowrap">2026-12-09</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-groceries"><i class="bi bi-basket" aria-hidden="true"></i></span><span class="fw-semibold">Greenleaf Market</span></div></td>
+                <td>Groceries</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-86.42" class="text-end fw-semibold text-nowrap amt-out">&minus;$86.42</td>
+              </tr>
+              <tr data-cat="Income" data-type="income">
+                <td data-sort="2026-12-09" class="text-nowrap">2026-12-09</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-income"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><span class="fw-semibold">Client payment - Norvik Labs</span></div></td>
+                <td>Income</td>
+                <td class="text-nowrap">Studio Business</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="2400.0" class="text-end fw-semibold text-nowrap amt-in">+$2,400.00</td>
+              </tr>
+              <tr data-cat="Transport" data-type="expense">
+                <td data-sort="2026-12-08" class="text-nowrap">2026-12-08</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-transport"><i class="bi bi-bus-front" aria-hidden="true"></i></span><span class="fw-semibold">City Transit pass</span></div></td>
+                <td>Transport</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-64.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$64.00</td>
+              </tr>
+              <tr data-cat="Dining" data-type="expense">
+                <td data-sort="2026-12-08" class="text-nowrap">2026-12-08</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-dining"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span class="fw-semibold">Corner Bistro</span></div></td>
+                <td>Dining</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-warning">Pending</span></td>
+                <td data-sort="-42.7" class="text-end fw-semibold text-nowrap amt-out">&minus;$42.70</td>
+              </tr>
+              <tr data-cat="Utilities" data-type="expense">
+                <td data-sort="2026-12-07" class="text-nowrap">2026-12-07</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-utilities"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><span class="fw-semibold">Brightline Energy</span></div></td>
+                <td>Utilities</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-118.35" class="text-end fw-semibold text-nowrap amt-out">&minus;$118.35</td>
+              </tr>
+              <tr data-cat="Income" data-type="income">
+                <td data-sort="2026-12-06" class="text-nowrap">2026-12-06</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-income"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><span class="fw-semibold">Salary - Fernway Design</span></div></td>
+                <td>Income</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="4250.0" class="text-end fw-semibold text-nowrap amt-in">+$4,250.00</td>
+              </tr>
+              <tr data-cat="Software" data-type="expense">
+                <td data-sort="2026-12-06" class="text-nowrap">2026-12-06</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-software"><i class="bi bi-cloud" aria-hidden="true"></i></span><span class="fw-semibold">Pixel Cloud hosting</span></div></td>
+                <td>Software</td>
+                <td class="text-nowrap">Studio Business</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-29.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$29.00</td>
+              </tr>
+              <tr data-cat="Housing" data-type="expense">
+                <td data-sort="2026-12-05" class="text-nowrap">2026-12-05</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-housing"><i class="bi bi-house" aria-hidden="true"></i></span><span class="fw-semibold">Riverside Rent</span></div></td>
+                <td>Housing</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-1450.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$1,450.00</td>
+              </tr>
+              <tr data-cat="Shopping" data-type="expense">
+                <td data-sort="2026-12-04" class="text-nowrap">2026-12-04</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-shopping"><i class="bi bi-bag" aria-hidden="true"></i></span><span class="fw-semibold">Bookhouse &amp; Co</span></div></td>
+                <td>Shopping</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-37.9" class="text-end fw-semibold text-nowrap amt-out">&minus;$37.90</td>
+              </tr>
+              <tr data-cat="Transfer" data-type="expense">
+                <td data-sort="2026-12-04" class="text-nowrap">2026-12-04</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span><span class="fw-semibold">Transfer to Travel Fund</span></div></td>
+                <td>Transfer</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-300.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$300.00</td>
+              </tr>
+              <tr data-cat="Health" data-type="expense">
+                <td data-sort="2026-12-03" class="text-nowrap">2026-12-03</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-health"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span><span class="fw-semibold">Little Sprout Pharmacy</span></div></td>
+                <td>Health</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-22.15" class="text-end fw-semibold text-nowrap amt-out">&minus;$22.15</td>
+              </tr>
+              <tr data-cat="Income" data-type="income">
+                <td data-sort="2026-12-02" class="text-nowrap">2026-12-02</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-income"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><span class="fw-semibold">Savings interest</span></div></td>
+                <td>Income</td>
+                <td class="text-nowrap">High-yield Savings</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="61.48" class="text-end fw-semibold text-nowrap amt-in">+$61.48</td>
+              </tr>
+              <tr data-cat="Shopping" data-type="expense">
+                <td data-sort="2026-12-02" class="text-nowrap">2026-12-02</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-shopping"><i class="bi bi-bag" aria-hidden="true"></i></span><span class="fw-semibold">Studio desk lamp</span></div></td>
+                <td>Shopping</td>
+                <td class="text-nowrap">Studio Business</td>
+                <td><span class="badge rounded-pill soft-secondary">Refunded</span></td>
+                <td data-sort="-74.99" class="text-end fw-semibold text-nowrap amt-out">&minus;$74.99</td>
+              </tr>
+              <tr data-cat="Entertainment" data-type="expense">
+                <td data-sort="2026-12-01" class="text-nowrap">2026-12-01</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-entertainment"><i class="bi bi-film" aria-hidden="true"></i></span><span class="fw-semibold">Weekend cinema</span></div></td>
+                <td>Entertainment</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-28.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$28.00</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-row text-center p-5 d-none" id="txEmpty"><img src="assets/img/empty-state.svg" width="240" height="160" alt=""><p class="fw-semibold mt-3 mb-1">No transactions match</p><p class="small text-body-secondary mb-0">Try another search or clear the filters.</p></div>
+          <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-body-secondary">December 2026 &middot; 14 of 186 this year</span>
+            <nav aria-label="Transactions pagination"><ul class="pagination pagination-sm mb-0"><li class="page-item disabled"><span class="page-link">Previous</span></li><li class="page-item active" aria-current="page"><span class="page-link">1</span></li><li class="page-item"><a class="page-link" href="#">2</a></li><li class="page-item"><a class="page-link" href="#">3</a></li><li class="page-item"><a class="page-link" href="#">Next</a></li></ul></nav>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Tallyo. Demo data only.</span><span><a href="settings.html">Privacy</a> &middot; <a href="settings.html">Help</a> &middot; v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <div class="modal fade" id="entryModal" tabindex="-1" aria-labelledby="entryLabel">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="entryLabel">New entry</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form class="needs-validation" novalidate>
+        <div class="modal-body">
+          <div class="btn-group w-100 mb-3" role="group" aria-label="Entry type"><input type="radio" class="btn-check" name="enType" id="enOut" checked><label class="btn btn-outline-primary" for="enOut">Expense</label><input type="radio" class="btn-check" name="enType" id="enIn"><label class="btn btn-outline-primary" for="enIn">Income</label></div>
+          <div class="mb-3"><label class="form-label" for="enPayee">Payee</label><input class="form-control" id="enPayee" type="text" required><div class="invalid-feedback">Enter a payee.</div></div>
+          <div class="row g-3"><div class="col-6"><label class="form-label" for="enAmt">Amount</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" id="enAmt" type="number" min="0.01" step="0.01" required></div></div><div class="col-6"><label class="form-label" for="enCat">Category</label><select class="form-select" id="enCat"><option>Dining</option><option>Entertainment</option><option>Groceries</option><option>Health</option><option>Housing</option><option>Income</option><option>Shopping</option><option>Software</option><option>Transfer</option><option>Transport</option><option>Utilities</option></select></div></div>
+          <div class="mt-3"><label class="form-label" for="enNote">Note</label><textarea class="form-control" id="enNote" rows="2"></textarea></div>
+          <div class="alert alert-success mt-3 mb-0 d-none form-success" tabindex="-1" role="status">Entry saved (demo).</div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save entry</button></div>
+      </form>
+    </div></div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

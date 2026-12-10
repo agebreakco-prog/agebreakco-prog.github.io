@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview | Tallyo</title>
+  <meta name="description" content="Tallyo is a Bootstrap 5.3 finance dashboard template for personal budgets and small-business money: cashflow charts, accounts, transactions, budgets, invoices and settings.">
+  <meta name="theme-color" content="#0b7a5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    <aside class="side offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sideLabel">
+      <div class="side-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sideLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5 brand-word">Tallyo</span></a>
+        <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="side-nav" aria-label="Sidebar">
+        <p class="side-heading">Money</p>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="accounts.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Accounts</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="transactions.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Transactions</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="budgets.html"><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Budgets</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="invoices.html"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><span>Invoices</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-sliders" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="side-heading">Workspace</p>
+        <div class="workspace-switch px-3">
+          <label class="visually-hidden" for="wsSelect">Workspace</label>
+          <select class="form-select form-select-sm" id="wsSelect"><option>Personal</option><option>Lindqvist Studio LLC</option><option>Household</option></select>
+        </div>
+      </nav>
+      <div class="side-card m-3 p-3">
+        <p class="fw-semibold mb-1 small">Emergency fund</p>
+        <p class="small text-body-secondary mb-2">$7,400 of $10,000</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Emergency fund progress" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar" style="width: 74%"></div></div>
+        <a class="small fw-semibold" href="budgets.html">View goals</a>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="top-search d-none d-md-block" role="search" action="transactions.html">
+          <label class="visually-hidden" for="globalSearch">Search transactions</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" name="q" type="search" placeholder="Search payees, invoices, notes...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <a class="btn btn-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1" href="transactions.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add entry</a>
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Alerts, 2 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 alert-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Alerts</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="invoices.html"><i class="bi bi-check-circle text-success" aria-hidden="true"></i><span class="small">Invoice INV-0142 was paid<br><span class="text-body-secondary">12 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="budgets.html"><i class="bi bi-exclamation-circle text-warning" aria-hidden="true"></i><span class="small">Dining budget at 91%<br><span class="text-body-secondary">This morning</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="accounts.html"><i class="bi bi-bank text-primary" aria-hidden="true"></i><span class="small">Savings interest posted<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Ava Lindqvist</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Good morning, Ava</h1>
+            <p class="text-body-secondary mb-0">Here is where your money stands on Wednesday, 10 December.</p>
+          </div>
+          <div class="d-flex gap-2"><button class="btn btn-outline-secondary" type="button"><i class="bi bi-download me-1" aria-hidden="true"></i>Export</button><a class="btn btn-primary" href="budgets.html"><i class="bi bi-bullseye me-1" aria-hidden="true"></i>Set a goal</a></div>
+        </div>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-xl-5">
+            <div class="balance-card h-100 p-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <div><p class="mb-1 opacity-75">Net worth</p><p class="display-6 fw-bold mb-1 tabular">$38,700.96</p><p class="mb-0 small"><span class="badge bg-white text-success-emphasis"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 3.4%</span> <span class="opacity-75">since November</span></p></div>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-glass" type="button" data-bs-toggle="dropdown" aria-expanded="false">USD <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                  <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">USD</a></li><li><a class="dropdown-item" href="#">EUR</a></li><li><a class="dropdown-item" href="#">GBP</a></li></ul>
+                </div>
+              </div>
+              <svg class="spark mt-3" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 L25 52 L50 55 L75 44 L100 47 L125 38 L150 40 L175 30 L200 33 L225 22 L250 25 L275 14 L300 10 L300 70 L0 70Z" fill="#fff" fill-opacity=".15"/><path d="M0 58 L25 52 L50 55 L75 44 L100 47 L125 38 L150 40 L175 30 L200 33 L225 22 L250 25 L275 14 L300 10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-light btn-sm fw-semibold" href="transactions.html"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add expense</a>
+                <a class="btn btn-glass btn-sm" href="accounts.html"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>Transfer</a>
+                <a class="btn btn-glass btn-sm" href="invoices.html"><i class="bi bi-send me-1" aria-hidden="true"></i>Send invoice</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-7">
+            <div class="row g-3 g-md-4">
+          <div class="col-sm-6">
+            <div class="card kpi h-100">
+              <div class="card-body d-flex align-items-start justify-content-between gap-2">
+                <div><p class="text-body-secondary small mb-1">Income (Dec)</p><p class="h4 fw-bold mb-1 tabular">$6,711.48</p><p class="small mb-0 text-success-emphasis"><i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i>+9.2%</p></div>
+                <span class="icon-box ic-success"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card kpi h-100">
+              <div class="card-body d-flex align-items-start justify-content-between gap-2">
+                <div><p class="text-body-secondary small mb-1">Spending (Dec)</p><p class="h4 fw-bold mb-1 tabular">$2,647.00</p><p class="small mb-0 text-violet"><i class="bi bi-graph-down-arrow me-1" aria-hidden="true"></i>-4.8%</p></div>
+                <span class="icon-box ic-violet"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card kpi h-100">
+              <div class="card-body d-flex align-items-start justify-content-between gap-2">
+                <div><p class="text-body-secondary small mb-1">Saved this month</p><p class="h4 fw-bold mb-1 tabular">$4,064.48</p><p class="small mb-0 text-success-emphasis"><i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i>61% rate</p></div>
+                <span class="icon-box ic-primary"><i class="bi bi-piggy-bank" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card kpi h-100">
+              <div class="card-body d-flex align-items-start justify-content-between gap-2">
+                <div><p class="text-body-secondary small mb-1">Unpaid invoices</p><p class="h4 fw-bold mb-1 tabular">$2,950.00</p><p class="small mb-0 text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>3 open</p></div>
+                <span class="icon-box ic-warning"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-xl-8">
+            <div class="card h-100">
+              <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Cashflow</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Cashflow range"><input type="radio" class="btn-check" name="cfRange" id="cf6" value="6"><label class="btn btn-outline-secondary" for="cf6">6 months</label><input type="radio" class="btn-check" name="cfRange" id="cf12" value="12" checked><label class="btn btn-outline-secondary" for="cf12">12 months</label></div></div>
+              <div class="card-body"><div class="chart-box chart-box-lg"><canvas id="cashflowChart" role="img" aria-label="Bar chart of monthly income and spending with a net savings line">Monthly income ranged from 5.2 to 6.7 thousand dollars, spending from 2.2 to 3.6 thousand.</canvas></div></div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Spending by category</h2><span class="small text-body-secondary">December</span></div>
+              <div class="card-body">
+                <div class="chart-box chart-box-sm"><canvas id="spendChart" role="img" aria-label="Doughnut chart of December spending by category">Housing 1,450, groceries 412, dining 228, transport 96, shopping 213, other 248 dollars.</canvas><div class="doughnut-center"><span class="small text-body-secondary">Total</span><strong class="tabular">$2,647</strong></div></div>
+                <ul class="list-unstyled small mt-3 mb-0 legend">
+                  <li><span class="dot" style="background:#0b7a5c"></span>Housing<span class="ms-auto fw-semibold tabular">$1,450</span><span class="text-body-secondary small pct">55%</span></li>
+                  <li><span class="dot" style="background:#14b886"></span>Groceries<span class="ms-auto fw-semibold tabular">$412</span><span class="text-body-secondary small pct">16%</span></li>
+                  <li><span class="dot" style="background:#6d28d9"></span>Dining<span class="ms-auto fw-semibold tabular">$228</span><span class="text-body-secondary small pct">9%</span></li>
+                  <li><span class="dot" style="background:#f59e0b"></span>Transport<span class="ms-auto fw-semibold tabular">$96</span><span class="text-body-secondary small pct">4%</span></li>
+                  <li><span class="dot" style="background:#0ea5e9"></span>Shopping<span class="ms-auto fw-semibold tabular">$213</span><span class="text-body-secondary small pct">8%</span></li>
+                  <li><span class="dot" style="background:#94a3b8"></span>Other<span class="ms-auto fw-semibold tabular">$248</span><span class="text-body-secondary small pct">9%</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-xl-8">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Recent transactions</h2><a class="btn btn-sm btn-outline-primary" href="transactions.html">View all</a></div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 tx-table">
+                  <thead><tr><th scope="col">Date</th><th scope="col">Payee</th><th scope="col">Category</th><th scope="col">Account</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead>
+                  <tbody>
+              <tr data-cat="Groceries" data-type="expense">
+                <td data-sort="2026-12-09" class="text-nowrap">2026-12-09</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-groceries"><i class="bi bi-basket" aria-hidden="true"></i></span><span class="fw-semibold">Greenleaf Market</span></div></td>
+                <td>Groceries</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-86.42" class="text-end fw-semibold text-nowrap amt-out">&minus;$86.42</td>
+              </tr>
+              <tr data-cat="Income" data-type="income">
+                <td data-sort="2026-12-09" class="text-nowrap">2026-12-09</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-income"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><span class="fw-semibold">Client payment - Norvik Labs</span></div></td>
+                <td>Income</td>
+                <td class="text-nowrap">Studio Business</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="2400.0" class="text-end fw-semibold text-nowrap amt-in">+$2,400.00</td>
+              </tr>
+              <tr data-cat="Transport" data-type="expense">
+                <td data-sort="2026-12-08" class="text-nowrap">2026-12-08</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-transport"><i class="bi bi-bus-front" aria-hidden="true"></i></span><span class="fw-semibold">City Transit pass</span></div></td>
+                <td>Transport</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-64.0" class="text-end fw-semibold text-nowrap amt-out">&minus;$64.00</td>
+              </tr>
+              <tr data-cat="Dining" data-type="expense">
+                <td data-sort="2026-12-08" class="text-nowrap">2026-12-08</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-dining"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span class="fw-semibold">Corner Bistro</span></div></td>
+                <td>Dining</td>
+                <td class="text-nowrap">Rewards Card</td>
+                <td><span class="badge rounded-pill soft-warning">Pending</span></td>
+                <td data-sort="-42.7" class="text-end fw-semibold text-nowrap amt-out">&minus;$42.70</td>
+              </tr>
+              <tr data-cat="Utilities" data-type="expense">
+                <td data-sort="2026-12-07" class="text-nowrap">2026-12-07</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-utilities"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><span class="fw-semibold">Brightline Energy</span></div></td>
+                <td>Utilities</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="-118.35" class="text-end fw-semibold text-nowrap amt-out">&minus;$118.35</td>
+              </tr>
+              <tr data-cat="Income" data-type="income">
+                <td data-sort="2026-12-06" class="text-nowrap">2026-12-06</td>
+                <td><div class="d-flex align-items-center gap-2"><span class="cat-ic cat-income"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><span class="fw-semibold">Salary - Fernway Design</span></div></td>
+                <td>Income</td>
+                <td class="text-nowrap">Everyday Checking</td>
+                <td><span class="badge rounded-pill soft-success">Cleared</span></td>
+                <td data-sort="4250.0" class="text-end fw-semibold text-nowrap amt-in">+$4,250.00</td>
+              </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card mb-3 mb-md-4">
+              <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Accounts</h2><a class="small" href="accounts.html">Manage</a></div>
+              <div class="card-body py-1">
+                <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex align-items-center gap-3 px-0"><span class="icon-box icon-sm ic-primary"><i class="bi bi-wallet2" aria-hidden="true"></i></span><div class="flex-grow-1 min-w-0"><p class="mb-0 fw-semibold text-truncate">Everyday Checking</p><p class="mb-0 small text-body-secondary">Northbank &middot; &bull;&bull;4821</p></div><span class="fw-semibold tabular ">$6,240.18</span></li>
+                <li class="list-group-item d-flex align-items-center gap-3 px-0"><span class="icon-box icon-sm ic-success"><i class="bi bi-piggy-bank" aria-hidden="true"></i></span><div class="flex-grow-1 min-w-0"><p class="mb-0 fw-semibold text-truncate">High-yield Savings</p><p class="mb-0 small text-body-secondary">Northbank &middot; &bull;&bull;9310</p></div><span class="fw-semibold tabular ">$18,450.00</span></li>
+                <li class="list-group-item d-flex align-items-center gap-3 px-0"><span class="icon-box icon-sm ic-violet"><i class="bi bi-briefcase" aria-hidden="true"></i></span><div class="flex-grow-1 min-w-0"><p class="mb-0 fw-semibold text-truncate">Studio Business</p><p class="mb-0 small text-body-secondary">Harbor Credit Union &middot; &bull;&bull;2207</p></div><span class="fw-semibold tabular ">$12,985.40</span></li>
+                <li class="list-group-item d-flex align-items-center gap-3 px-0"><span class="icon-box icon-sm ic-warning"><i class="bi bi-credit-card" aria-hidden="true"></i></span><div class="flex-grow-1 min-w-0"><p class="mb-0 fw-semibold text-truncate">Rewards Card</p><p class="mb-0 small text-body-secondary">Northbank &middot; &bull;&bull;7756</p></div><span class="fw-semibold tabular amt-out">&minus;$1,284.62</span></li>
+                <li class="list-group-item d-flex align-items-center gap-3 px-0"><span class="icon-box icon-sm ic-info"><i class="bi bi-airplane" aria-hidden="true"></i></span><div class="flex-grow-1 min-w-0"><p class="mb-0 fw-semibold text-truncate">Travel Fund</p><p class="mb-0 small text-body-secondary">Harbor Credit Union &middot; &bull;&bull;5512</p></div><span class="fw-semibold tabular ">$2,310.00</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Upcoming bills</h2></div>
+              <div class="card-body">
+                <ul class="list-unstyled mb-0 bills">
+                  <li><span class="bill-date"><strong>12</strong>Dec</span><div class="flex-grow-1"><p class="mb-0 fw-semibold">Brightline Energy</p><p class="mb-0 small text-body-secondary">Autopay &middot; Checking</p></div><span class="fw-semibold tabular">$118.00</span></li>
+                  <li><span class="bill-date"><strong>15</strong>Dec</span><div class="flex-grow-1"><p class="mb-0 fw-semibold">Rewards Card</p><p class="mb-0 small text-body-secondary">Statement balance</p></div><span class="fw-semibold tabular">$1,284.62</span></li>
+                  <li><span class="bill-date"><strong>01</strong>Jan</span><div class="flex-grow-1"><p class="mb-0 fw-semibold">Riverside Rent</p><p class="mb-0 small text-body-secondary">Standing order</p></div><span class="fw-semibold tabular">$1,450.00</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Tallyo. Demo data only.</span><span><a href="settings.html">Privacy</a> &middot; <a href="settings.html">Help</a> &middot; v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
