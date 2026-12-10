@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate | Hearthwell</title>
+  <meta name="description" content="Donate to Hearthwell once or monthly.">
+  <meta name="theme-color" content="#b5452b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Hearthwell</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="causes.html">Causes</a></li>
+          <li class="nav-item"><a class="nav-link" href="volunteer.html">Volunteer</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          </ul>
+          <a class="btn btn-primary" href="donate.html"><i class="bi bi-heart-fill me-1" aria-hidden="true"></i> Donate</a>
+        </div>
+      </div>
+    </nav>
+  </header>  <main id="main">
+    <section class="page-head">
+      <div class="container text-center">
+        <p class="eyebrow">Donate</p>
+        <h1 class="display-5 fw-bold">Make a gift that keeps someone warm</h1>
+        <p class="lead mx-auto mb-0" style="max-width: 620px;">Secure demo form. Choose an amount, pick once or monthly, and see what your gift does.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-5 justify-content-center">
+          <div class="col-lg-7">
+            <form class="donate-form card border-0 p-4 p-md-5 needs-validation" id="donateForm" novalidate>
+              <fieldset class="mb-4">
+                <legend class="h5 fw-bold">1. How often?</legend>
+                <div class="freq-toggle" role="group" aria-label="Donation frequency">
+                  <input type="radio" class="btn-check" name="freq" id="freqOnce" value="once"><label class="btn" for="freqOnce">One-off</label>
+                  <input type="radio" class="btn-check" name="freq" id="freqMonthly" value="monthly" checked><label class="btn" for="freqMonthly"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Monthly</label>
+                </div>
+              </fieldset>
+              <fieldset class="mb-4">
+                <legend class="h5 fw-bold">2. Choose an amount</legend>
+                <div class="amount-grid">
+                    <input type="radio" class="btn-check" name="amount" id="amt15" value="15"><label class="btn btn-amount" for="amt15">&euro;15</label>
+                    <input type="radio" class="btn-check" name="amount" id="amt30" value="30"><label class="btn btn-amount" for="amt30">&euro;30</label>
+                    <input type="radio" class="btn-check" name="amount" id="amt50" value="50" checked><label class="btn btn-amount" for="amt50">&euro;50</label>
+                    <input type="radio" class="btn-check" name="amount" id="amt100" value="100"><label class="btn btn-amount" for="amt100">&euro;100</label>
+                    <input type="radio" class="btn-check" name="amount" id="amt250" value="250"><label class="btn btn-amount" for="amt250">&euro;250</label>
+                </div>
+                <div class="mt-3">
+                  <label class="form-label" for="amtCustom">Or enter another amount (EUR)</label>
+                  <div class="input-group"><span class="input-group-text">&euro;</span><input class="form-control" id="amtCustom" type="number" min="5" step="1" inputmode="numeric" placeholder="e.g. 75"></div>
+                </div>
+                <p class="impact-line mt-3 mb-0" id="impactLine" aria-live="polite">&euro;50 a month pays for 2 weeks of hot meals for a family.</p>
+              </fieldset>
+              <fieldset class="mb-4">
+                <legend class="h5 fw-bold">3. Your details</legend>
+                <div class="row g-3">
+                  <div class="col-12"><label class="form-label" for="dCause">Give to</label><select class="form-select" id="dCause"><option selected>Where it is needed most</option><option>Clean water for Riverbend</option><option>School places for 300 kids</option><option>Warm meals this winter</option><option>Plant 10,000 trees</option><option>Safe homes for families</option><option>Mobile health clinic</option></select></div>
+                  <div class="col-sm-6"><label class="form-label" for="dFirst">First name</label><input class="form-control" id="dFirst" type="text" autocomplete="given-name" required><div class="invalid-feedback">Enter your first name.</div></div>
+                  <div class="col-sm-6"><label class="form-label" for="dLast">Last name</label><input class="form-control" id="dLast" type="text" autocomplete="family-name" required><div class="invalid-feedback">Enter your last name.</div></div>
+                  <div class="col-12"><label class="form-label" for="dEmail">Email</label><input class="form-control" id="dEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                  <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="dFees" checked><label class="form-check-label" for="dFees">Add 3% to cover card fees so 100% reaches the cause</label></div></div>
+                  <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="dAnon"><label class="form-check-label" for="dAnon">Keep my name off the public donor list</label></div></div>
+                </div>
+              </fieldset>
+              <button class="btn btn-primary btn-lg w-100" type="submit" id="donateBtn">Donate &euro;51.50 monthly</button>
+              <p class="small text-body-secondary text-center mt-3 mb-0"><i class="bi bi-lock-fill" aria-hidden="true"></i> Demo form only: connect it to your payment provider.</p>
+              <div class="alert alert-success d-none form-success mt-3 mb-0" tabindex="-1" role="status">Thank you! A receipt is on its way to your inbox.</div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <div class="summary-card p-4 rounded-4 mb-4">
+              <h2 class="h5 fw-bold">Your gift</h2>
+              <ul class="list-unstyled budget-list mb-0">
+                <li><span>Amount</span><span id="sumAmount">&euro;50.00</span></li>
+                <li><span>Card fees covered</span><span id="sumFees">&euro;1.50</span></li>
+                <li><span>Frequency</span><span id="sumFreq">Monthly</span></li>
+                <li class="fw-bold"><span>Total</span><span id="sumTotal">&euro;51.50</span></li>
+                <li><span>Per year</span><span id="sumYear">&euro;618.00</span></li>
+              </ul>
+            </div>
+            <div class="info-hw p-4 rounded-4">
+              <h2 class="h5 fw-bold">Where the money goes</h2>
+              <div class="split-bar my-3" role="img" aria-label="87% programmes, 8% fundraising, 5% administration"><span style="width: 87%"></span><span style="width: 8%"></span><span style="width: 5%"></span></div>
+              <ul class="list-unstyled small mb-0 legend-hw">
+                <li><span class="dot dot-1"></span>87% programmes</li>
+                <li><span class="dot dot-2"></span>8% fundraising</li>
+                <li><span class="dot dot-3"></span>5% administration</li>
+              </ul>
+              <a class="small d-inline-block mt-3" href="about.html#transparency">See the full report <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-hw pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Hearthwell</a>
+          <p class="mt-3 mb-3">A community foundation funding clean water, school places, warm meals and safe homes since 2009.</p>
+          <p class="small mb-0">Registered charity no. 0000000 &middot; Fictional organisation for demo purposes.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="causes.html">Our causes</a></li>
+            <li><a href="campaign.html">Winter appeal</a></li>
+            <li><a href="news.html">News &amp; stories</a></li>
+            <li><a href="about.html">Transparency</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Get involved</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="donate.html">Give once</a></li>
+            <li><a href="donate.html">Give monthly</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="volunteer.html">Fundraise</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Monthly letter</h2>
+          <form class="needs-validation" novalidate>
+            <label class="visually-hidden" for="nlEmail">Email address</label>
+            <div class="input-group">
+              <input class="form-control" id="nlEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn-honey" type="submit">Subscribe</button>
+            </div>
+            <div class="alert alert-success d-none form-success mt-2 mb-0 py-2 small" tabindex="-1" role="status">Thank you, see you in your inbox.</div>
+          </form>
+          <p class="small mt-3 mb-0"><a href="mailto:hello@hearthwell.example">hello@hearthwell.example</a> &middot; <a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-light-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Hearthwell Foundation</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Hearthwell on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Hearthwell on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Hearthwell on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
