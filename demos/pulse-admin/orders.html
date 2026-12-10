@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders | Pulse Admin</title>
+  <meta name="description" content="Pulse Admin is a clean Bootstrap 5.3 admin dashboard template with Chart.js charts, data tables, forms and authentication pages.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="admin-layout">
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+      <div class="sidebar-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sidebarLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5">Pulse</span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Sidebar">
+        <p class="sidebar-heading">Main</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="orders.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Orders</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="charts.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Analytics</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="forms.html"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Forms</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-gear" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="sidebar-heading">Pages</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>Log in</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="register.html"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Register</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="forgot-password.html"><i class="bi bi-key" aria-hidden="true"></i><span>Forgot password</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="404.html"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Error 404</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-card m-3 p-3 rounded-3">
+        <p class="fw-semibold mb-1">Storage 72% used</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar bg-info" style="width: 72%"></div></div>
+        <a class="small" href="profile.html">Upgrade plan</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="topbar-search d-none d-md-block" role="search" action="#">
+          <label class="visually-hidden" for="globalSearch">Search</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" type="search" placeholder="Search orders, customers...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 notif-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Notifications</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="orders.html"><i class="bi bi-bag-check text-success" aria-hidden="true"></i><span class="small">New order #10482 from Liis M.<br><span class="text-body-secondary">2 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="charts.html"><i class="bi bi-graph-up text-primary" aria-hidden="true"></i><span class="small">Revenue goal reached<br><span class="text-body-secondary">1 hour ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="profile.html"><i class="bi bi-shield-lock text-warning" aria-hidden="true"></i><span class="small">New sign-in from Chrome<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar-1.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Erik Saar</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Orders</h1>
+            <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Orders</li></ol></nav>
+          </div>
+          <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#orderModal"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add order</button>
+        </div>
+        <div class="card">
+          <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <div class="input-group table-search"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span><label class="visually-hidden" for="tableFilter">Filter orders</label><input class="form-control" id="tableFilter" type="search" placeholder="Filter by name, email or ID" data-table-filter="#ordersTable"></div>
+            <label class="visually-hidden" for="statusFilter">Status</label>
+            <select class="form-select w-auto" id="statusFilter" data-status-filter="#ordersTable"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Shipped</option><option>Refunded</option><option>Cancelled</option></select>
+            <span class="ms-auto small text-body-secondary" id="rowCount" aria-live="polite">10 orders</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 sortable" id="ordersTable">
+              <thead><tr><th scope="col"><input class="form-check-input" type="checkbox" id="selAll" aria-label="Select all orders"></th><th scope="col"><button class="sort-btn" type="button" data-sort-col="1">Order <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col"><button class="sort-btn" type="button" data-sort-col="2">Customer <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col"><button class="sort-btn" type="button" data-sort-col="3">Date <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col"><button class="sort-btn" type="button" data-sort-col="4">Total <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel0" aria-label="Select order #10482"></td><td class="fw-semibold">#10482</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">LM</span><span>Liis Mets<br><span class="small text-body-secondary">liis@example.com</span></span></div></td><td data-sort="2026-12-09">2026-12-09</td><td data-sort="129.0">&euro;129.00</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10482"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel1" aria-label="Select order #10481"></td><td class="fw-semibold">#10481</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">TB</span><span>Tomas Berg<br><span class="small text-body-secondary">tomas@example.com</span></span></div></td><td data-sort="2026-12-09">2026-12-09</td><td data-sort="54.5">&euro;54.50</td><td><span class="badge rounded-pill badge-soft-warning">Pending</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10481"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel2" aria-label="Select order #10480"></td><td class="fw-semibold">#10480</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">SR</span><span>Sofia Rand<br><span class="small text-body-secondary">sofia@example.com</span></span></div></td><td data-sort="2026-12-08">2026-12-08</td><td data-sort="310.2">&euro;310.20</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10480"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel3" aria-label="Select order #10479"></td><td class="fw-semibold">#10479</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">OL</span><span>Oskar Lepp<br><span class="small text-body-secondary">oskar@example.com</span></span></div></td><td data-sort="2026-12-08">2026-12-08</td><td data-sort="18.9">&euro;18.90</td><td><span class="badge rounded-pill badge-soft-secondary">Refunded</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10479"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel4" aria-label="Select order #10478"></td><td class="fw-semibold">#10478</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">MK</span><span>Maria Kuusk<br><span class="small text-body-secondary">maria@example.com</span></span></div></td><td data-sort="2026-12-07">2026-12-07</td><td data-sort="76.4">&euro;76.40</td><td><span class="badge rounded-pill badge-soft-info">Shipped</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10478"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel5" aria-label="Select order #10477"></td><td class="fw-semibold">#10477</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">JK</span><span>Jonas Kivi<br><span class="small text-body-secondary">jonas@example.com</span></span></div></td><td data-sort="2026-12-07">2026-12-07</td><td data-sort="212.0">&euro;212.00</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10477"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel6" aria-label="Select order #10476"></td><td class="fw-semibold">#10476</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">EL</span><span>Emma Laur<br><span class="small text-body-secondary">emma@example.com</span></span></div></td><td data-sort="2026-12-06">2026-12-06</td><td data-sort="45.0">&euro;45.00</td><td><span class="badge rounded-pill badge-soft-warning">Pending</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10476"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel7" aria-label="Select order #10475"></td><td class="fw-semibold">#10475</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">KI</span><span>Karl Ilves<br><span class="small text-body-secondary">karl@example.com</span></span></div></td><td data-sort="2026-12-06">2026-12-06</td><td data-sort="99.99">&euro;99.99</td><td><span class="badge rounded-pill badge-soft-info">Shipped</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10475"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel8" aria-label="Select order #10474"></td><td class="fw-semibold">#10474</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">NP</span><span>Nora Pihl<br><span class="small text-body-secondary">nora@example.com</span></span></div></td><td data-sort="2026-12-05">2026-12-05</td><td data-sort="154.3">&euro;154.30</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10474"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" id="sel9" aria-label="Select order #10473"></td><td class="fw-semibold">#10473</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">RO</span><span>Rasmus Org<br><span class="small text-body-secondary">rasmus@example.com</span></span></div></td><td data-sort="2026-12-05">2026-12-05</td><td data-sort="33.1">&euro;33.10</td><td><span class="badge rounded-pill badge-soft-danger">Cancelled</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10473"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-body-secondary">Showing 1-10 of 248</span>
+            <nav aria-label="Orders pagination"><ul class="pagination pagination-sm mb-0"><li class="page-item disabled"><span class="page-link">Previous</span></li><li class="page-item active" aria-current="page"><span class="page-link">1</span></li><li class="page-item"><a class="page-link" href="#">2</a></li><li class="page-item"><a class="page-link" href="#">3</a></li><li class="page-item"><a class="page-link" href="#">Next</a></li></ul></nav>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Pulse Admin</span><span>v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="orderModalLabel">Add order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="moCustomer">Customer</label><input class="form-control" id="moCustomer" type="text"></div>
+          <div class="row g-3"><div class="col-6"><label class="form-label" for="moTotal">Total (&euro;)</label><input class="form-control" id="moTotal" type="number" step="0.01"></div><div class="col-6"><label class="form-label" for="moStatus">Status</label><select class="form-select" id="moStatus"><option>Paid</option><option>Pending</option></select></div></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save order</button></div>
+      </form>
+    </div></div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

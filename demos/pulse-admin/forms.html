@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms | Pulse Admin</title>
+  <meta name="description" content="Pulse Admin is a clean Bootstrap 5.3 admin dashboard template with Chart.js charts, data tables, forms and authentication pages.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="admin-layout">
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+      <div class="sidebar-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sidebarLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5">Pulse</span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Sidebar">
+        <p class="sidebar-heading">Main</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="orders.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Orders</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="charts.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Analytics</span></a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="forms.html"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Forms</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-gear" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="sidebar-heading">Pages</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>Log in</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="register.html"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Register</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="forgot-password.html"><i class="bi bi-key" aria-hidden="true"></i><span>Forgot password</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="404.html"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Error 404</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-card m-3 p-3 rounded-3">
+        <p class="fw-semibold mb-1">Storage 72% used</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar bg-info" style="width: 72%"></div></div>
+        <a class="small" href="profile.html">Upgrade plan</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="topbar-search d-none d-md-block" role="search" action="#">
+          <label class="visually-hidden" for="globalSearch">Search</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" type="search" placeholder="Search orders, customers...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 notif-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Notifications</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="orders.html"><i class="bi bi-bag-check text-success" aria-hidden="true"></i><span class="small">New order #10482 from Liis M.<br><span class="text-body-secondary">2 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="charts.html"><i class="bi bi-graph-up text-primary" aria-hidden="true"></i><span class="small">Revenue goal reached<br><span class="text-body-secondary">1 hour ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="profile.html"><i class="bi bi-shield-lock text-warning" aria-hidden="true"></i><span class="small">New sign-in from Chrome<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar-1.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Erik Saar</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Forms</h1>
+            <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Forms</li></ol></nav>
+          </div>
+          
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-xl-8">
+            <form class="card needs-validation" novalidate>
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">New product</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-8"><label class="form-label" for="pName">Product name</label><input class="form-control" id="pName" type="text" required><div class="invalid-feedback">Name is required.</div></div>
+                  <div class="col-md-4"><label class="form-label" for="pSku">SKU</label><input class="form-control" id="pSku" type="text" placeholder="PL-0001" pattern="[A-Z]{2}-[0-9]{4}" aria-describedby="skuHelp" required><div id="skuHelp" class="form-text">Format: AB-1234</div><div class="invalid-feedback">Use the format AB-1234.</div></div>
+                  <div class="col-12"><label class="form-label" for="pDesc">Description</label><textarea class="form-control" id="pDesc" rows="4"></textarea></div>
+                  <div class="col-md-4"><label class="form-label" for="pPrice">Price</label><div class="input-group"><span class="input-group-text">&euro;</span><input class="form-control" id="pPrice" type="number" min="0" step="0.01" required><div class="invalid-feedback">Enter a price.</div></div></div>
+                  <div class="col-md-4"><label class="form-label" for="pStock">Stock</label><input class="form-control" id="pStock" type="number" min="0" value="10"></div>
+                  <div class="col-md-4"><label class="form-label" for="pCat">Category</label><select class="form-select" id="pCat" required><option value="">Choose...</option><option>Home</option><option>Office</option><option>Outdoor</option></select><div class="invalid-feedback">Pick a category.</div></div>
+                  <div class="col-12"><label class="form-label" for="pImages">Images</label><input class="form-control" id="pImages" type="file" multiple accept="image/*"></div>
+                  <div class="col-md-6">
+                    <fieldset><legend class="form-label fs-6">Visibility</legend>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="vis" id="visPub" checked><label class="form-check-label" for="visPub">Published</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="vis" id="visDraft"><label class="form-check-label" for="visDraft">Draft</label></div>
+                    </fieldset>
+                  </div>
+                  <div class="col-md-6">
+                    <fieldset><legend class="form-label fs-6">Options</legend>
+                      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="optFeat"><label class="form-check-label" for="optFeat">Featured product</label></div>
+                      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="optTax" checked><label class="form-check-label" for="optTax">Charge tax</label></div>
+                    </fieldset>
+                  </div>
+                  <div class="col-12"><label class="form-label" for="pDiscount">Discount</label> <span class="small text-body-secondary">(<output id="discountOut">10</output>%)</span><input class="form-range" id="pDiscount" type="range" min="0" max="50" value="10"></div>
+                </div>
+                <div class="alert alert-success mt-3 d-none form-success" tabindex="-1" role="status">Product saved.</div>
+              </div>
+              <div class="card-footer d-flex justify-content-end gap-2"><button class="btn btn-outline-secondary" type="reset">Reset</button><button class="btn btn-primary" type="submit">Save product</button></div>
+            </form>
+          </div>
+          <div class="col-xl-4">
+            <div class="card mb-3 mb-md-4">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Input sizes &amp; states</h2></div>
+              <div class="card-body">
+                <label class="form-label" for="exSm">Small</label><input class="form-control form-control-sm mb-2" id="exSm" type="text" placeholder=".form-control-sm">
+                <label class="form-label" for="exLg">Large</label><input class="form-control form-control-lg mb-2" id="exLg" type="text" placeholder=".form-control-lg">
+                <label class="form-label" for="exDis">Disabled</label><input class="form-control mb-2" id="exDis" type="text" value="Read only value" disabled>
+                <label class="form-label" for="exValid">Valid</label><input class="form-control is-valid mb-2" id="exValid" type="text" value="Looks good">
+                <label class="form-label" for="exInvalid">Invalid</label><input class="form-control is-invalid" id="exInvalid" type="text" value="Wrong value">
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Floating labels</h2></div>
+              <div class="card-body">
+                <div class="form-floating mb-3"><input class="form-control" id="flEmail" type="email" placeholder="name@example.com"><label for="flEmail">Email address</label></div>
+                <div class="form-floating"><select class="form-select" id="flSel"><option>Estonia</option><option>Finland</option><option>Latvia</option></select><label for="flSel">Country</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Pulse Admin</span><span>v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

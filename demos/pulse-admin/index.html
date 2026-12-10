@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Pulse Admin</title>
+  <meta name="description" content="Pulse Admin is a clean Bootstrap 5.3 admin dashboard template with Chart.js charts, data tables, forms and authentication pages.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="admin-layout">
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+      <div class="sidebar-brand d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" id="sidebarLabel"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span class="fw-bold fs-5">Pulse</span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Sidebar">
+        <p class="sidebar-heading">Main</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="orders.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Orders</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="charts.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Analytics</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="forms.html"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Forms</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-gear" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+        <p class="sidebar-heading">Pages</p>
+        <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>Log in</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="register.html"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Register</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="forgot-password.html"><i class="bi bi-key" aria-hidden="true"></i><span>Forgot password</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="404.html"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Error 404</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-card m-3 p-3 rounded-3">
+        <p class="fw-semibold mb-1">Storage 72% used</p>
+        <div class="progress mb-2" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="height: 6px;"><div class="progress-bar bg-info" style="width: 72%"></div></div>
+        <a class="small" href="profile.html">Upgrade plan</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar d-flex align-items-center gap-2 gap-md-3 px-3 px-md-4">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button>
+        <form class="topbar-search d-none d-md-block" role="search" action="#">
+          <label class="visually-hidden" for="globalSearch">Search</label>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="globalSearch" type="search" placeholder="Search orders, customers...">
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+          <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread"><i class="bi bi-bell" aria-hidden="true"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"><span class="visually-hidden">unread</span></span></button>
+            <div class="dropdown-menu dropdown-menu-end shadow p-0 notif-menu">
+              <p class="px-3 py-2 fw-semibold border-bottom mb-0">Notifications</p>
+              <a class="dropdown-item py-2 d-flex gap-2" href="orders.html"><i class="bi bi-bag-check text-success" aria-hidden="true"></i><span class="small">New order #10482 from Liis M.<br><span class="text-body-secondary">2 min ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="charts.html"><i class="bi bi-graph-up text-primary" aria-hidden="true"></i><span class="small">Revenue goal reached<br><span class="text-body-secondary">1 hour ago</span></span></a>
+              <a class="dropdown-item py-2 d-flex gap-2" href="profile.html"><i class="bi bi-shield-lock text-warning" aria-hidden="true"></i><span class="small">New sign-in from Chrome<br><span class="text-body-secondary">Yesterday</span></span></a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center gap-2 px-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img src="assets/img/avatar-1.svg" width="36" height="36" class="rounded-circle" alt=""><span class="d-none d-md-inline fw-semibold">Erik Saar</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-gear me-2" aria-hidden="true"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Dashboard</h1>
+            <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Dashboard</li></ol></nav>
+          </div>
+          <div class="d-flex gap-2"><button class="btn btn-outline-secondary" type="button"><i class="bi bi-download me-1" aria-hidden="true"></i>Export</button><a class="btn btn-primary" href="forms.html"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New product</a></div>
+        </div>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100">
+              <div class="card-body d-flex justify-content-between">
+                <div><p class="text-body-secondary small mb-1">Revenue</p><p class="h3 fw-bold mb-1">&euro;48,210</p><p class="small mb-0 text-success"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +12.4% <span class="text-body-secondary">vs last month</span></p></div>
+                <span class="icon-box icon-primary"><i class="bi bi-currency-euro" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100">
+              <div class="card-body d-flex justify-content-between">
+                <div><p class="text-body-secondary small mb-1">Orders</p><p class="h3 fw-bold mb-1">1,284</p><p class="small mb-0 text-success"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +8.1% <span class="text-body-secondary">vs last month</span></p></div>
+                <span class="icon-box icon-info"><i class="bi bi-bag" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100">
+              <div class="card-body d-flex justify-content-between">
+                <div><p class="text-body-secondary small mb-1">Customers</p><p class="h3 fw-bold mb-1">9,830</p><p class="small mb-0 text-success"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +3.2% <span class="text-body-secondary">vs last month</span></p></div>
+                <span class="icon-box icon-success"><i class="bi bi-people" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100">
+              <div class="card-body d-flex justify-content-between">
+                <div><p class="text-body-secondary small mb-1">Refund rate</p><p class="h3 fw-bold mb-1">1.8%</p><p class="small mb-0 text-danger"><i class="bi bi-arrow-down-right" aria-hidden="true"></i> -0.4% <span class="text-body-secondary">vs last month</span></p></div>
+                <span class="icon-box icon-warning"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-md-4 mb-4">
+          <div class="col-xl-8">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Revenue overview</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Revenue range"><input type="radio" class="btn-check" name="range" id="r7"><label class="btn btn-outline-secondary" for="r7">3M</label><input type="radio" class="btn-check" name="range" id="r30"><label class="btn btn-outline-secondary" for="r30">6M</label><input type="radio" class="btn-check" name="range" id="r12" checked><label class="btn btn-outline-secondary" for="r12">12M</label></div></div>
+              <div class="card-body"><div class="chart-box"><canvas id="revenueChart" role="img" aria-label="Line chart of revenue and orders for the last 12 months">Revenue grew from 28 to 48 thousand euro over 12 months.</canvas></div></div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card h-100">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Sales by channel</h2></div>
+              <div class="card-body"><div class="chart-box chart-box-sm"><canvas id="channelChart" role="img" aria-label="Doughnut chart: online store 52%, marketplace 28%, retail 12%, other 8%">Online store 52%, marketplace 28%, retail 12%, other 8%.</canvas></div>
+                <ul class="list-unstyled small mt-3 mb-0 legend-list">
+                  <li><span class="dot" style="background:#2563eb"></span>Online store <strong class="float-end">52%</strong></li>
+                  <li><span class="dot" style="background:#14b8a6"></span>Marketplace <strong class="float-end">28%</strong></li>
+                  <li><span class="dot" style="background:#f59e0b"></span>Retail <strong class="float-end">12%</strong></li>
+                  <li><span class="dot" style="background:#a855f7"></span>Other <strong class="float-end">8%</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-xl-8">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold mb-0">Recent orders</h2><a class="btn btn-sm btn-outline-primary" href="orders.html">View all</a></div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+                  <tbody>
+              <tr><td class="fw-semibold">#10482</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">LM</span><span>Liis Mets<br><span class="small text-body-secondary">liis@example.com</span></span></div></td><td data-sort="2026-12-09">2026-12-09</td><td data-sort="129.0">&euro;129.00</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10482"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td class="fw-semibold">#10481</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">TB</span><span>Tomas Berg<br><span class="small text-body-secondary">tomas@example.com</span></span></div></td><td data-sort="2026-12-09">2026-12-09</td><td data-sort="54.5">&euro;54.50</td><td><span class="badge rounded-pill badge-soft-warning">Pending</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10481"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td class="fw-semibold">#10480</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">SR</span><span>Sofia Rand<br><span class="small text-body-secondary">sofia@example.com</span></span></div></td><td data-sort="2026-12-08">2026-12-08</td><td data-sort="310.2">&euro;310.20</td><td><span class="badge rounded-pill badge-soft-success">Paid</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10480"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td class="fw-semibold">#10479</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">OL</span><span>Oskar Lepp<br><span class="small text-body-secondary">oskar@example.com</span></span></div></td><td data-sort="2026-12-08">2026-12-08</td><td data-sort="18.9">&euro;18.90</td><td><span class="badge rounded-pill badge-soft-secondary">Refunded</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10479"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+              <tr><td class="fw-semibold">#10478</td><td><div class="d-flex align-items-center gap-2"><span class="avatar-sm">MK</span><span>Maria Kuusk<br><span class="small text-body-secondary">maria@example.com</span></span></div></td><td data-sort="2026-12-07">2026-12-07</td><td data-sort="76.4">&euro;76.40</td><td><span class="badge rounded-pill badge-soft-info">Shipped</span></td>
+                <td class="text-end"><div class="dropdown"><button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for order #10478"><i class="bi bi-three-dots" aria-hidden="true"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card mb-3 mb-md-4">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Weekly visitors</h2></div>
+              <div class="card-body"><div class="chart-box chart-box-sm"><canvas id="visitorsChart" role="img" aria-label="Bar chart of visitors per weekday">Visitors per weekday, highest on Friday.</canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="h6 fw-bold mb-0">Goals</h2></div>
+              <div class="card-body">
+                <p class="small mb-1 d-flex justify-content-between"><span>Monthly revenue</span><strong>80%</strong></p>
+                <div class="progress mb-3" role="progressbar" aria-label="Monthly revenue goal" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 80%"></div></div>
+                <p class="small mb-1 d-flex justify-content-between"><span>New customers</span><strong>64%</strong></p>
+                <div class="progress mb-3" role="progressbar" aria-label="New customers goal" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-info" style="width: 64%"></div></div>
+                <p class="small mb-1 d-flex justify-content-between"><span>Support tickets closed</span><strong>92%</strong></p>
+                <div class="progress" role="progressbar" aria-label="Support tickets goal" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 92%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="px-4 py-3 small text-body-secondary border-top d-flex justify-content-between flex-wrap gap-2">
+        <span>&copy; <span data-year>2026</span> Pulse Admin</span><span>v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chart.js/chart.umd.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
