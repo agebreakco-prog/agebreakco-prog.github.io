@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My learning | Quill Academy</title>
+  <meta name="description" content="Student dashboard with course progress, streak and certificates.">
+  <meta name="theme-color" content="#5a3fd1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Quill Academy</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="course.html">Course detail</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="dashboard.html">My learning</a></li>
+          </ul>
+          <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="login.html">Log in</a><a class="btn btn-primary" href="login.html#signup">Start free</a></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="dash-bg">
+    <div class="container py-5">
+      <div class="dash-hello rounded-4 p-4 p-md-5 mb-4 d-md-flex align-items-center justify-content-between gap-4">
+        <div class="d-flex align-items-center gap-3">
+          <img src="assets/img/avatar-5.svg" width="72" height="72" class="rounded-circle border border-3 border-white" alt="">
+          <div><h1 class="h2 fw-bold mb-1">Welcome back, Eva</h1><p class="mb-0">You're on a <strong>6-day streak</strong>. Ten minutes today keeps it going.</p></div>
+        </div>
+        <a class="btn btn-sun btn-lg mt-3 mt-md-0 flex-shrink-0" href="lesson.html"><i class="bi bi-play-fill" aria-hidden="true"></i> Resume lesson</a>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="kpi-q"><span class="icon-box"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span><div><strong>3</strong><span>courses in progress</span></div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-q"><span class="icon-box icon-mint"><i class="bi bi-check2-all" aria-hidden="true"></i></span><div><strong>58</strong><span>lessons done</span></div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-q"><span class="icon-box icon-sun"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><strong>6 days</strong><span>current streak</span></div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi-q"><span class="icon-box icon-coral"><i class="bi bi-award" aria-hidden="true"></i></span><div><strong>2</strong><span>certificates</span></div></div></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <section aria-labelledby="contTitle">
+            <h2 class="h4 fw-bold mb-3" id="contTitle">Continue learning</h2>
+            <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+              <article class="card course-card h-100 border-0">
+                <img src="assets/img/course-ui.svg" class="card-img-top" width="480" height="270" alt="">
+                <div class="card-body">
+                  <h3 class="h6 fw-bold mb-1">UI Design Foundations</h3>
+                  <p class="small text-body-secondary mb-3">Next: The 8-point grid</p>
+                  <div class="d-flex justify-content-between small mb-1"><span>Progress</span><strong>29%</strong></div>
+                  <div class="progress mb-3" role="progressbar" aria-label="UI Design Foundations progress" aria-valuenow="29" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar" style="width: 29%"></div></div>
+                  <a class="btn btn-sm btn-primary w-100" href="lesson.html">Continue</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <article class="card course-card h-100 border-0">
+                <img src="assets/img/course-js.svg" class="card-img-top" width="480" height="270" alt="">
+                <div class="card-body">
+                  <h3 class="h6 fw-bold mb-1">Modern JavaScript, Step by Step</h3>
+                  <p class="small text-body-secondary mb-3">Next: Arrays and loops</p>
+                  <div class="d-flex justify-content-between small mb-1"><span>Progress</span><strong>64%</strong></div>
+                  <div class="progress mb-3" role="progressbar" aria-label="Modern JavaScript, Step by Step progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar" style="width: 64%"></div></div>
+                  <a class="btn btn-sm btn-primary w-100" href="lesson.html">Continue</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <article class="card course-card h-100 border-0">
+                <img src="assets/img/course-lang.svg" class="card-img-top" width="480" height="270" alt="">
+                <div class="card-body">
+                  <h3 class="h6 fw-bold mb-1">Spanish for Travellers</h3>
+                  <p class="small text-body-secondary mb-3">Next: Ordering food</p>
+                  <div class="d-flex justify-content-between small mb-1"><span>Progress</span><strong>88%</strong></div>
+                  <div class="progress mb-3" role="progressbar" aria-label="Spanish for Travellers progress" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar" style="width: 88%"></div></div>
+                  <a class="btn btn-sm btn-primary w-100" href="lesson.html">Continue</a>
+                </div>
+              </article>
+            </div>
+            </div>
+          </section>
+          <section class="card border-0 p-4 mt-4" aria-labelledby="certTitle">
+            <h2 class="h5 fw-bold mb-3" id="certTitle">Certificates</h2>
+            <ul class="list-unstyled mb-0 cert-list">
+              <li><i class="bi bi-award-fill" aria-hidden="true"></i><div class="flex-grow-1"><strong>Phone Photography Masterclass</strong><span class="d-block small text-body-secondary">Earned Oct 12, 2026</span></div><a class="btn btn-sm btn-outline-primary" href="#">Download</a></li>
+              <li><i class="bi bi-award-fill" aria-hidden="true"></i><div class="flex-grow-1"><strong>Freelance Business Basics</strong><span class="d-block small text-body-secondary">Earned Aug 03, 2026</span></div><a class="btn btn-sm btn-outline-primary" href="#">Download</a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="col-xl-4">
+          <section class="card border-0 p-4 mb-4" aria-labelledby="weekTitle">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 fw-bold mb-0" id="weekTitle">This week</h2><span class="small text-body-secondary">237 min</span></div>
+            <div class="wk-chart" role="img" aria-label="Minutes learned per day this week: Mon 35, Tue 20, Wed 50, Thu 0, Fri 42, Sat 65, Sun 25"><div class="wk-col"><div class="wk-bar" style="height: 56px;"><span class="visually-hidden">Mon: 35 minutes</span></div><span class="wk-day" aria-hidden="true">Mon</span></div><div class="wk-col"><div class="wk-bar" style="height: 32px;"><span class="visually-hidden">Tue: 20 minutes</span></div><span class="wk-day" aria-hidden="true">Tue</span></div><div class="wk-col"><div class="wk-bar" style="height: 80px;"><span class="visually-hidden">Wed: 50 minutes</span></div><span class="wk-day" aria-hidden="true">Wed</span></div><div class="wk-col"><div class="wk-bar" style="height: 6px;"><span class="visually-hidden">Thu: 0 minutes</span></div><span class="wk-day" aria-hidden="true">Thu</span></div><div class="wk-col"><div class="wk-bar" style="height: 67px;"><span class="visually-hidden">Fri: 42 minutes</span></div><span class="wk-day" aria-hidden="true">Fri</span></div><div class="wk-col"><div class="wk-bar" style="height: 104px;"><span class="visually-hidden">Sat: 65 minutes</span></div><span class="wk-day" aria-hidden="true">Sat</span></div><div class="wk-col"><div class="wk-bar" style="height: 40px;"><span class="visually-hidden">Sun: 25 minutes</span></div><span class="wk-day" aria-hidden="true">Sun</span></div></div>
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1"><span>Weekly goal: 300 min</span><strong>79%</strong></div>
+              <div class="progress" role="progressbar" aria-label="Weekly goal progress" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" style="height: 8px;"><div class="progress-bar bg-mint" style="width: 79%"></div></div>
+            </div>
+          </section>
+          <section class="card border-0 p-4" aria-labelledby="dueTitle">
+            <h2 class="h5 fw-bold mb-3" id="dueTitle">Coming up</h2>
+            <ul class="list-unstyled mb-0 due-list">
+              <li><span class="due-date"><strong>14</strong>Dec</span><div><strong class="d-block">Project: rebuild a landing page</strong><span class="small text-body-secondary">UI Design Foundations</span></div></li>
+              <li><span class="due-date"><strong>17</strong>Dec</span><div><strong class="d-block">Live Q&amp;A with Omar</strong><span class="small text-body-secondary">Modern JavaScript, 18:00</span></div></li>
+              <li><span class="due-date"><strong>20</strong>Dec</span><div><strong class="d-block">Quiz: travel phrases</strong><span class="small text-body-secondary">Spanish for Travellers</span></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer-q pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-5 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="34" height="34" alt=""> Quill Academy</a>
+          <p class="mt-3 mb-0">Short, practical courses taught by people who do the work. Learn at your pace, keep access for life.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Learn</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="courses.html">All courses</a></li>
+            <li><a href="course.html">Featured course</a></li>
+            <li><a href="lesson.html">Free lesson</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Account</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="dashboard.html">My learning</a></li>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="login.html#signup">Create account</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-white">Talk to us</h2>
+          <p class="small mb-1"><a href="mailto:hello@quillacademy.example">hello@quillacademy.example</a></p>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-light-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Quill Academy</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

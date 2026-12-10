@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses | Quill Academy</title>
+  <meta name="description" content="Browse and filter all Quill Academy courses.">
+  <meta name="theme-color" content="#5a3fd1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-body" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Quill Academy</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="courses.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="course.html">Course detail</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">My learning</a></li>
+          </ul>
+          <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="login.html">Log in</a><a class="btn btn-primary" href="login.html#signup">Start free</a></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head-q">
+      <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Explore courses</h1>
+        <p class="lead mb-0">Find the next skill for your work, your side project or just for fun.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <form class="filter-panel p-4 rounded-4" id="catalogFilters" aria-label="Course filters">
+              <div class="mb-4">
+                <label class="form-label fw-bold" for="courseSearch">Search</label>
+                <div class="position-relative"><i class="bi bi-search search-ic" aria-hidden="true"></i><input class="form-control ps-5" id="courseSearch" type="search" placeholder="Title or instructor"></div>
+              </div>
+              <fieldset class="mb-4"><legend class="form-label fw-bold fs-6">Category</legend>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat0" value="All" checked><label class="form-check-label" for="cat0">All</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat1" value="Business"><label class="form-check-label" for="cat1">Business</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat2" value="Data"><label class="form-check-label" for="cat2">Data</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat3" value="Design"><label class="form-check-label" for="cat3">Design</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat4" value="Development"><label class="form-check-label" for="cat4">Development</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat5" value="Languages"><label class="form-check-label" for="cat5">Languages</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat6" value="Music"><label class="form-check-label" for="cat6">Music</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat7" value="Photography"><label class="form-check-label" for="cat7">Photography</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="cat" id="cat8" value="Writing"><label class="form-check-label" for="cat8">Writing</label></div>
+              </fieldset>
+              <fieldset class="mb-4"><legend class="form-label fw-bold fs-6">Level</legend>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="level[]" id="lvl0" value="Beginner" checked><label class="form-check-label" for="lvl0">Beginner</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="level[]" id="lvl1" value="Intermediate" checked><label class="form-check-label" for="lvl1">Intermediate</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="level[]" id="lvl2" value="Advanced" checked><label class="form-check-label" for="lvl2">Advanced</label></div>
+              </fieldset>
+              <div class="form-check form-switch mb-4"><input class="form-check-input" type="checkbox" role="switch" id="freeOnly"><label class="form-check-label" for="freeOnly">Free courses only</label></div>
+              <div class="d-flex gap-2"><button class="btn btn-primary flex-fill" type="submit">Apply</button><button class="btn btn-outline-primary flex-fill" type="reset">Reset</button></div>
+            </form>
+          </div>
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+              <p class="mb-0" aria-live="polite"><strong id="resultCount">9</strong> courses found</p>
+              <div class="d-flex align-items-center gap-2"><label class="small text-body-secondary text-nowrap" for="sortBy">Sort by</label>
+                <select class="form-select form-select-sm" id="sortBy"><option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div>
+            </div>
+            <div class="row g-4" id="courseGrid">
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Design" data-level="Beginner" data-title="ui design foundations lena hart" data-rating="4.8" data-students="12840" data-price="49">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-ui.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Design</span><span class="text-body-secondary">Beginner</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">UI Design Foundations</a></h3>
+                <p class="small text-body-secondary mb-2">with Lena Hart</p>
+                <p class="small mb-3"><strong>4.8</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.8 out of 5</span> <span class="text-body-secondary">(12,840)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>6.5 h &middot; 42 lessons</span>
+                  <span class="course-price">&euro;49</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Development" data-level="Beginner" data-title="modern javascript, step by step omar reyes" data-rating="4.9" data-students="20310" data-price="59">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-js.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Development</span><span class="text-body-secondary">Beginner</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Modern JavaScript, Step by Step</a></h3>
+                <p class="small text-body-secondary mb-2">with Omar Reyes</p>
+                <p class="small mb-3"><strong>4.9</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.9 out of 5</span> <span class="text-body-secondary">(20,310)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>11 h &middot; 68 lessons</span>
+                  <span class="course-price">&euro;59</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Data" data-level="Intermediate" data-title="data analysis with spreadsheets ines varga" data-rating="4.7" data-students="8420" data-price="39">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-data.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Data</span><span class="text-body-secondary">Intermediate</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Data Analysis with Spreadsheets</a></h3>
+                <p class="small text-body-secondary mb-2">with Ines Varga</p>
+                <p class="small mb-3"><strong>4.7</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.7 out of 5</span> <span class="text-body-secondary">(8,420)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>5 h &middot; 31 lessons</span>
+                  <span class="course-price">&euro;39</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Business" data-level="Beginner" data-title="freelance business basics sam okafor" data-rating="4.6" data-students="6150" data-price="0">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-brand.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Business</span><span class="text-body-secondary">Beginner</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Freelance Business Basics</a></h3>
+                <p class="small text-body-secondary mb-2">with Sam Okafor</p>
+                <p class="small mb-3"><strong>4.6</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.6 out of 5</span> <span class="text-body-secondary">(6,150)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>4 h &middot; 26 lessons</span>
+                  <span class="course-price">Free</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Photography" data-level="Beginner" data-title="phone photography masterclass mila novak" data-rating="4.8" data-students="15900" data-price="29">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-photo.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Photography</span><span class="text-body-secondary">Beginner</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Phone Photography Masterclass</a></h3>
+                <p class="small text-body-secondary mb-2">with Mila Novak</p>
+                <p class="small mb-3"><strong>4.8</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.8 out of 5</span> <span class="text-body-secondary">(15,900)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>3.5 h &middot; 22 lessons</span>
+                  <span class="course-price">&euro;29</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Music" data-level="Intermediate" data-title="home music production theo lund" data-rating="4.7" data-students="4980" data-price="69">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-music.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Music</span><span class="text-body-secondary">Intermediate</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Home Music Production</a></h3>
+                <p class="small text-body-secondary mb-2">with Theo Lund</p>
+                <p class="small mb-3"><strong>4.7</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.7 out of 5</span> <span class="text-body-secondary">(4,980)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>8 h &middot; 47 lessons</span>
+                  <span class="course-price">&euro;69</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Languages" data-level="Beginner" data-title="spanish for travellers clara ruiz" data-rating="4.9" data-students="18200" data-price="35">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-lang.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Languages</span><span class="text-body-secondary">Beginner</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Spanish for Travellers</a></h3>
+                <p class="small text-body-secondary mb-2">with Clara Ruiz</p>
+                <p class="small mb-3"><strong>4.9</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.9 out of 5</span> <span class="text-body-secondary">(18,200)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>7 h &middot; 55 lessons</span>
+                  <span class="course-price">&euro;35</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Writing" data-level="Advanced" data-title="writing that people finish ada brooks" data-rating="4.8" data-students="7340" data-price="45">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-write.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Writing</span><span class="text-body-secondary">Advanced</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">Writing That People Finish</a></h3>
+                <p class="small text-body-secondary mb-2">with Ada Brooks</p>
+                <p class="small mb-3"><strong>4.8</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.8 out of 5</span> <span class="text-body-secondary">(7,340)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>4.5 h &middot; 28 lessons</span>
+                  <span class="course-price">&euro;45</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-4" data-course data-cat="Development" data-level="Advanced" data-title="react components in practice omar reyes" data-rating="4.8" data-students="9870" data-price="79">
+            <article class="card course-card h-100 border-0">
+              <img src="assets/img/course-react.svg" class="card-img-top" width="480" height="270" alt="">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2 small"><span class="badge badge-cat">Development</span><span class="text-body-secondary">Advanced</span></div>
+                <h3 class="h5 mb-1"><a class="stretched-link text-reset" href="course.html">React Components in Practice</a></h3>
+                <p class="small text-body-secondary mb-2">with Omar Reyes</p>
+                <p class="small mb-3"><strong>4.8</strong> <span class="stars" aria-hidden="true"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-half" aria-hidden="true"></i></span><span class="visually-hidden">Rated 4.8 out of 5</span> <span class="text-body-secondary">(9,870)</span></p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top small">
+                  <span class="text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>9 h &middot; 51 lessons</span>
+                  <span class="course-price">&euro;79</span>
+                </div>
+              </div>
+            </article>
+          </div>
+            </div>
+            <div class="empty-state text-center p-5 rounded-4 d-none" id="noResults">
+              <i class="bi bi-search display-5 text-primary" aria-hidden="true"></i>
+              <h2 class="h4 mt-3">No courses match</h2>
+              <p class="text-body-secondary mb-0">Try another word or clear a filter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-q pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-5 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="34" height="34" alt=""> Quill Academy</a>
+          <p class="mt-3 mb-0">Short, practical courses taught by people who do the work. Learn at your pace, keep access for life.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Learn</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="courses.html">All courses</a></li>
+            <li><a href="course.html">Featured course</a></li>
+            <li><a href="lesson.html">Free lesson</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Account</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="dashboard.html">My learning</a></li>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="login.html#signup">Create account</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-white">Talk to us</h2>
+          <p class="small mb-1"><a href="mailto:hello@quillacademy.example">hello@quillacademy.example</a></p>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-light-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Quill Academy</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Quill Academy on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

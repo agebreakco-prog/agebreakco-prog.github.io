@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson: The 8-point grid | Quill Academy</title>
+  <meta name="description" content="Lesson player with course progress.">
+  <meta name="theme-color" content="#5a3fd1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="lesson-body">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header class="lesson-top d-flex align-items-center gap-3 px-3 px-md-4">
+    <a class="d-flex align-items-center gap-2 text-decoration-none text-white fw-bold" href="index.html"><img src="assets/img/logo.svg" width="30" height="30" alt=""><span class="d-none d-sm-inline">Quill Academy</span></a>
+    <span class="vr bg-white opacity-25 d-none d-md-block"></span>
+    <a class="text-white-50 small text-truncate d-none d-md-inline" href="course.html">UI Design Foundations</a>
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <div class="d-none d-sm-flex align-items-center gap-2 small text-white"><span><span id="progressPct">25</span>% complete</span><div class="progress progress-top" role="progressbar" aria-label="Course progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="topProgress"><div class="progress-bar bg-mint" style="width: 25%"></div></div></div>
+      <button class="btn btn-sm btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#lessonNav" aria-controls="lessonNav"><i class="bi bi-list-ul me-1" aria-hidden="true"></i>Lessons</button>
+      <a class="btn btn-sm btn-outline-light" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+  <div class="lesson-layout">
+    <main id="main" class="lesson-main">
+      <div class="player rounded-4 overflow-hidden" id="player">
+        <img class="img-fluid-svg" src="assets/img/player.svg" width="960" height="540" alt="Video frame: an 8-point spacing grid with layout blocks">
+        <button class="player-play" type="button" id="playBtn" aria-label="Play lesson video"><i class="bi bi-play-fill" aria-hidden="true"></i></button>
+        <div class="player-bar">
+          <div class="progress" role="progressbar" aria-label="Video position" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="videoProgress"><div class="progress-bar bg-sun" style="width: 0%"></div></div>
+          <div class="d-flex justify-content-between small mt-1"><span id="videoTime">0:00</span><span>11:40</span></div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mt-4">
+        <div>
+          <p class="small text-body-secondary mb-1">Section 2 &middot; Lesson 5 of 16</p>
+          <h1 class="h2 fw-bold mb-0">The 8-point grid</h1>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-mint" type="button" id="markComplete" aria-pressed="false"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i><span>Mark as complete</span></button>
+          <a class="btn btn-primary" href="lesson.html">Next lesson <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <ul class="nav nav-underline mt-4" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="tabOverview" data-bs-toggle="tab" data-bs-target="#paneOverview" type="button" role="tab" aria-controls="paneOverview" aria-selected="true">Overview</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="tabNotes" data-bs-toggle="tab" data-bs-target="#paneNotes" type="button" role="tab" aria-controls="paneNotes" aria-selected="false">My notes</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="tabFiles" data-bs-toggle="tab" data-bs-target="#paneFiles" type="button" role="tab" aria-controls="paneFiles" aria-selected="false">Resources</button></li>
+      </ul>
+      <div class="tab-content pt-4">
+        <div class="tab-pane fade show active" id="paneOverview" role="tabpanel" aria-labelledby="tabOverview" tabindex="0">
+          <p>Spacing is where most interfaces feel "off". In this lesson you set up an 8-point spacing system and use it for padding, margins and component sizes, so every screen feels calm and consistent.</p>
+          <h2 class="h5 fw-bold mt-4">Key takeaways</h2>
+          <ul>
+            <li>Use multiples of 8 for spacing, and 4 for tight details like icon gaps.</li>
+            <li>Line heights should also land on the grid.</li>
+            <li>Name your spacing tokens (xs, sm, md, lg) instead of using raw numbers.</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" tabindex="0">
+          <label class="form-label" for="lessonNotes">Notes for this lesson (saved in your browser)</label>
+          <textarea class="form-control" id="lessonNotes" rows="5" placeholder="Write anything you want to remember..."></textarea>
+          <p class="small text-body-secondary mt-2 mb-0" id="notesSaved" aria-live="polite"></p>
+        </div>
+        <div class="tab-pane fade" id="paneFiles" role="tabpanel" aria-labelledby="tabFiles" tabindex="0">
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-pdf me-2 text-danger" aria-hidden="true"></i>Spacing cheat sheet.pdf</span><a href="#">Download</a></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-file-earmark-zip me-2 text-primary" aria-hidden="true"></i>Grid starter file.zip</span><a href="#">Download</a></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <aside class="lesson-side offcanvas-lg offcanvas-end" tabindex="-1" id="lessonNav" aria-labelledby="lessonNavTitle">
+      <div class="offcanvas-header d-lg-none"><h2 class="offcanvas-title h5" id="lessonNavTitle">Course content</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#lessonNav" aria-label="Close lessons"></button></div>
+      <div class="p-3 p-lg-4">
+        <p class="fw-bold mb-1 d-none d-lg-block">Course content</p>
+        <p class="small text-body-secondary mb-3"><span id="doneCount">4</span> of 16 lessons complete</p>
+        <nav aria-label="Lessons">
+          <div class="side-section">
+            <h3 class="side-title">1. Getting started</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="lesson-item is-done" data-lesson="1"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Welcome and course map</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>4:12</span></a></li>
+              <li class="lesson-item is-done" data-lesson="2"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">How the projects work</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>6:30</span></a></li>
+              <li class="lesson-item is-done" data-lesson="3"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Set up your design file</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>9:05</span></a></li>
+              <li class="lesson-item is-done" data-lesson="4"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Quiz: design vocabulary</span><span class="small text-body-secondary"><i class="bi bi-patch-question me-1" aria-hidden="true"></i>5 questions</span></a></li>
+            </ul>
+          </div>
+          <div class="side-section">
+            <h3 class="side-title">2. Layout and grids</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="lesson-item is-current" data-lesson="5"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html" aria-current="page"><span class="d-block">The 8-point grid</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>11:40</span></a></li>
+              <li class="lesson-item" data-lesson="6"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Columns, gutters and margins</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>13:02</span></a></li>
+              <li class="lesson-item" data-lesson="7"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Exercise: rebuild a landing page</span><span class="small text-body-secondary"><i class="bi bi-kanban me-1" aria-hidden="true"></i>Project</span></a></li>
+            </ul>
+          </div>
+          <div class="side-section">
+            <h3 class="side-title">3. Type and color</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="lesson-item" data-lesson="8"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Choosing a type scale</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>10:21</span></a></li>
+              <li class="lesson-item" data-lesson="9"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Contrast and accessibility</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>8:47</span></a></li>
+              <li class="lesson-item" data-lesson="10"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Building a palette</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>12:15</span></a></li>
+              <li class="lesson-item" data-lesson="11"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Cheat sheet (PDF)</span><span class="small text-body-secondary"><i class="bi bi-file-earmark-arrow-down me-1" aria-hidden="true"></i>Download</span></a></li>
+            </ul>
+          </div>
+          <div class="side-section">
+            <h3 class="side-title">4. Components</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="lesson-item" data-lesson="12"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Buttons and states</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>9:33</span></a></li>
+              <li class="lesson-item" data-lesson="13"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Forms people can use</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>14:08</span></a></li>
+              <li class="lesson-item" data-lesson="14"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Cards, lists and tables</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>12:51</span></a></li>
+            </ul>
+          </div>
+          <div class="side-section">
+            <h3 class="side-title">5. Final project</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="lesson-item" data-lesson="15"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Brief: a booking app</span><span class="small text-body-secondary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>5:20</span></a></li>
+              <li class="lesson-item" data-lesson="16"><span class="lesson-check" aria-hidden="true"><i class="bi bi-check-lg"></i></span><a href="lesson.html"><span class="d-block">Submit and get feedback</span><span class="small text-body-secondary"><i class="bi bi-kanban me-1" aria-hidden="true"></i>Project</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

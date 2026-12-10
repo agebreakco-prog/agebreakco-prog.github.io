@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Quill Academy</title>
+  <meta name="description" content="Log in or create a Quill Academy account.">
+  <meta name="theme-color" content="#5a3fd1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <main id="main" class="auth-q">
+    <div class="row g-0 min-vh-100">
+      <div class="col-lg-6 d-flex flex-column p-4 p-md-5">
+        <a class="d-flex align-items-center gap-2 text-decoration-none fw-bold fs-5 text-body" href="index.html"><img src="assets/img/logo.svg" width="34" height="34" alt=""> Quill Academy</a>
+        <div class="auth-box my-auto mx-auto w-100 py-5">
+          <ul class="nav nav-pills auth-tabs mb-4" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="tabLogin" data-bs-toggle="pill" data-bs-target="#paneLogin" type="button" role="tab" aria-controls="paneLogin" aria-selected="true">Log in</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="tabSignup" data-bs-toggle="pill" data-bs-target="#paneSignup" type="button" role="tab" aria-controls="paneSignup" aria-selected="false">Create account</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="paneLogin" role="tabpanel" aria-labelledby="tabLogin" tabindex="0">
+              <h1 class="h2 fw-bold">Welcome back</h1>
+              <p class="text-body-secondary">Pick up right where you left off.</p>
+              <form class="needs-validation" novalidate>
+                <div class="mb-3"><label class="form-label" for="lEmail">Email</label><input class="form-control form-control-lg" id="lEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter your email.</div></div>
+                <div class="mb-2"><label class="form-label" for="lPass">Password</label>
+                  <div class="input-group"><input class="form-control form-control-lg" id="lPass" type="password" autocomplete="current-password" minlength="8" required><button class="btn btn-outline-secondary" type="button" data-toggle-password="lPass" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback">At least 8 characters.</div></div></div>
+                <div class="d-flex justify-content-between align-items-center mb-4 small"><div class="form-check"><input class="form-check-input" type="checkbox" id="lRemember"><label class="form-check-label" for="lRemember">Remember me</label></div><a href="#">Forgot password?</a></div>
+                <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>
+                <div class="alert alert-success d-none form-success mt-3 mb-0" tabindex="-1" role="status">Logged in (demo). <a href="dashboard.html">Go to your dashboard</a>.</div>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="paneSignup" role="tabpanel" aria-labelledby="tabSignup" tabindex="0">
+              <h2 class="h2 fw-bold">Start learning free</h2>
+              <p class="text-body-secondary">Three free courses, no card needed.</p>
+              <form class="needs-validation" novalidate>
+                <div class="mb-3"><label class="form-label" for="sName">Full name</label><input class="form-control form-control-lg" id="sName" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your name.</div></div>
+                <div class="mb-3"><label class="form-label" for="sEmail">Email</label><input class="form-control form-control-lg" id="sEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="mb-3"><label class="form-label" for="sPass">Password</label><input class="form-control form-control-lg" id="sPass" type="password" autocomplete="new-password" minlength="8" required><div class="form-text">8+ characters.</div><div class="invalid-feedback">At least 8 characters.</div></div>
+                <div class="mb-3"><label class="form-label" for="sGoal">I mainly want to</label><select class="form-select" id="sGoal"><option>Grow in my current job</option><option>Change careers</option><option>Learn for fun</option></select></div>
+                <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="sTerms" required><label class="form-check-label small" for="sTerms">I agree to the terms and privacy policy</label><div class="invalid-feedback">Please accept to continue.</div></div>
+                <button class="btn btn-primary btn-lg w-100" type="submit">Create free account</button>
+                <div class="alert alert-success d-none form-success mt-3 mb-0" tabindex="-1" role="status">Account created (demo). <a href="dashboard.html">Open your dashboard</a>.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <p class="small text-body-secondary mb-0">&copy; <span data-year>2026</span> Quill Academy</p>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex auth-art align-items-center justify-content-center p-5">
+        <div class="text-center text-white" style="max-width: 480px;">
+          <img class="img-fluid-svg mb-4" src="assets/img/auth.svg" width="640" height="720" alt="Illustration of a course progress card and a quill">
+          <p class="h4 fw-bold">"Ten minutes a day got me further than any bootcamp."</p>
+          <p class="mb-0 opacity-75">Marko K., Modern JavaScript student</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
