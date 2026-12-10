@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free consultation | Verity</title>
+  <meta name="description" content="Book a free, confidential consultation with a Verity attorney.">
+  <meta name="theme-color" content="#13223f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="topbar small d-none d-md-block">
+    <div class="container d-flex justify-content-between py-2">
+      <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> 400 Court Street, Suite 12</span>
+      <span><i class="bi bi-clock me-1" aria-hidden="true"></i> Mon - Fri 08:30 - 18:00 &nbsp;|&nbsp; <a href="tel:+10000000000"><i class="bi bi-telephone me-1" aria-hidden="true"></i>+1&nbsp;000&nbsp;000&nbsp;0000</a></span>
+    </div>
+  </div>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy navbar-sticky" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Verity</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="practice-areas.html">Practice areas</a></li>
+          <li class="nav-item"><a class="nav-link" href="attorneys.html">Attorneys</a></li>
+          <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          </ul>
+          <a class="btn btn-gold" href="consultation.html"><i class="bi bi-calendar2-check me-1" aria-hidden="true"></i> Free consultation</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb breadcrumb-light"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Consultation</li></ol></nav>
+        <h1 class="display-5 font-serif text-white">Book a free consultation</h1>
+        <p class="lead mb-0 hero-lead">30 minutes with an attorney, confidential and without obligation.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <form class="form-card needs-validation" novalidate>
+              <h2 class="h4 font-serif mb-4">Your matter</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="cArea">Practice area</label><select class="form-select" id="cArea" required><option value="">Choose...</option><option value="corporate">Corporate &amp; business</option><option value="family">Family law</option><option value="injury">Personal injury</option><option value="realestate">Real estate</option><option value="employment">Employment law</option><option value="criminal">Criminal defense</option><option value="other">Not sure</option></select><div class="invalid-feedback">Choose a practice area.</div></div>
+                <div class="col-md-6"><label class="form-label" for="cUrgency">How urgent is it?</label><select class="form-select" id="cUrgency"><option>Within a month</option><option>This week</option><option>Court date within 14 days</option><option>Just exploring options</option></select></div>
+                <div class="col-12 d-none" id="injuryFields"><label class="form-label" for="cIncident">Date of the incident</label><input class="form-control" id="cIncident" type="date"><div class="form-text">Claims have time limits, so the date helps us act quickly.</div></div>
+                <div class="col-12"><label class="form-label" for="cOther">Other parties involved</label><input class="form-control" id="cOther" type="text" placeholder="Names of companies or people (for our conflict check)"></div>
+                <div class="col-12"><label class="form-label" for="cDesc">Briefly describe your situation</label><textarea class="form-control" id="cDesc" rows="4" maxlength="600" required></textarea><div class="d-flex justify-content-between"><div class="invalid-feedback d-block-invalid">Please add a short description.</div><span class="form-text ms-auto" id="descCount">0 / 600</span></div></div>
+              </div>
+              <h2 class="h4 font-serif mt-5 mb-4">Meeting</h2>
+              <div class="row g-3">
+                <div class="col-12">
+                  <fieldset>
+                    <legend class="form-label fs-6">Meeting type</legend>
+                    <div class="d-flex flex-wrap gap-2 meet-options">
+                      <input class="btn-check" type="radio" name="meet" id="mOffice" value="office" checked><label class="btn btn-option" for="mOffice"><i class="bi bi-building me-1" aria-hidden="true"></i> At our office</label>
+                      <input class="btn-check" type="radio" name="meet" id="mVideo" value="video"><label class="btn btn-option" for="mVideo"><i class="bi bi-camera-video me-1" aria-hidden="true"></i> Video call</label>
+                      <input class="btn-check" type="radio" name="meet" id="mPhone" value="phone"><label class="btn btn-option" for="mPhone"><i class="bi bi-telephone me-1" aria-hidden="true"></i> Phone</label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-md-6"><label class="form-label" for="cDate">Preferred date</label><input class="form-control" id="cDate" type="date" required><div class="invalid-feedback">Pick a weekday date.</div></div>
+                <div class="col-md-6"><label class="form-label" for="cTime">Preferred time</label><select class="form-select" id="cTime" required><option value="">Choose...</option><option>09:00</option><option>10:30</option><option>12:00</option><option>14:00</option><option>15:30</option><option>17:00</option></select><div class="invalid-feedback">Pick a time.</div></div>
+              </div>
+              <h2 class="h4 font-serif mt-5 mb-4">Your details</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="cName">Full name</label><input class="form-control" id="cName" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your name.</div></div>
+                <div class="col-md-6"><label class="form-label" for="cPhone">Phone</label><input class="form-control" id="cPhone" type="tel" autocomplete="tel" required><div class="invalid-feedback">Enter a phone number.</div></div>
+                <div class="col-12"><label class="form-label" for="cEmail">Email</label><input class="form-control" id="cEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="cConsent" required><label class="form-check-label small" for="cConsent">I understand that submitting this form does not create an attorney-client relationship.</label><div class="invalid-feedback">Please confirm to continue.</div></div></div>
+                <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Request consultation</button></div>
+                <div class="col-12"><div class="alert alert-success d-none form-success mb-0" tabindex="-1" role="status">Thank you. Our intake team will call you within one business day to confirm the time.</div></div>
+              </div>
+            </form>
+          </div>
+          <aside class="col-lg-4">
+            <div class="side-card mb-4">
+              <h2 class="h5 font-serif">What happens next</h2>
+              <ol class="list-unstyled steps mb-0 mt-3">
+                <li class="step-item"><span class="step-num">1</span><div><p class="small mb-0"><strong>Conflict check.</strong> We confirm we can act for you.</p></div></li>
+                <li class="step-item"><span class="step-num">2</span><div><p class="small mb-0"><strong>Confirmation call</strong> within one business day.</p></div></li>
+                <li class="step-item"><span class="step-num">3</span><div><p class="small mb-0"><strong>Consultation</strong> with the right attorney.</p></div></li>
+              </ol>
+            </div>
+            <div class="side-card mb-4 p-0 overflow-hidden">
+              <img class="img-fluid-svg" src="assets/img/map.svg" width="600" height="360" alt="Stylised map showing the Verity office on Court Street">
+              <div class="p-4">
+                <h2 class="h6 text-uppercase ls-wide">Our office</h2>
+                <address class="small mb-0">400 Court Street, Suite 12<br>Mon - Fri 08:30 - 18:00<br><a href="mailto:hello@verity.example">hello@verity.example</a></address>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-law pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 font-serif" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Verity</a>
+          <p class="mt-3 mb-0">Verity &amp; Partners LLP. Trial-tested counsel for businesses, families and individuals since 1998.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Firm</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="attorneys.html">Attorneys</a></li>
+            <li><a href="results.html">Case results</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="consultation.html">Consultation</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-uppercase ls-wide text-white">Practice</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="practice-corporate.html">Corporate &amp; business</a></li>
+            <li><a href="practice-areas.html">Family law</a></li>
+            <li><a href="practice-areas.html">Personal injury</a></li>
+            <li><a href="practice-areas.html">Real estate</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-uppercase ls-wide text-white">Office</h2>
+          <address class="small mb-2">400 Court Street, Suite 12<br>Mon - Fri 08:30 - 18:00</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@verity.example">hello@verity.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top border-gold mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Verity &amp; Partners LLP. Attorney advertising. Prior results do not guarantee a similar outcome.</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Verity on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Verity on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Verity on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
