@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a meeting room | Hivedesk</title>
+  <meta name="description" content="Book a Hivedesk meeting room by the hour with a live price total.">
+  <meta name="theme-color" content="#f5b82e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-cream" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Hivedesk</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="spaces.html">Spaces</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="booking.html">Book a room</a></li>
+          <li class="nav-item"><a class="nav-link" href="locations.html">Locations</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html"><i class="bi bi-door-open me-1" aria-hidden="true"></i> Book a tour</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container position-relative">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb small mb-3"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Book a room</li></ol></nav>
+        <p class="eyebrow mb-2">Meeting rooms</p>
+        <h1 class="display-5 fw-bold mb-3">Book a meeting room</h1>
+        <p class="lead mb-0 col-lg-8">Rooms for two to eighty people, bookable by the hour. Members get 20% off and use their included hours first.</p>
+      </div>
+    </section>
+    <section class="section pt-5">
+      <div class="container">
+        <form class="row g-5" id="roomForm" novalidate>
+          <div class="col-lg-8">
+            <fieldset class="mb-5">
+              <legend class="h4 fw-bold mb-3">1. Choose a room</legend>
+              <div class="row g-3">
+              <div class="col-sm-6">
+                <input class="btn-check" type="radio" name="room" id="room-focus" value="focus" data-rate="18" data-cap="4" data-label="Focus room" required checked>
+                <label class="room-card h-100" for="room-focus"><span class="hex-icon hex-sm"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><span class="d-block fw-bold mt-2">Focus room</span><span class="d-block small text-body-secondary">Up to 4 people</span><span class="d-block fw-bold mt-1">$18<span class="fw-normal small text-body-secondary"> / hour</span></span></label>
+              </div>
+              <div class="col-sm-6">
+                <input class="btn-check" type="radio" name="room" id="room-workshop" value="workshop" data-rate="32" data-cap="8" data-label="Workshop room" required>
+                <label class="room-card h-100" for="room-workshop"><span class="hex-icon hex-sm"><i class="bi bi-easel" aria-hidden="true"></i></span><span class="d-block fw-bold mt-2">Workshop room</span><span class="d-block small text-body-secondary">Up to 8 people</span><span class="d-block fw-bold mt-1">$32<span class="fw-normal small text-body-secondary"> / hour</span></span></label>
+              </div>
+              <div class="col-sm-6">
+                <input class="btn-check" type="radio" name="room" id="room-boardroom" value="boardroom" data-rate="45" data-cap="12" data-label="Boardroom" required>
+                <label class="room-card h-100" for="room-boardroom"><span class="hex-icon hex-sm"><i class="bi bi-people" aria-hidden="true"></i></span><span class="d-block fw-bold mt-2">Boardroom</span><span class="d-block small text-body-secondary">Up to 12 people</span><span class="d-block fw-bold mt-1">$45<span class="fw-normal small text-body-secondary"> / hour</span></span></label>
+              </div>
+              <div class="col-sm-6">
+                <input class="btn-check" type="radio" name="room" id="room-hall" value="hall" data-rate="120" data-cap="80" data-label="Event hall" required>
+                <label class="room-card h-100" for="room-hall"><span class="hex-icon hex-sm"><i class="bi bi-mic" aria-hidden="true"></i></span><span class="d-block fw-bold mt-2">Event hall</span><span class="d-block small text-body-secondary">Up to 80 people</span><span class="d-block fw-bold mt-1">$120<span class="fw-normal small text-body-secondary"> / hour</span></span></label>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="mb-5">
+              <legend class="h4 fw-bold mb-3">2. Date and time</legend>
+              <div class="row g-3">
+                <div class="col-md-4"><label class="form-label" for="bDate">Date</label><input class="form-control" type="date" id="bDate" required><div class="invalid-feedback">Please choose a date.</div></div>
+                <div class="col-md-4"><label class="form-label" for="bStart">Start time</label><select class="form-select" id="bStart" required><option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00" selected>10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option></select></div>
+                <div class="col-md-4"><label class="form-label" for="bHours">Duration</label><select class="form-select" id="bHours" required><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours (full day)</option></select></div>
+                <div class="col-md-4"><label class="form-label" for="bPeople">Attendees</label><input class="form-control" type="number" id="bPeople" min="1" max="80" value="3" required><div class="invalid-feedback" id="capWarn">Too many people for this room.</div></div>
+                <div class="col-md-8"><label class="form-label" for="bLocation">Location</label><select class="form-select" id="bLocation"><option>Old Town Loft</option><option>Riverside Works</option><option>Northgate Studio</option></select></div>
+              </div>
+            </fieldset>
+            <fieldset class="mb-5">
+              <legend class="h4 fw-bold mb-3">3. Extras</legend>
+                <div class="form-check extra-check">
+                  <input class="form-check-input" type="checkbox" id="exCoffee" data-price="3" data-per="person" data-label="Coffee, tea and water">
+                  <label class="form-check-label d-flex justify-content-between gap-3 w-100" for="exCoffee"><span>Coffee, tea and water</span><span class="text-body-secondary">$3 / person</span></label>
+                </div>
+                <div class="form-check extra-check">
+                  <input class="form-check-input" type="checkbox" id="exLunch" data-price="14" data-per="person" data-label="Lunch platter">
+                  <label class="form-check-label d-flex justify-content-between gap-3 w-100" for="exLunch"><span>Lunch platter</span><span class="text-body-secondary">$14 / person</span></label>
+                </div>
+                <div class="form-check extra-check">
+                  <input class="form-check-input" type="checkbox" id="exVideo" data-price="20" data-per="flat" data-label="Video conference kit">
+                  <label class="form-check-label d-flex justify-content-between gap-3 w-100" for="exVideo"><span>Video conference kit</span><span class="text-body-secondary">$20</span></label>
+                </div>
+                <div class="form-check extra-check">
+                  <input class="form-check-input" type="checkbox" id="exHost" data-price="35" data-per="flat" data-label="Setup help from a host">
+                  <label class="form-check-label d-flex justify-content-between gap-3 w-100" for="exHost"><span>Setup help from a host</span><span class="text-body-secondary">$35</span></label>
+                </div>
+            </fieldset>
+            <fieldset>
+              <legend class="h4 fw-bold mb-3">4. Your details</legend>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="bName">Full name</label><input class="form-control" type="text" id="bName" autocomplete="name" required><div class="invalid-feedback">Please enter your name.</div></div>
+                <div class="col-md-6"><label class="form-label" for="bEmail">Email</label><input class="form-control" type="email" id="bEmail" autocomplete="email" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+                <div class="col-md-6"><label class="form-label" for="bCompany">Company <span class="text-body-secondary">(optional)</span></label><input class="form-control" type="text" id="bCompany" autocomplete="organization"></div>
+                <div class="col-md-6 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="bMember"><label class="form-check-label" for="bMember">I am a Hivedesk member (20% off)</label></div></div>
+              </div>
+            </fieldset>
+          </div>
+          <div class="col-lg-4">
+            <aside class="summary-card sticky-lg-top" aria-labelledby="sumTitle">
+              <h2 class="h5 fw-bold mb-3" id="sumTitle">Your booking</h2>
+              <ul class="list-unstyled live-summary mb-3">
+                <li><span>Room</span><strong id="sRoom">-</strong></li>
+                <li><span>When</span><strong id="sWhen">-</strong></li>
+                <li><span>Room cost</span><strong id="sRoomCost">-</strong></li>
+                <li><span>Extras</span><strong id="sExtras">$0</strong></li>
+                <li><span>Member discount</span><strong id="sDiscount">-</strong></li>
+              </ul>
+              <p class="d-flex justify-content-between align-items-baseline total-line mb-4"><span>Total</span><strong id="sTotal" aria-live="polite">$36</strong></p>
+              <button class="btn btn-primary btn-lg w-100" type="submit">Request booking</button>
+              <p class="small text-body-secondary mt-3 mb-0">Free cancellation up to 24 hours before. You pay at reception or on your monthly invoice.</p>
+              <div class="alert alert-success mt-3 mb-0 d-none" id="bookDone" tabindex="-1" role="status"><strong>Booking requested.</strong> <span id="bookDoneText"></span></div>
+            </aside>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-hive pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Hivedesk</a>
+          <p class="mt-3 mb-3">Bright desks, quiet rooms and a friendly community in three city-center buildings.</p>
+          <form class="d-flex gap-2 needs-validation" novalidate>
+            <label class="visually-hidden" for="newsEmail">Email for the monthly newsletter</label>
+            <input class="form-control" id="newsEmail" type="email" placeholder="Your email" autocomplete="email" required>
+            <button class="btn btn-primary flex-shrink-0" type="submit">Subscribe</button>
+            <span class="form-success d-none visually-hidden" tabindex="-1">Thanks, you are subscribed.</span>
+          </form>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Workspace</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="spaces.html">Spaces</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="booking.html">Meeting rooms</a></li>
+            <li><a href="locations.html">Locations</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Community</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Book a tour</a></li>
+            <li><a href="contact.html#hostEvent">Host an event</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-white">Say hello</h2>
+          <address class="small mb-2">Hivedesk Old Town Loft<br>12 Weaver Street, 3rd floor</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@hivedesk.example">hello@hivedesk.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-hive mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Hivedesk Coworking</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Hivedesk on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Hivedesk on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Hivedesk on Meetup"><i class="bi bi-people" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
