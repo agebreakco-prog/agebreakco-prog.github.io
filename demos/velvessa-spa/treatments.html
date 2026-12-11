@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treatments &amp; prices | Velvessa</title>
+  <meta name="description" content="Velvessa spa menu: massage, facials, nails, hair and body treatments with prices.">
+  <meta name="theme-color" content="#9c4f5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky navbar-velvet" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Velvessa</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="treatments.html">Treatments</a></li>
+          <li class="nav-item"><a class="nav-link" href="gift-cards.html">Gift cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="team.html">Therapists</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html"><i class="bi bi-calendar-heart me-1" aria-hidden="true"></i> Book a treatment</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        
+        <p class="eyebrow mb-2">Treatments</p>
+        <h1 class="display-5 mb-3">Treatments &amp; prices</h1>
+        <p class="lead mb-0">Every treatment starts with a short consultation and ends with herbal tea in the lounge. Prices include all products.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+          <div class="chip-row d-flex flex-wrap gap-2" role="group" aria-label="Filter treatments" data-filter-group="#treatGrid" data-noun="treatments"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="massage" aria-pressed="false">Massage</button><button class="chip" type="button" data-filter="facial" aria-pressed="false">Facials</button><button class="chip" type="button" data-filter="nails" aria-pressed="false">Nails</button><button class="chip" type="button" data-filter="hair" aria-pressed="false">Hair</button><button class="chip" type="button" data-filter="body" aria-pressed="false">Body</button></div>
+          <p class="small text-body-secondary mb-0" id="treatCount" aria-live="polite">10 treatments</p>
+        </div>
+        <div class="row g-4" id="treatGrid">
+          <div class="col-md-6 col-lg-4" data-cat="massage">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-hot-stone.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Massage</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Hot stone massage</h3>
+                <p class="text-body-secondary small mb-3">Warm basalt stones melt deep tension in the back, neck and shoulders.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$95</span><a class="btn btn-sm btn-outline-primary" href="treatment-hot-stone.html">Details<span class="visually-hidden"> - Hot stone massage</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="massage">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-swedish.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Massage</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Swedish relax massage</h3>
+                <p class="text-body-secondary small mb-3">Long, flowing strokes with warm almond oil to calm the whole body.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$75</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=swedish">Book<span class="visually-hidden"> - Swedish relax massage</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="facial">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-hydra.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Facials</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Hydra glow facial</h3>
+                <p class="text-body-secondary small mb-3">Deep cleanse, gentle enzyme peel and hyaluronic mask for a dewy finish.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$85</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=hydra">Book<span class="visually-hidden"> - Hydra glow facial</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="facial">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-calm.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Facials</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>45 min</span></div>
+                <h3 class="h5 mb-2">Calm skin facial</h3>
+                <p class="text-body-secondary small mb-3">A soothing ritual for sensitive skin with oat milk and chamomile.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$70</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=calm">Book<span class="visually-hidden"> - Calm skin facial</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="nails">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-gel.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Nails</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>45 min</span></div>
+                <h3 class="h5 mb-2">Gel manicure</h3>
+                <p class="text-body-secondary small mb-3">Shaping, cuticle care and long-wear gel in sixty soft shades.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$38</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=gel">Book<span class="visually-hidden"> - Gel manicure</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="nails">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-pedi.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Nails</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Spa pedicure</h3>
+                <p class="text-body-secondary small mb-3">Warm soak, salt scrub, foot massage and polish for tired feet.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$48</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=pedi">Book<span class="visually-hidden"> - Spa pedicure</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="hair">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-cut.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Hair</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Cut &amp; blow-dry</h3>
+                <p class="text-body-secondary small mb-3">Consultation, wash, precision cut and a smooth, bouncy finish.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$55</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=cut">Book<span class="visually-hidden"> - Cut &amp; blow-dry</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="hair">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-balayage.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Hair</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>150 min</span></div>
+                <h3 class="h5 mb-2">Soft balayage</h3>
+                <p class="text-body-secondary small mb-3">Hand-painted, sun-kissed colour finished with gloss and treatment.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$140</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=balayage">Book<span class="visually-hidden"> - Soft balayage</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="body">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-scrub.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Body</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>45 min</span></div>
+                <h3 class="h5 mb-2">Sea salt body scrub</h3>
+                <p class="text-body-secondary small mb-3">Mineral salts and sage oil polish skin until it glows.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$65</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=scrub">Book<span class="visually-hidden"> - Sea salt body scrub</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="body">
+            <article class="t-card h-100">
+              <img class="img-fluid-svg" src="assets/img/treat-wrap.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sage">Body</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</span></div>
+                <h3 class="h5 mb-2">Detox clay wrap</h3>
+                <p class="text-body-secondary small mb-3">A warm clay cocoon, with a scalp massage while it works.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$80</span><a class="btn btn-sm btn-outline-primary" href="booking.html?t=wrap">Book<span class="visually-hidden"> - Detox clay wrap</span></a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section bg-blush">
+      <div class="container">
+        <div class="text-center mb-5"><p class="eyebrow mb-2">At a glance</p><h2 class="display-6 mb-0">The full menu</h2></div>
+        <div class="row g-5">
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5 menu-head">Massage</h3>
+            <ul class="list-unstyled menu-list mb-0"><li><span class="menu-name">Hot stone massage <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$95</span></li><li><span class="menu-name">Swedish relax massage <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$75</span></li><li><span class="menu-name">Deep tissue massage <span class="small text-body-secondary">90 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$120</span></li><li><span class="menu-name">Pregnancy massage <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$85</span></li></ul>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5 menu-head">Facials</h3>
+            <ul class="list-unstyled menu-list mb-0"><li><span class="menu-name">Hydra glow facial <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$85</span></li><li><span class="menu-name">Calm skin facial <span class="small text-body-secondary">45 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$70</span></li><li><span class="menu-name">Express glow <span class="small text-body-secondary">30 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$45</span></li><li><span class="menu-name">LED add-on <span class="small text-body-secondary">20 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$25</span></li></ul>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5 menu-head">Nails</h3>
+            <ul class="list-unstyled menu-list mb-0"><li><span class="menu-name">Gel manicure <span class="small text-body-secondary">45 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$38</span></li><li><span class="menu-name">Spa pedicure <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$48</span></li><li><span class="menu-name">Classic manicure <span class="small text-body-secondary">30 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$28</span></li><li><span class="menu-name">Gel removal <span class="small text-body-secondary">15 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$12</span></li></ul>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5 menu-head">Hair</h3>
+            <ul class="list-unstyled menu-list mb-0"><li><span class="menu-name">Cut &amp; blow-dry <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$55</span></li><li><span class="menu-name">Soft balayage <span class="small text-body-secondary">150 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$140</span></li><li><span class="menu-name">Gloss and blow-dry <span class="small text-body-secondary">75 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$75</span></li><li><span class="menu-name">Kids cut <span class="small text-body-secondary">30 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$25</span></li></ul>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5 menu-head">Body</h3>
+            <ul class="list-unstyled menu-list mb-0"><li><span class="menu-name">Sea salt body scrub <span class="small text-body-secondary">45 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$65</span></li><li><span class="menu-name">Detox clay wrap <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$80</span></li><li><span class="menu-name">Lymphatic massage <span class="small text-body-secondary">60 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$85</span></li><li><span class="menu-name">Paraffin hands <span class="small text-body-secondary">20 min</span></span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$18</span></li></ul>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="note-card h-100">
+              <h3 class="h5"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Good to know</h3>
+              <ul class="small mb-0 ps-3">
+                <li>Arrive 10 minutes early to change and settle.</li>
+                <li>Free cancellation up to 24 hours before.</li>
+                <li>Tell us about allergies or pregnancy when booking.</li>
+                <li>Gift cards are valid for 12 months on any treatment.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-velvet pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-decoration-none footer-brand" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Velvessa</a>
+          <p class="mt-3 mb-3">A quiet day spa and beauty studio. Organic oils, unhurried rituals and therapists who listen.</p>
+          <form class="needs-validation newsletter" novalidate>
+            <label class="form-label small fw-semibold" for="nlEmail">Seasonal offers, once a month</label>
+            <div class="input-group">
+              <input class="form-control" id="nlEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn-primary" type="submit">Join</button>
+            </div>
+            <p class="form-success small mt-2 mb-0 d-none" tabindex="-1">Thank you, you are on the list.</p>
+          </form>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6">Spa</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="treatments.html">Treatments</a></li>
+            <li><a href="gift-cards.html">Packages</a></li>
+            <li><a href="team.html">Therapists</a></li>
+            <li><a href="booking.html">Book online</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6">Opening hours</h2>
+          <ul class="list-unstyled small mb-0 hours">
+            <li><span>Mon - Fri</span><span>10:00 - 20:00</span></li>
+            <li><span>Saturday</span><span>09:00 - 18:00</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6">Find us</h2>
+          <address class="small mb-2">14 Willow Lane, courtyard entrance<br>3 min walk from Garden Square</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:relax@velvessa.example">relax@velvessa.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 footer-bottom mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Velvessa Day Spa</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

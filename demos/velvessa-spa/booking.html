@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a treatment | Velvessa</title>
+  <meta name="description" content="Book a Velvessa spa treatment online in five steps.">
+  <meta name="theme-color" content="#9c4f5c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky navbar-velvet" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Velvessa</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="treatments.html">Treatments</a></li>
+          <li class="nav-item"><a class="nav-link" href="gift-cards.html">Gift cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="team.html">Therapists</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html"><i class="bi bi-calendar-heart me-1" aria-hidden="true"></i> Book a treatment</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        
+        <p class="eyebrow mb-2">Book online</p>
+        <h1 class="display-5 mb-3">Book a treatment</h1>
+        <p class="lead mb-0">Five quick steps. You will get a confirmation by email and a reminder the day before.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <form class="booking-form" id="bookingForm" novalidate>
+              <div class="progress mb-3" role="progressbar" aria-label="Booking progress" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="bProgress" style="width: 20%"></div></div>
+              <ol class="booking-steps list-unstyled d-flex justify-content-between mb-4">
+                <li data-step-ind="1" class="active"><span class="num">1</span><span class="lbl">Treatment</span></li>
+                <li data-step-ind="2"><span class="num">2</span><span class="lbl">Therapist</span></li>
+                <li data-step-ind="3"><span class="num">3</span><span class="lbl">Date &amp; time</span></li>
+                <li data-step-ind="4"><span class="num">4</span><span class="lbl">Your details</span></li>
+                <li data-step-ind="5"><span class="num">5</span><span class="lbl">Confirm</span></li>
+              </ol>
+              <p class="visually-hidden" id="bStatus" aria-live="polite">Step 1 of 5: Treatment</p>
+              <fieldset class="booking-step" data-step="1">
+                <legend class="h4 mb-3">Choose a treatment</legend>
+                <div class="row g-3">
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-hot-stone" value="hot-stone" data-label="Hot stone massage" data-price="$95" data-dur="60 min"><label class="choice-card w-100" for="bs-hot-stone"><span class="fw-semibold d-block">Hot stone massage</span><span class="small text-body-secondary">Massage &middot; 60 min &middot; $95</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-swedish" value="swedish" data-label="Swedish relax massage" data-price="$75" data-dur="60 min"><label class="choice-card w-100" for="bs-swedish"><span class="fw-semibold d-block">Swedish relax massage</span><span class="small text-body-secondary">Massage &middot; 60 min &middot; $75</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-hydra" value="hydra" data-label="Hydra glow facial" data-price="$85" data-dur="60 min"><label class="choice-card w-100" for="bs-hydra"><span class="fw-semibold d-block">Hydra glow facial</span><span class="small text-body-secondary">Facials &middot; 60 min &middot; $85</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-calm" value="calm" data-label="Calm skin facial" data-price="$70" data-dur="45 min"><label class="choice-card w-100" for="bs-calm"><span class="fw-semibold d-block">Calm skin facial</span><span class="small text-body-secondary">Facials &middot; 45 min &middot; $70</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-gel" value="gel" data-label="Gel manicure" data-price="$38" data-dur="45 min"><label class="choice-card w-100" for="bs-gel"><span class="fw-semibold d-block">Gel manicure</span><span class="small text-body-secondary">Nails &middot; 45 min &middot; $38</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-pedi" value="pedi" data-label="Spa pedicure" data-price="$48" data-dur="60 min"><label class="choice-card w-100" for="bs-pedi"><span class="fw-semibold d-block">Spa pedicure</span><span class="small text-body-secondary">Nails &middot; 60 min &middot; $48</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-cut" value="cut" data-label="Cut &amp; blow-dry" data-price="$55" data-dur="60 min"><label class="choice-card w-100" for="bs-cut"><span class="fw-semibold d-block">Cut &amp; blow-dry</span><span class="small text-body-secondary">Hair &middot; 60 min &middot; $55</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-balayage" value="balayage" data-label="Soft balayage" data-price="$140" data-dur="150 min"><label class="choice-card w-100" for="bs-balayage"><span class="fw-semibold d-block">Soft balayage</span><span class="small text-body-secondary">Hair &middot; 150 min &middot; $140</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-scrub" value="scrub" data-label="Sea salt body scrub" data-price="$65" data-dur="45 min"><label class="choice-card w-100" for="bs-scrub"><span class="fw-semibold d-block">Sea salt body scrub</span><span class="small text-body-secondary">Body &middot; 45 min &middot; $65</span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="service" id="bs-wrap" value="wrap" data-label="Detox clay wrap" data-price="$80" data-dur="60 min"><label class="choice-card w-100" for="bs-wrap"><span class="fw-semibold d-block">Detox clay wrap</span><span class="small text-body-secondary">Body &middot; 60 min &middot; $80</span></label></div>
+                </div>
+              </fieldset>
+              <fieldset class="booking-step" data-step="2" hidden>
+                <legend class="h4 mb-3">Who would you like?</legend>
+                <div class="row g-3">
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-any" value="any" data-label="No preference"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-any"><span class="choice-avatar any"><i class="bi bi-shuffle" aria-hidden="true"></i></span><span><span class="fw-semibold d-block">No preference</span><span class="small text-body-secondary">First available therapist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-amelia" value="amelia" data-label="Amelia Rhodes"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-amelia"><img src="assets/img/team-amelia.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Amelia Rhodes</span><span class="small text-body-secondary">Lead massage therapist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-noor" value="noor" data-label="Noor Haddad"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-noor"><img src="assets/img/team-noor.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Noor Haddad</span><span class="small text-body-secondary">Skin therapist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-clara" value="clara" data-label="Clara Lindqvist"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-clara"><img src="assets/img/team-clara.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Clara Lindqvist</span><span class="small text-body-secondary">Nail artist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-mateo" value="mateo" data-label="Mateo Silva"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-mateo"><img src="assets/img/team-mateo.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Mateo Silva</span><span class="small text-body-secondary">Senior stylist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-yuki" value="yuki" data-label="Yuki Tanaka"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-yuki"><img src="assets/img/team-yuki.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Yuki Tanaka</span><span class="small text-body-secondary">Colour specialist</span></span></label></div>
+                <div class="col-sm-6"><input class="btn-check" type="radio" name="therapist" id="bt-grace" value="grace" data-label="Grace Okafor"><label class="choice-card d-flex align-items-center gap-3 w-100" for="bt-grace"><img src="assets/img/team-grace.svg" width="48" height="57" alt="" class="choice-avatar"><span><span class="fw-semibold d-block">Grace Okafor</span><span class="small text-body-secondary">Body and wellness therapist</span></span></label></div>
+                </div>
+              </fieldset>
+              <fieldset class="booking-step" data-step="3" hidden>
+                <legend class="h4 mb-3">Pick a date and time</legend>
+                <p class="small text-body-secondary">Next 12 open days. Greyed out times are already booked.</p>
+                <div class="date-strip d-flex gap-2 mb-4" id="dateStrip"></div>
+                <div class="slot-grid" id="slotGrid"><p class="small text-body-secondary mb-0">Choose a day to see free times.</p></div>
+              </fieldset>
+              <fieldset class="booking-step" data-step="4" hidden>
+                <legend class="h4 mb-3">Your details</legend>
+                <div class="row g-3">
+                  <div class="col-sm-6"><label class="form-label" for="bFirst">First name</label><input class="form-control" type="text" id="bFirst" autocomplete="given-name" required><div class="invalid-feedback">Please enter your first name.</div></div>
+                  <div class="col-sm-6"><label class="form-label" for="bLast">Last name</label><input class="form-control" type="text" id="bLast" autocomplete="family-name" required><div class="invalid-feedback">Please enter your last name.</div></div>
+                  <div class="col-sm-6"><label class="form-label" for="bEmail">Email</label><input class="form-control" id="bEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+                  <div class="col-sm-6"><label class="form-label" for="bPhone">Phone</label><input class="form-control" id="bPhone" type="tel" autocomplete="tel" required><div class="invalid-feedback">Please enter a phone number.</div></div>
+                  <div class="col-sm-6"><label class="form-label" for="bPressure">Preferred pressure</label><select class="form-select" id="bPressure"><option>Light</option><option selected>Medium</option><option>Firm</option></select></div>
+                  <div class="col-12"><label class="form-label" for="bNotes">Allergies, pregnancy or anything we should know <span class="text-body-secondary">(optional)</span></label><textarea class="form-control" id="bNotes" rows="3"></textarea></div>
+                </div>
+              </fieldset>
+              <fieldset class="booking-step" data-step="5" hidden>
+                <legend class="h4 mb-3">Check and confirm</legend>
+                <dl class="summary-list mb-4" id="summary"></dl>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="bPolicy" required><label class="form-check-label" for="bPolicy">I accept the 24-hour cancellation policy.</label><div class="invalid-feedback">Please accept the policy to continue.</div></div>
+              </fieldset>
+              <div class="alert alert-danger d-none mt-3" id="bErr" role="alert"></div>
+              <div class="booking-nav d-flex justify-content-between mt-4">
+                <button class="btn btn-outline-primary" type="button" id="bBack" disabled><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back</button>
+                <button class="btn btn-primary" type="button" id="bNext">Continue<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+                <button class="btn btn-primary d-none" type="submit" id="bConfirm"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Confirm booking</button>
+              </div>
+              <div class="booking-done d-none text-center" id="bookingDone" tabindex="-1" role="status">
+                <span class="done-ic"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+                <h2 class="h3 mt-3">You are booked in</h2>
+                <p class="mb-4" id="doneText">See you soon.</p>
+                <a class="btn btn-outline-primary" href="index.html">Back to home</a>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <aside class="summary-card" aria-label="Booking summary">
+              <h2 class="h5 mb-3">Your visit</h2>
+              <dl class="mb-0 small">
+                <dt>Treatment</dt><dd id="sService">-</dd>
+                <dt>Duration</dt><dd id="sDur">-</dd>
+                <dt>Therapist</dt><dd id="sTher">-</dd>
+                <dt>When</dt><dd id="sWhen">-</dd>
+                <dt>Price</dt><dd class="price" id="sPrice">-</dd>
+              </dl>
+              <hr>
+              <p class="small text-body-secondary mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Pay at the spa. Free cancellation up to 24 hours before.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-velvet pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-decoration-none footer-brand" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Velvessa</a>
+          <p class="mt-3 mb-3">A quiet day spa and beauty studio. Organic oils, unhurried rituals and therapists who listen.</p>
+          <form class="needs-validation newsletter" novalidate>
+            <label class="form-label small fw-semibold" for="nlEmail">Seasonal offers, once a month</label>
+            <div class="input-group">
+              <input class="form-control" id="nlEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn-primary" type="submit">Join</button>
+            </div>
+            <p class="form-success small mt-2 mb-0 d-none" tabindex="-1">Thank you, you are on the list.</p>
+          </form>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6">Spa</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="treatments.html">Treatments</a></li>
+            <li><a href="gift-cards.html">Packages</a></li>
+            <li><a href="team.html">Therapists</a></li>
+            <li><a href="booking.html">Book online</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6">Opening hours</h2>
+          <ul class="list-unstyled small mb-0 hours">
+            <li><span>Mon - Fri</span><span>10:00 - 20:00</span></li>
+            <li><span>Saturday</span><span>09:00 - 18:00</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6">Find us</h2>
+          <address class="small mb-2">14 Willow Lane, courtyard entrance<br>3 min walk from Garden Square</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:relax@velvessa.example">relax@velvessa.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 footer-bottom mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Velvessa Day Spa</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Velvessa on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
