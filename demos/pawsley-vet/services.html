@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services &amp; prices | Pawsley</title>
+  <meta name="description" content="Pawsley veterinary services with clear prices: wellness exams, vaccinations, dental, surgery and urgent care.">
+  <meta name="theme-color" content="#b4532a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-cream" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Pawsley</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="vaccinations.html">Vaccinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="vets.html">Our vets</a></li>
+          <li class="nav-item"><a class="nav-link" href="care-guide.html">Pet care</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html"><i class="bi bi-calendar-heart me-1" aria-hidden="true"></i> Book a visit</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav>
+        <h1 class="display-5 fw-bold">Services &amp; prices</h1>
+        <p class="lead text-body-secondary mb-0 col-lg-8">Every price includes the consultation. If anything changes during treatment, we call you before we continue.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-4" role="group" aria-label="Filter services by category">
+          <button class="btn btn-chip active" type="button" data-cat-filter="all" aria-pressed="true">All</button>
+          <button class="btn btn-chip" type="button" data-cat-filter="wellness" aria-pressed="false">Wellness</button>
+          <button class="btn btn-chip" type="button" data-cat-filter="surgery" aria-pressed="false">Surgery</button>
+          <button class="btn btn-chip" type="button" data-cat-filter="dental" aria-pressed="false">Dental</button>
+          <button class="btn btn-chip" type="button" data-cat-filter="exotics" aria-pressed="false">Exotics</button>
+          <button class="btn btn-chip" type="button" data-cat-filter="urgent" aria-pressed="false">Urgent care</button>
+          <span class="ms-auto small text-body-secondary" id="svcCount" aria-live="polite">8 services</span>
+        </div>
+        <div class="row g-4" id="svcGrid">
+          <div class="col-md-6 col-lg-4" data-cat="wellness">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-wellness.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Wellness</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</span></div>
+                <h3 class="h5 mb-2">Wellness exam</h3>
+                <p class="text-body-secondary small mb-3">Nose-to-tail check, weight, heart, teeth and a plan for the year ahead.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$55</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=wellness">Book<span class="visually-hidden"> - Wellness exam</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="wellness">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-vaccines.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Wellness</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>20 min</span></div>
+                <h3 class="h5 mb-2">Vaccinations</h3>
+                <p class="text-body-secondary small mb-3">Core and lifestyle vaccines with a printed record and booster reminders.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">from $38</span><a class="btn btn-sm btn-outline-primary" href="vaccinations.html">Details<span class="visually-hidden"> - Vaccinations</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="dental">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-dental.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Dental</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>90 min</span></div>
+                <h3 class="h5 mb-2">Dental cleaning</h3>
+                <p class="text-body-secondary small mb-3">Scale and polish under anaesthesia, with dental X-rays when needed.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">from $180</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=dental">Book<span class="visually-hidden"> - Dental cleaning</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="surgery">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-surgery.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Surgery</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>120 min</span></div>
+                <h3 class="h5 mb-2">Spay &amp; neuter</h3>
+                <p class="text-body-secondary small mb-3">Day surgery with pain relief, a cosy recovery room and a free check-up.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">from $220</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=neuter">Book<span class="visually-hidden"> - Spay &amp; neuter</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="wellness">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-microchip.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Wellness</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>10 min</span></div>
+                <h3 class="h5 mb-2">Microchipping</h3>
+                <p class="text-body-secondary small mb-3">Quick, lifelong ID chip, registered in the national pet database.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$29</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=microchip">Book<span class="visually-hidden"> - Microchipping</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="wellness">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-nutrition.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Wellness</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</span></div>
+                <h3 class="h5 mb-2">Nutrition &amp; weight</h3>
+                <p class="text-body-secondary small mb-3">Diet plans for puppies, seniors and pets that need to lose a little weight.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$45</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=nutrition">Book<span class="visually-hidden"> - Nutrition &amp; weight</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="exotics">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-exotics.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Exotics</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</span></div>
+                <h3 class="h5 mb-2">Rabbits &amp; small pets</h3>
+                <p class="text-body-secondary small mb-3">Rabbits, guinea pigs, birds and reptiles, seen by vets who know them.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$60</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=exotics">Book<span class="visually-hidden"> - Rabbits &amp; small pets</span></a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-cat="urgent">
+            <article class="svc-card h-100">
+              <img class="img-fluid-svg" src="assets/img/svc-emergency.svg" width="480" height="320" alt="" loading="lazy">
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-sand">Urgent care</span><span class="small text-body-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</span></div>
+                <h3 class="h5 mb-2">Urgent care</h3>
+                <p class="text-body-secondary small mb-3">Same-day help for injuries, sudden illness and anything that worries you.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">from $95</span><a class="btn btn-sm btn-outline-primary" href="booking.html?s=urgent">Book<span class="visually-hidden"> - Urgent care</span></a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section bg-sand" aria-labelledby="ptTitle">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <p class="eyebrow">Price list</p>
+            <h2 class="display-6 fw-bold" id="ptTitle">Clear prices</h2>
+            <p class="text-body-secondary">Prices include tax. Medication, lab tests and overnight stays are quoted separately and always agreed with you first.</p>
+            <div class="plan-card mt-4">
+              <h3 class="h5"><i class="bi bi-piggy-bank me-2" aria-hidden="true"></i>Pawsley health plan</h3>
+              <p class="small mb-2">Two wellness exams, all core vaccines, flea and worm treatment and 10% off everything else.</p>
+              <p class="mb-0"><span class="price">$19</span> <span class="small text-body-secondary">/ month for cats, $24 for dogs</span></p>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="table-responsive bg-white rounded-4 shadow-soft">
+              <table class="table table-price mb-0 align-middle">
+                <caption class="visually-hidden">Service prices</caption>
+                <thead><tr><th scope="col">Service</th><th scope="col">Category</th><th scope="col">Duration</th><th scope="col" class="text-end">Price</th></tr></thead>
+                <tbody>
+              <tr><th scope="row">Wellness exam</th><td>Wellness</td><td>30 min</td><td class="text-end fw-bold">$55</td></tr>
+              <tr><th scope="row">Vaccinations</th><td>Wellness</td><td>20 min</td><td class="text-end fw-bold">from $38</td></tr>
+              <tr><th scope="row">Dental cleaning</th><td>Dental</td><td>90 min</td><td class="text-end fw-bold">from $180</td></tr>
+              <tr><th scope="row">Spay &amp; neuter</th><td>Surgery</td><td>120 min</td><td class="text-end fw-bold">from $220</td></tr>
+              <tr><th scope="row">Microchipping</th><td>Wellness</td><td>10 min</td><td class="text-end fw-bold">$29</td></tr>
+              <tr><th scope="row">Nutrition &amp; weight</th><td>Wellness</td><td>30 min</td><td class="text-end fw-bold">$45</td></tr>
+              <tr><th scope="row">Rabbits &amp; small pets</th><td>Exotics</td><td>30 min</td><td class="text-end fw-bold">$60</td></tr>
+              <tr><th scope="row">Urgent care</th><td>Urgent care</td><td>30 min</td><td class="text-end fw-bold">from $95</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-paw pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Pawsley</a>
+          <p class="mt-3 mb-0">Kind, unhurried veterinary care for dogs, cats, rabbits and small pets. Fear-free visits and clear prices.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Clinic</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="vaccinations.html">Vaccinations</a></li>
+            <li><a href="vets.html">Our vets</a></li>
+            <li><a href="care-guide.html">Pet care guide</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white">Opening hours</h2>
+          <ul class="list-unstyled small mb-0 hours">
+            <li><span>Mon - Fri</span><span>08:00 - 20:00</span></li>
+            <li><span>Saturday</span><span>09:00 - 15:00</span></li>
+            <li><span>Emergencies</span><span>24 / 7</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white">Visit us</h2>
+          <address class="small mb-2">14 Orchard Lane<br>Separate cat and dog waiting areas</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@pawsley.example">hello@pawsley.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-paw mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Pawsley Veterinary Clinic</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

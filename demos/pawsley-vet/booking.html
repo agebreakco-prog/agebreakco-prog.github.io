@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a visit | Pawsley</title>
+  <meta name="description" content="Book a Pawsley vet appointment online in five steps.">
+  <meta name="theme-color" content="#b4532a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-cream" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Pawsley</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="vaccinations.html">Vaccinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="vets.html">Our vets</a></li>
+          <li class="nav-item"><a class="nav-link" href="care-guide.html">Pet care</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html"><i class="bi bi-calendar-heart me-1" aria-hidden="true"></i> Book a visit</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Book a visit</li></ol></nav>
+        <h1 class="display-5 fw-bold">Book a visit</h1>
+        <p class="lead text-body-secondary mb-0">Five quick steps. For emergencies, please call <a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a> instead.</p>
+      </div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <form class="booking-card" id="bookingForm" novalidate>
+              <ol class="list-unstyled booking-steps" aria-hidden="true">
+                <li data-step-ind="1" class="active"><span class="num">1</span><span class="lbl">Pet</span></li>
+                <li data-step-ind="2"><span class="num">2</span><span class="lbl">Service</span></li>
+                <li data-step-ind="3"><span class="num">3</span><span class="lbl">Date &amp; time</span></li>
+                <li data-step-ind="4"><span class="num">4</span><span class="lbl">Your details</span></li>
+                <li data-step-ind="5"><span class="num">5</span><span class="lbl">Confirm</span></li>
+              </ol>
+              <div class="progress mb-2" role="progressbar" aria-label="Booking progress" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="height: 6px"><div class="progress-bar" id="bProgress" style="width: 20%"></div></div>
+              <p class="small text-body-secondary mb-4" id="bStatus" aria-live="polite">Step 1 of 5: Pet</p>
+
+              <fieldset class="booking-step" data-step="1">
+                <legend class="h4 fw-bold mb-3">Who are we seeing?</legend>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3"><input class="btn-check" type="radio" name="species" id="sp-dog" value="dog" data-label="Dog"><label class="choice-card flex-column text-center" for="sp-dog"><i class="bi bi-heart" aria-hidden="true"></i><span class="fw-bold">Dog</span></label></div>
+                    <div class="col-6 col-md-3"><input class="btn-check" type="radio" name="species" id="sp-cat" value="cat" data-label="Cat"><label class="choice-card flex-column text-center" for="sp-cat"><i class="bi bi-moon-stars" aria-hidden="true"></i><span class="fw-bold">Cat</span></label></div>
+                    <div class="col-6 col-md-3"><input class="btn-check" type="radio" name="species" id="sp-rabbit" value="rabbit" data-label="Rabbit or rodent"><label class="choice-card flex-column text-center" for="sp-rabbit"><i class="bi bi-flower1" aria-hidden="true"></i><span class="fw-bold">Rabbit or rodent</span></label></div>
+                    <div class="col-6 col-md-3"><input class="btn-check" type="radio" name="species" id="sp-exotic" value="exotic" data-label="Bird or reptile"><label class="choice-card flex-column text-center" for="sp-exotic"><i class="bi bi-feather" aria-hidden="true"></i><span class="fw-bold">Bird or reptile</span></label></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="pName">Pet's name</label><input class="form-control" id="pName" type="text" name="petName" required autocomplete="off"><div class="invalid-feedback">Please tell us your pet's name.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="pAge">Age (years)</label><input class="form-control" id="pAge" name="petAge" type="number" min="0" max="40" step="0.5" required><div class="invalid-feedback">Please enter an age between 0 and 40.</div></div>
+                  <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="pNew" name="newPatient"><label class="form-check-label" for="pNew">First visit at Pawsley</label></div></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="booking-step" data-step="2" hidden>
+                <legend class="h4 fw-bold mb-3">What is the visit for?</legend>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-wellness" value="wellness" data-label="Wellness exam" data-price="$55"><label class="choice-card" for="bs-wellness"><img src="assets/img/svc-wellness.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Wellness exam</span><span class="small text-body-secondary">30 min &middot; $55</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-vaccination" value="vaccination" data-label="Vaccinations" data-price="from $38"><label class="choice-card" for="bs-vaccination"><img src="assets/img/svc-vaccines.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Vaccinations</span><span class="small text-body-secondary">20 min &middot; from $38</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-dental" value="dental" data-label="Dental cleaning" data-price="from $180"><label class="choice-card" for="bs-dental"><img src="assets/img/svc-dental.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Dental cleaning</span><span class="small text-body-secondary">90 min &middot; from $180</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-neuter" value="neuter" data-label="Spay &amp; neuter" data-price="from $220"><label class="choice-card" for="bs-neuter"><img src="assets/img/svc-surgery.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Spay &amp; neuter</span><span class="small text-body-secondary">120 min &middot; from $220</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-microchip" value="microchip" data-label="Microchipping" data-price="$29"><label class="choice-card" for="bs-microchip"><img src="assets/img/svc-microchip.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Microchipping</span><span class="small text-body-secondary">10 min &middot; $29</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-nutrition" value="nutrition" data-label="Nutrition &amp; weight" data-price="$45"><label class="choice-card" for="bs-nutrition"><img src="assets/img/svc-nutrition.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Nutrition &amp; weight</span><span class="small text-body-secondary">30 min &middot; $45</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-exotics" value="exotics" data-label="Rabbits &amp; small pets" data-price="$60"><label class="choice-card" for="bs-exotics"><img src="assets/img/svc-exotics.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Rabbits &amp; small pets</span><span class="small text-body-secondary">30 min &middot; $60</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="service" id="bs-urgent" value="urgent" data-label="Urgent care" data-price="from $95"><label class="choice-card" for="bs-urgent"><img src="assets/img/svc-emergency.svg" width="72" height="48" alt="" class="choice-img"><span><span class="fw-bold d-block">Urgent care</span><span class="small text-body-secondary">30 min &middot; from $95</span></span></label></div>
+                </div>
+                <h3 class="h6 fw-bold">Preferred vet</h3>
+                <div class="row g-3">
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="vet" id="bv-any" value="any" data-label="First available vet"><label class="choice-card" for="bv-any"><i class="bi bi-shuffle" aria-hidden="true"></i><span><span class="fw-bold d-block">First available</span><span class="small text-body-secondary">Most slots</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="vet" id="bv-0" value="0" data-label="Dr. Amara Okafor"><label class="choice-card" for="bv-0"><img src="assets/img/vet-1.svg" width="48" height="54" alt="" class="choice-avatar"><span><span class="fw-bold d-block">Dr. Amara Okafor</span><span class="small text-body-secondary">Lead veterinarian</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="vet" id="bv-1" value="1" data-label="Dr. Jonas Lindqvist"><label class="choice-card" for="bv-1"><img src="assets/img/vet-2.svg" width="48" height="54" alt="" class="choice-avatar"><span><span class="fw-bold d-block">Dr. Jonas Lindqvist</span><span class="small text-body-secondary">Veterinary surgeon</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="vet" id="bv-2" value="2" data-label="Dr. Mei Tanaka"><label class="choice-card" for="bv-2"><img src="assets/img/vet-3.svg" width="48" height="54" alt="" class="choice-avatar"><span><span class="fw-bold d-block">Dr. Mei Tanaka</span><span class="small text-body-secondary">Feline specialist</span></span></label></div>
+                    <div class="col-md-6"><input class="btn-check" type="radio" name="vet" id="bv-3" value="3" data-label="Dr. Lucia Romero"><label class="choice-card" for="bv-3"><img src="assets/img/vet-4.svg" width="48" height="54" alt="" class="choice-avatar"><span><span class="fw-bold d-block">Dr. Lucia Romero</span><span class="small text-body-secondary">Exotics vet</span></span></label></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="booking-step" data-step="3" hidden>
+                <legend class="h4 fw-bold mb-3">Pick a date and time</legend>
+                <p class="small text-body-secondary">Dates</p>
+                <div class="date-strip mb-4" id="dateStrip"></div>
+                <p class="small text-body-secondary">Available times</p>
+                <div class="slot-grid" id="slotGrid"><p class="small text-body-secondary mb-0">Choose a date first.</p></div>
+              </fieldset>
+
+              <fieldset class="booking-step" data-step="4" hidden>
+                <legend class="h4 fw-bold mb-3">Your details</legend>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="bFirst">First name</label><input class="form-control" id="bFirst" type="text" name="first" autocomplete="given-name" required><div class="invalid-feedback">Please enter your first name.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="bLast">Last name</label><input class="form-control" id="bLast" type="text" name="last" autocomplete="family-name" required><div class="invalid-feedback">Please enter your last name.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="bEmail">Email</label><input class="form-control" id="bEmail" name="email" type="email" autocomplete="email" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="bPhone">Phone</label><input class="form-control" id="bPhone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9 +()-]{6,}"><div class="invalid-feedback">Please enter a phone number.</div></div>
+                  <div class="col-12"><label class="form-label" for="bNotes">What should the vet know? <span class="text-body-secondary">(optional)</span></label><textarea class="form-control" id="bNotes" name="notes" rows="3" placeholder="Symptoms, medication, behaviour at the vet..."></textarea></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="booking-step" data-step="5" hidden>
+                <legend class="h4 fw-bold mb-3">Check and confirm</legend>
+                <dl class="summary-list mb-4" id="summary"></dl>
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="bReminder" checked><label class="form-check-label" for="bReminder">Send me a reminder the day before</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="bPolicy" required><label class="form-check-label" for="bPolicy">I agree to the 24-hour cancellation policy</label><div class="invalid-feedback">Please accept the policy.</div></div>
+              </fieldset>
+
+              <div class="alert alert-warning small d-none mt-3 mb-0" id="bError" role="alert"></div>
+              <div class="d-flex justify-content-between gap-2 mt-4 booking-nav">
+                <button class="btn btn-outline-primary" type="button" id="bBack" disabled><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</button>
+                <button class="btn btn-primary" type="button" id="bNext">Continue <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <button class="btn btn-primary d-none" type="submit" id="bConfirm"><i class="bi bi-check2-circle" aria-hidden="true"></i> Confirm booking</button>
+              </div>
+              <div class="booking-done text-center d-none" id="bookingDone" tabindex="-1">
+                <span class="done-icon mb-3"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+                <h2 class="h3 fw-bold">Booked - see you soon!</h2>
+                <p class="text-body-secondary" id="doneText">A confirmation is on its way.</p>
+                <a class="btn btn-outline-primary" href="care-guide.html">Read our first-visit tips</a>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <aside class="side-sand" aria-label="Booking summary">
+              <h2 class="h5 fw-bold mb-3">Your visit</h2>
+              <ul class="list-unstyled live-summary mb-4">
+                <li><span>Pet</span><strong id="sPet">-</strong></li>
+                <li><span>Service</span><strong id="sSvc">-</strong></li>
+                <li><span>Price</span><strong id="sPrice">-</strong></li>
+                <li><span>Vet</span><strong id="sVet">-</strong></li>
+                <li><span>When</span><strong id="sWhen">-</strong></li>
+              </ul>
+              <h3 class="h6 fw-bold">Before you come</h3>
+              <ul class="small ps-3 mb-0">
+                <li>Cats and small pets in a carrier, dogs on a lead</li>
+                <li>Bring vaccine records and current medication</li>
+                <li>Arrive 5 minutes early on your first visit</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-paw pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Pawsley</a>
+          <p class="mt-3 mb-0">Kind, unhurried veterinary care for dogs, cats, rabbits and small pets. Fear-free visits and clear prices.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Clinic</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="vaccinations.html">Vaccinations</a></li>
+            <li><a href="vets.html">Our vets</a></li>
+            <li><a href="care-guide.html">Pet care guide</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white">Opening hours</h2>
+          <ul class="list-unstyled small mb-0 hours">
+            <li><span>Mon - Fri</span><span>08:00 - 20:00</span></li>
+            <li><span>Saturday</span><span>09:00 - 15:00</span></li>
+            <li><span>Emergencies</span><span>24 / 7</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white">Visit us</h2>
+          <address class="small mb-2">14 Orchard Lane<br>Separate cat and dog waiting areas</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:hello@pawsley.example">hello@pawsley.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-paw mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Pawsley Veterinary Clinic</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Pawsley on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
