@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Shuttera</title>
+  <meta name="description" content="Filterable photography gallery: weddings, portraits, products and landscapes.">
+  <meta name="theme-color" content="#8a4b2a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-ivory" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Shuttera</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="story-lakeside-wedding.html">Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html">Book a session</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="display-4">Gallery</h1>
+        <p class="lead text-body-secondary narrow mb-0">A selection of frames from recent weddings, portrait sessions and product shoots. Click any photo to open it larger, and use the arrow keys to browse.</p>
+      </div>
+    </section>
+    <section class="pb-5">
+      <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter photos by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All <span class="cnt">16</span></button><button type="button" class="filter-chip" data-filter="weddings" aria-pressed="false">Weddings <span class="cnt">6</span></button><button type="button" class="filter-chip" data-filter="portraits" aria-pressed="false">Portraits <span class="cnt">3</span></button><button type="button" class="filter-chip" data-filter="products" aria-pressed="false">Products <span class="cnt">3</span></button><button type="button" class="filter-chip" data-filter="landscapes" aria-pressed="false">Landscapes <span class="cnt">4</span></button>
+        </div>
+        <p class="visually-hidden" id="filterStatus" aria-live="polite">Showing all 16 photos</p>
+        <div class="masonry" data-lightbox-group id="galleryGrid">
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-sunset.svg" data-lb-caption="Golden hour, Lake Vire - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-sunset.svg" width="600" height="800" alt="Couple silhouetted against a pink and orange sunset" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Golden hour, Lake Vire</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="landscapes">
+            <a class="lb-item" href="assets/img/photo-land-peaks.svg" data-lb-caption="Morning ridges - Landscapes"><img class="img-fluid-svg" src="assets/img/photo-land-peaks.svg" width="600" height="400" alt="Layered blue mountain ridges above a still lake" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Morning ridges</span><span class="cat">Landscapes</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="portraits">
+            <a class="lb-item" href="assets/img/photo-port-rim.svg" data-lb-caption="Studio profile - Portraits"><img class="img-fluid-svg" src="assets/img/photo-port-rim.svg" width="600" height="750" alt="Profile portrait with warm rim light on a dark backdrop" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Studio profile</span><span class="cat">Portraits</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="products">
+            <a class="lb-item" href="assets/img/photo-prod-bottle.svg" data-lb-caption="Amber no. 4 - Products"><img class="img-fluid-svg" src="assets/img/photo-prod-bottle.svg" width="600" height="600" alt="Glass perfume bottle on a stone plinth with soft shadow" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Amber no. 4</span><span class="cat">Products</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-rings.svg" data-lb-caption="The rings - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-rings.svg" width="600" height="450" alt="Two wedding rings resting on folded linen" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>The rings</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="products">
+            <a class="lb-item" href="assets/img/photo-prod-still.svg" data-lb-caption="Kitchen still life - Products"><img class="img-fluid-svg" src="assets/img/photo-prod-still.svg" width="600" height="700" alt="Still life of a vase with stems and lemons on a wooden table" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Kitchen still life</span><span class="cat">Products</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="portraits">
+            <a class="lb-item" href="assets/img/photo-fam-field.svg" data-lb-caption="Field walk - Portraits"><img class="img-fluid-svg" src="assets/img/photo-fam-field.svg" width="600" height="400" alt="Family of three walking through a summer field" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Field walk</span><span class="cat">Portraits</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="landscapes">
+            <a class="lb-item" href="assets/img/photo-land-sea.svg" data-lb-caption="Evening tide - Landscapes"><img class="img-fluid-svg" src="assets/img/photo-land-sea.svg" width="600" height="800" alt="Small sailing boat on a calm evening sea" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Evening tide</span><span class="cat">Landscapes</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-bouquet.svg" data-lb-caption="Peony bouquet - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-bouquet.svg" width="600" height="600" alt="Bridal bouquet of peonies and greenery" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Peony bouquet</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="landscapes">
+            <a class="lb-item" href="assets/img/photo-land-forest.svg" data-lb-caption="Fog line - Landscapes"><img class="img-fluid-svg" src="assets/img/photo-land-forest.svg" width="600" height="450" alt="Pine forest fading into morning fog" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Fog line</span><span class="cat">Landscapes</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="portraits">
+            <a class="lb-item" href="assets/img/photo-port-dancer.svg" data-lb-caption="Movement study - Portraits"><img class="img-fluid-svg" src="assets/img/photo-port-dancer.svg" width="600" height="800" alt="Dancer mid-leap against a dusky backdrop" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Movement study</span><span class="cat">Portraits</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="products">
+            <a class="lb-item" href="assets/img/photo-prod-cup.svg" data-lb-caption="Ceramics for Oda - Products"><img class="img-fluid-svg" src="assets/img/photo-prod-cup.svg" width="600" height="500" alt="Handmade ceramic cup with rising steam on linen" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Ceramics for Oda</span><span class="cat">Products</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="landscapes">
+            <a class="lb-item" href="assets/img/photo-land-city.svg" data-lb-caption="Blue hour - Landscapes"><img class="img-fluid-svg" src="assets/img/photo-land-city.svg" width="600" height="400" alt="City skyline at night under a full moon" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Blue hour</span><span class="cat">Landscapes</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-arch.svg" data-lb-caption="The ceremony - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-arch.svg" width="600" height="750" alt="Couple under a flower arch at an outdoor ceremony" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>The ceremony</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-table.svg" data-lb-caption="Dinner under the oaks - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-table.svg" width="600" height="400" alt="Long dinner table with candles and flowers at dusk" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>Dinner under the oaks</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+          <figure class="masonry-item " data-cat="weddings">
+            <a class="lb-item" href="assets/img/photo-wed-lights.svg" data-lb-caption="First dance - Weddings"><img class="img-fluid-svg" src="assets/img/photo-wed-lights.svg" width="600" height="600" alt="Couple dancing beneath strings of warm lights" loading="lazy"><span class="lb-zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span></a>
+            <figcaption><span>First dance</span><span class="cat">Weddings</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section bg-sand" aria-labelledby="gCta">
+      <div class="container text-center narrow">
+        <h2 class="display-6" id="gCta">Like what you see?</h2>
+        <p class="text-body-secondary">Every gallery starts with a short conversation. Tell us about your plans and get a clear quote in a few clicks.</p>
+        <a class="btn btn-primary btn-lg" href="booking.html">Get a quote</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-ink pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-decoration-none brand-foot" href="index.html"><img src="assets/img/logo.svg" width="34" height="34" alt=""> Shuttera</a>
+          <p class="mt-3 mb-0">Wedding, portrait and product photography with a quiet, honest eye. Based by the river, travelling anywhere.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 foot-h">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="story-lakeside-wedding.html">Stories</a></li>
+            <li><a href="services.html">Packages</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 foot-h">Clients</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="booking.html">Book a session</a></li>
+            <li><a href="services.html#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 foot-h">Studio</h2>
+          <address class="small mb-2">14 Mill Lane, Studio 3<br>Visits by appointment</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:studio@shuttera.example">studio@shuttera.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-foot mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Shuttera Photography</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Vimeo"><i class="bi bi-vimeo" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div class="modal fade lightbox" id="lightbox" tabindex="-1" aria-labelledby="lbTitle">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h6" id="lbTitle">Photo</h2>
+          <span class="small ms-3 lb-count" id="lbCount" aria-live="polite"></span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body position-relative text-center pt-0">
+          <img class="lb-img" id="lbImg" src="assets/img/photo-wed-sunset.svg" width="600" height="800" alt="">
+          <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a session | Shuttera</title>
+  <meta name="description" content="Book a photography session and get a live price estimate.">
+  <meta name="theme-color" content="#8a4b2a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-ivory" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Shuttera</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="story-lakeside-wedding.html">Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html">Book a session</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Book a session</p>
+        <h1 class="display-4">Build your quote</h1>
+        <p class="lead text-body-secondary narrow mb-0">Choose a session, adjust the hours and extras, and see the price update as you go. Sending the form reserves nothing yet; we confirm availability first.</p>
+      </div>
+    </section>
+    <section class="pb-5">
+      <div class="container">
+        <form class="needs-validation" id="quoteForm" novalidate>
+          <div class="row g-5">
+            <div class="col-lg-8">
+              <fieldset class="mb-5">
+                <legend class="h4">1. Type of session</legend>
+                <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <input class="btn-check" type="radio" name="session" id="s-wedding" value="wedding" data-price="1900" data-hours="6" data-rate="220" data-label="Wedding" checked required>
+                <label class="session-card" for="s-wedding"><i class="bi bi-heart" aria-hidden="true"></i><strong>Wedding</strong><span>Ceremony to first dance</span><span class="from">from $1,900</span></label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input class="btn-check" type="radio" name="session" id="s-portrait" value="portrait" data-price="290" data-hours="1" data-rate="140" data-label="Portrait" required>
+                <label class="session-card" for="s-portrait"><i class="bi bi-person" aria-hidden="true"></i><strong>Portrait</strong><span>Studio or outdoors</span><span class="from">from $290</span></label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input class="btn-check" type="radio" name="session" id="s-family" value="family" data-price="350" data-hours="1" data-rate="140" data-label="Family" required>
+                <label class="session-card" for="s-family"><i class="bi bi-people" aria-hidden="true"></i><strong>Family</strong><span>Up to 6 people</span><span class="from">from $350</span></label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input class="btn-check" type="radio" name="session" id="s-product" value="product" data-price="450" data-hours="2" data-rate="160" data-label="Product" required>
+                <label class="session-card" for="s-product"><i class="bi bi-box-seam" aria-hidden="true"></i><strong>Product</strong><span>Up to 15 products</span><span class="from">from $450</span></label>
+              </div>
+                </div>
+              </fieldset>
+              <fieldset class="mb-5">
+                <legend class="h4">2. Date, length and place</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="qDate">Preferred date</label>
+                    <input class="form-control" type="date" id="qDate" name="date" required>
+                    <div class="invalid-feedback">Please choose a date.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="qTravel">Location</label>
+                    <select class="form-select" id="qTravel" name="travel"><option value="0">In the city (free)</option><option value="90">Up to 100 km (+$90)</option><option value="240">Up to 300 km (+$240)</option><option value="600">Destination, abroad (+$600)</option></select>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex justify-content-between"><label class="form-label" for="qHoursIn">Coverage</label><output id="qHoursOut" for="qHoursIn">6 hours</output></div>
+                    <input class="form-range" type="range" id="qHoursIn" name="hours" min="1" max="12" step="1" value="6">
+                    <p class="form-text mb-0" id="qHoursHelp">Included hours are covered by the base price; each extra hour is added at the session rate.</p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="mb-5">
+                <legend class="h4">3. Extras</legend>
+              <div class="form-check extra-check">
+                <input class="form-check-input" type="checkbox" id="x-album" name="extras[]" value="album" data-price="420">
+                <label class="form-check-label d-flex justify-content-between w-100" for="x-album"><span>Fine-art album (30 pages)</span><span class="text-body-secondary">+$420</span></label>
+              </div>
+              <div class="form-check extra-check">
+                <input class="form-check-input" type="checkbox" id="x-second" name="extras[]" value="second" data-price="380">
+                <label class="form-check-label d-flex justify-content-between w-100" for="x-second"><span>Second photographer</span><span class="text-body-secondary">+$380</span></label>
+              </div>
+              <div class="form-check extra-check">
+                <input class="form-check-input" type="checkbox" id="x-prints" name="extras[]" value="prints" data-price="160">
+                <label class="form-check-label d-flex justify-content-between w-100" for="x-prints"><span>Set of 10 archival prints</span><span class="text-body-secondary">+$160</span></label>
+              </div>
+              <div class="form-check extra-check">
+                <input class="form-check-input" type="checkbox" id="x-rush" name="extras[]" value="rush" data-price="150">
+                <label class="form-check-label d-flex justify-content-between w-100" for="x-rush"><span>Express delivery (7 days)</span><span class="text-body-secondary">+$150</span></label>
+              </div>
+              </fieldset>
+              <fieldset>
+                <legend class="h4">4. About you</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="qName">Your name(s)</label>
+                    <input class="form-control" type="text" id="qName" name="name" autocomplete="name" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="qEmail">Email</label>
+                    <input class="form-control" type="email" id="qEmail" name="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="qMsg">Tell us about your plans</label>
+                    <textarea class="form-control" id="qMsg" name="message" rows="4" placeholder="Venue, number of guests, the feeling you want in the photos..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="qAgree" required>
+                      <label class="form-check-label" for="qAgree">I agree that Shuttera may contact me about this inquiry.</label>
+                      <div class="invalid-feedback">Please confirm to continue.</div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="col-lg-4">
+              <aside class="quote-box" aria-labelledby="quoteTitle">
+                <h2 class="h5" id="quoteTitle">Your estimate</h2>
+                <dl class="quote-lines">
+                  <div><dt id="qBaseLabel">Wedding base (6 h)</dt><dd id="qBase">$1,900</dd></div>
+                  <div><dt>Extra hours</dt><dd id="qHours">$0</dd></div>
+                  <div><dt>Extras</dt><dd id="qExtras">$0</dd></div>
+                  <div><dt>Travel</dt><dd id="qTravelOut">$0</dd></div>
+                </dl>
+                <div class="quote-total"><span>Total</span><strong id="qTotal" aria-live="polite">$1,900</strong></div>
+                <p class="small mb-3">Deposit to reserve (30%): <strong id="qDeposit">$570</strong></p>
+                <button class="btn btn-primary w-100" type="submit">Send inquiry</button>
+                <div class="alert alert-success mt-3 mb-0 d-none form-success" tabindex="-1" role="status">Thank you! We will check the date and reply within one working day.</div>
+                <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>No payment now. Prices in USD incl. tax.</p>
+              </aside>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-ink pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-decoration-none brand-foot" href="index.html"><img src="assets/img/logo.svg" width="34" height="34" alt=""> Shuttera</a>
+          <p class="mt-3 mb-0">Wedding, portrait and product photography with a quiet, honest eye. Based by the river, travelling anywhere.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 foot-h">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="story-lakeside-wedding.html">Stories</a></li>
+            <li><a href="services.html">Packages</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 foot-h">Clients</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="booking.html">Book a session</a></li>
+            <li><a href="services.html#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 foot-h">Studio</h2>
+          <address class="small mb-2">14 Mill Lane, Studio 3<br>Visits by appointment</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:studio@shuttera.example">studio@shuttera.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-foot mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Shuttera Photography</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Shuttera on Vimeo"><i class="bi bi-vimeo" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
