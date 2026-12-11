@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a service | Torqline</title>
+  <meta name="description" content="Book a Torqline car service online with a live price estimate.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <div class="topbar small d-none d-md-block">
+    <div class="container d-flex justify-content-between py-2">
+      <span><i class="bi bi-clock me-1" aria-hidden="true"></i>Mon - Fri 07:30 - 18:30 &middot; Sat 08:00 - 14:00</span>
+      <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>112 Foundry Road &middot; <a href="tel:+10000000000"><i class="bi bi-telephone me-1" aria-hidden="true"></i>+1&nbsp;000&nbsp;000&nbsp;0000</a></span>
+    </div>
+  </div>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky navbar-dark bg-asphalt" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Torqline</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary" href="booking.html"><i class="bi bi-wrench-adjustable me-1" aria-hidden="true"></i> Book a service</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Book a service</li></ol></nav>
+        <h1 class="display-5 section-title text-white">Book a service</h1>
+        <p class="lead mb-0">Tell us about your car, pick the work and a time. Your estimate updates as you go.</p>
+      </div>
+    </section>
+    <div class="hazard" aria-hidden="true"></div>
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <form class="booking-card" id="bookForm" novalidate>
+              <fieldset class="mb-5">
+                <legend class="h4 section-title"><span class="leg-no">1</span> Your vehicle</legend>
+                <div class="row g-3">
+                  <div class="col-md-4"><label class="form-label" for="bPlate">Registration plate</label><input class="form-control plate-input" id="bPlate" name="plate" type="text" maxlength="10" required autocomplete="off" placeholder="AB 123 CD"><div class="invalid-feedback">Enter the plate number.</div></div>
+                  <div class="col-md-4"><label class="form-label" for="bMake">Make</label><select class="form-select" id="bMake" name="make" required><option value="">Select make</option><option>Audi</option><option>BMW</option><option>Citroen</option><option>Fiat</option><option>Ford</option><option>Honda</option><option>Hyundai</option><option>Kia</option><option>Mazda</option><option>Mercedes-Benz</option><option>Nissan</option><option>Peugeot</option><option>Renault</option><option>Skoda</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option><option>Other</option></select><div class="invalid-feedback">Choose a make.</div></div>
+                  <div class="col-md-4"><label class="form-label" for="bModel">Model</label><input class="form-control" id="bModel" name="model" type="text" required placeholder="e.g. Golf 1.5 TSI"><div class="invalid-feedback">Enter the model.</div></div>
+                  <div class="col-md-4"><label class="form-label" for="bYear">Year</label><select class="form-select" id="bYear" name="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>Older</option></select></div>
+                  <div class="col-md-4"><label class="form-label" for="bFuel">Fuel</label><select class="form-select" id="bFuel" name="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+                  <div class="col-md-4"><label class="form-label" for="bKm">Mileage (km)</label><input class="form-control" id="bKm" name="km" type="number" min="0" step="1000" placeholder="64000"></div>
+                </div>
+                <p class="form-label fw-bold mt-4 mb-2" id="sizeLbl">Vehicle size</p>
+                <div class="row g-2" role="radiogroup" aria-labelledby="sizeLbl"><div class="col-6 col-md-3"><input class="btn-check" type="radio" name="size" id="vs0" value="1" data-label="Compact" checked><label class="size-pill" for="vs0"><i class="bi bi-car-front" aria-hidden="true"></i>Compact</label></div><div class="col-6 col-md-3"><input class="btn-check" type="radio" name="size" id="vs1" value="1.15" data-label="Saloon / estate"><label class="size-pill" for="vs1"><i class="bi bi-car-front-fill" aria-hidden="true"></i>Saloon / estate</label></div><div class="col-6 col-md-3"><input class="btn-check" type="radio" name="size" id="vs2" value="1.3" data-label="SUV / 4x4"><label class="size-pill" for="vs2"><i class="bi bi-truck-front" aria-hidden="true"></i>SUV / 4x4</label></div><div class="col-6 col-md-3"><input class="btn-check" type="radio" name="size" id="vs3" value="1.45" data-label="Van"><label class="size-pill" for="vs3"><i class="bi bi-truck" aria-hidden="true"></i>Van</label></div></div>
+              </fieldset>
+              <fieldset class="mb-5">
+                <legend class="h4 section-title"><span class="leg-no">2</span> Services</legend>
+                <div class="row g-3">
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-oil" name="svc_oil" value="oil" data-price="79" data-hours="0.75" data-label="Oil and filter change"><label class="choice-card" for="sv-oil"><i class="bi bi-droplet-half" aria-hidden="true"></i><span><strong>Oil &amp; filter change</strong><br><span class="small text-body-secondary">$79 &middot; 0.75 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-inspection" name="svc_inspection" value="inspection" data-price="59" data-hours="1" data-label="Annual inspection prep"><label class="choice-card" for="sv-inspection"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span><strong>Annual inspection prep</strong><br><span class="small text-body-secondary">$59 &middot; 1 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-aircon" name="svc_aircon" value="aircon" data-price="89" data-hours="1" data-label="A/C recharge"><label class="choice-card" for="sv-aircon"><i class="bi bi-snow" aria-hidden="true"></i><span><strong>A/C recharge</strong><br><span class="small text-body-secondary">$89 &middot; 1 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-brakes" name="svc_brakes" value="brakes" data-price="149" data-hours="2" data-label="Brake pads and discs"><label class="choice-card" for="sv-brakes"><i class="bi bi-disc" aria-hidden="true"></i><span><strong>Brake pads &amp; discs</strong><br><span class="small text-body-secondary">from $149 &middot; 2 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-battery" name="svc_battery" value="battery" data-price="39" data-hours="0.5" data-label="Battery test and replace"><label class="choice-card" for="sv-battery"><i class="bi bi-battery-charging" aria-hidden="true"></i><span><strong>Battery test &amp; replace</strong><br><span class="small text-body-secondary">from $39 &middot; 0.5 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-clutch" name="svc_clutch" value="clutch" data-price="590" data-hours="5" data-label="Clutch and gearbox"><label class="choice-card" for="sv-clutch"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i><span><strong>Clutch &amp; gearbox</strong><br><span class="small text-body-secondary">from $590 &middot; 5 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-tyres" name="svc_tyres" value="tyres" data-price="60" data-hours="1" data-label="Tyre fitting and balancing"><label class="choice-card" for="sv-tyres"><i class="bi bi-circle" aria-hidden="true"></i><span><strong>Tyre fitting &amp; balancing</strong><br><span class="small text-body-secondary">$60 &middot; 1 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-alignment" name="svc_alignment" value="alignment" data-price="69" data-hours="1" data-label="Wheel alignment"><label class="choice-card" for="sv-alignment"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i><span><strong>Wheel alignment</strong><br><span class="small text-body-secondary">$69 &middot; 1 h</span></span></label></div>
+                  <div class="col-md-6"><input class="btn-check" type="checkbox" id="sv-diagnostics" name="svc_diagnostics" value="diagnostics" data-price="49" data-hours="0.75" data-label="Engine diagnostics"><label class="choice-card" for="sv-diagnostics"><i class="bi bi-cpu" aria-hidden="true"></i><span><strong>Engine diagnostics</strong><br><span class="small text-body-secondary">$49 &middot; 0.75 h</span></span></label></div>
+                </div>
+                <label class="form-label mt-3" for="bNotes">Describe any noises or warning lights (optional)</label>
+                <textarea class="form-control" id="bNotes" name="notes" rows="3"></textarea>
+              </fieldset>
+              <fieldset class="mb-5">
+                <legend class="h4 section-title"><span class="leg-no">3</span> Drop-off time</legend>
+                <p class="form-label fw-bold mb-2" id="dateLbl">Day</p>
+                <div class="date-strip" id="dateStrip" role="radiogroup" aria-labelledby="dateLbl"></div>
+                <p class="form-label fw-bold mt-3 mb-2" id="slotLbl">Time</p>
+                <div class="slot-grid" role="radiogroup" aria-labelledby="slotLbl"><div><input class="btn-check" type="radio" name="slot" id="sl0" value="07:30"><label class="slot-pill" for="sl0">07:30</label></div><div><input class="btn-check" type="radio" name="slot" id="sl1" value="08:30" disabled><label class="slot-pill" for="sl1">08:30</label></div><div><input class="btn-check" type="radio" name="slot" id="sl2" value="09:30"><label class="slot-pill" for="sl2">09:30</label></div><div><input class="btn-check" type="radio" name="slot" id="sl3" value="10:30"><label class="slot-pill" for="sl3">10:30</label></div><div><input class="btn-check" type="radio" name="slot" id="sl4" value="11:30" disabled><label class="slot-pill" for="sl4">11:30</label></div><div><input class="btn-check" type="radio" name="slot" id="sl5" value="13:00"><label class="slot-pill" for="sl5">13:00</label></div><div><input class="btn-check" type="radio" name="slot" id="sl6" value="14:00"><label class="slot-pill" for="sl6">14:00</label></div><div><input class="btn-check" type="radio" name="slot" id="sl7" value="15:00" disabled><label class="slot-pill" for="sl7">15:00</label></div><div><input class="btn-check" type="radio" name="slot" id="sl8" value="16:00"><label class="slot-pill" for="sl8">16:00</label></div><div><input class="btn-check" type="radio" name="slot" id="sl9" value="17:00"><label class="slot-pill" for="sl9">17:00</label></div></div>
+                <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="bLoan" name="loan"><label class="form-check-label" for="bLoan">I need a courtesy car (free, subject to availability)</label></div>
+              </fieldset>
+              <fieldset class="mb-4">
+                <legend class="h4 section-title"><span class="leg-no">4</span> Your details</legend>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="bName">Full name</label><input class="form-control" id="bName" name="name" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your name.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="bPhone">Mobile (for photo reports)</label><input class="form-control" id="bPhone" name="phone" type="tel" autocomplete="tel" required><div class="invalid-feedback">Enter a mobile number.</div></div>
+                  <div class="col-12"><label class="form-label" for="bEmail">Email</label><input class="form-control" id="bEmail" name="email" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                  <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="bTerms" name="terms" required><label class="form-check-label" for="bTerms">I agree that nothing beyond this estimate is done without my approval.</label><div class="invalid-feedback">Please confirm to continue.</div></div></div>
+                </div>
+              </fieldset>
+              <div class="alert alert-danger d-none" id="bookErr" role="alert"></div>
+              <button class="btn btn-primary btn-lg" type="submit">Confirm booking</button>
+              <div class="book-done d-none" id="bookDone" tabindex="-1" role="status">
+                <span class="done-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+                <h2 class="h3 section-title mt-3">Booking confirmed</h2>
+                <p class="mb-0" id="doneText">We will text you the day before.</p>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <aside class="estimate-card" aria-labelledby="estTitle">
+              <h2 class="h5 section-title text-white" id="estTitle">Live estimate</h2>
+              <p class="small mb-3" id="estVehicle">No vehicle yet</p>
+              <ul class="list-unstyled est-list mb-3" id="estList"><li class="text-white-50">No services selected</li></ul>
+              <div class="est-total"><span>Total</span><output id="estTotal" aria-live="polite">$0</output></div>
+              <p class="small mb-0 mt-2"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Workshop time: <span id="estHours">0</span> h &middot; <span id="estWhen">no slot picked</span></p>
+              <hr class="border-steel">
+              <p class="small mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Estimate includes parts, labour and tax. Battery and clutch prices are starting prices.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="hazard" aria-hidden="true"></div>
+  <footer class="footer-garage pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold brand-word" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Torqline</a>
+          <p class="mt-3 mb-0">Independent workshop for all makes, petrol, diesel, hybrid and electric. Fixed quotes, photo reports and a 24-month warranty on every repair.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white">Workshop</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="service-brakes.html">Brake service</a></li>
+            <li><a href="plans.html">Maintenance plans</a></li>
+            <li><a href="booking.html">Book online</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white">Opening hours</h2>
+          <ul class="list-unstyled small mb-0 hours">
+            <li><span>Mon - Fri</span><span>07:30 - 18:30</span></li>
+            <li><span>Saturday</span><span>08:00 - 14:00</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white">Find us</h2>
+          <address class="small mb-2">112 Foundry Road, Unit 4<br>Customer parking in the yard</address>
+          <p class="small mb-0"><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a><br><a href="mailto:workshop@torqline.example">workshop@torqline.example</a></p>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top border-steel mt-4 pt-4 small">
+        <p class="mb-0">&copy; <span data-year>2026</span> Torqline Auto Repair</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Torqline on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Torqline on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Torqline on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
