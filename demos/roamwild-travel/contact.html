@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newsletter &amp; contact | Roamwild</title>
+  <meta name="description" content="Subscribe to the Roamwild newsletter or send a message.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/theme.min.css">
+</head>
+<body class="">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-sticky bg-sand" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="assets/img/logo.svg" width="32" height="32" alt=""> <span>Roamwild</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="story.html">Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="guide.html">Guides</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary rounded-pill px-3" href="contact.html#newsletter"><i class="bi bi-envelope-paper me-1" aria-hidden="true"></i> Subscribe</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <div class="container"><p class="eyebrow">Say hello</p><h1 class="display-4 fw-black">Newsletter &amp; contact</h1><p class="lead mb-0 head-lead">Questions about a route, a story idea or a correction? We read everything and answer within a week, unless we are out of signal.</p></div>
+    </section>
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="nl-card p-4 p-md-5 mb-4" id="newsletter">
+              <h2 class="h3 fw-black">Trail letters</h2>
+              <p>One email a month with a new route, a packing tip and a place to put on your list.</p>
+              <form class="needs-validation" novalidate>
+                <div class="mb-3"><label class="form-label" for="nlName">First name</label><input class="form-control" id="nlName" type="text" autocomplete="given-name"></div>
+                <div class="mb-3"><label class="form-label" for="nlEmail">Email</label><input class="form-control" id="nlEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <fieldset class="mb-3"><legend class="form-label fs-6">I am most into</legend>
+                  <div class="d-flex flex-wrap gap-2">
+                    <input type="checkbox" class="btn-check" id="inHike" checked><label class="btn btn-sm btn-chip" for="inHike">Hiking</label>
+                    <input type="checkbox" class="btn-check" id="inCamp"><label class="btn btn-sm btn-chip" for="inCamp">Wild camping</label>
+                    <input type="checkbox" class="btn-check" id="inWinter"><label class="btn btn-sm btn-chip" for="inWinter">Winter trips</label>
+                    <input type="checkbox" class="btn-check" id="inBike"><label class="btn btn-sm btn-chip" for="inBike">Cycling</label>
+                  </div>
+                </fieldset>
+                <button class="btn btn-light btn-lg rounded-pill w-100" type="submit">Subscribe</button>
+                <div class="alert alert-light mt-3 mb-0 d-none form-success" tabindex="-1" role="status">Almost done: confirm your email to start receiving letters.</div>
+              </form>
+            </div>
+            <ul class="list-unstyled contact-list mb-0">
+              <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hello@roamwild.example">hello@roamwild.example</a></li>
+              <li><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:+10000000000">+1&nbsp;000&nbsp;000&nbsp;0000</a></li>
+              <li><i class="bi bi-briefcase" aria-hidden="true"></i><span>Press &amp; collaborations: <a href="mailto:press@roamwild.example">press@roamwild.example</a></span></li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <h2 class="h3 fw-black">Send a message</h2>
+            <form class="needs-validation mt-3" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6"><label class="form-label" for="ctName">Name</label><input class="form-control" id="ctName" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your name.</div></div>
+                <div class="col-sm-6"><label class="form-label" for="ctEmail">Email</label><input class="form-control" id="ctEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="col-12"><label class="form-label" for="ctTopic">Topic</label><select class="form-select" id="ctTopic"><option>Question about a route</option><option>Story idea</option><option>Correction</option><option>Collaboration</option><option>Something else</option></select></div>
+                <div class="col-12"><label class="form-label" for="ctMsg">Message</label><textarea class="form-control" id="ctMsg" rows="6" maxlength="800" required aria-describedby="ctHelp"></textarea><div class="form-text" id="ctHelp"><span id="ctLeft">800</span> characters left</div><div class="invalid-feedback">Write a message.</div></div>
+                <div class="col-12"><button class="btn btn-primary btn-lg rounded-pill px-4" type="submit">Send message</button></div>
+                <div class="col-12"><div class="alert alert-success d-none form-success mb-0" tabindex="-1" role="status">Thanks! We will reply within a week.</div></div>
+              </div>
+            </form>
+            <h2 class="h4 fw-black mt-5 mb-3">Quick answers</h2>
+            <div class="accordion faq" id="faq">
+              <div class="accordion-item"><h3 class="accordion-header" id="fq1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fa1" aria-expanded="true" aria-controls="fa1">Can you plan my trip?</button></h3><div id="fa1" class="accordion-collapse collapse show" aria-labelledby="fq1" data-bs-parent="#faq"><div class="accordion-body">We do not plan private trips, but every guide includes the exact route and costs so you can.</div></div></div>
+              <div class="accordion-item"><h3 class="accordion-header" id="fq2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fa2" aria-expanded="false" aria-controls="fa2">Do you accept sponsored trips?</button></h3><div id="fa2" class="accordion-collapse collapse" aria-labelledby="fq2" data-bs-parent="#faq"><div class="accordion-body">No. We pay for everything we write about.</div></div></div>
+              <div class="accordion-item"><h3 class="accordion-header" id="fq3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fa3" aria-expanded="false" aria-controls="fa3">Can I use your route maps?</button></h3><div id="fa3" class="accordion-collapse collapse" aria-labelledby="fq3" data-bs-parent="#faq"><div class="accordion-body">For personal trips, yes. For anything published, please ask first.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold brand-font" href="index.html"><img src="assets/img/logo.svg" width="36" height="36" alt=""> Roamwild</a>
+          <p class="mt-3 mb-0">Slow, muddy-boots travel writing from two friends who would rather walk than fly. Field notes, honest costs and routes you can follow.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Explore</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="destinations.html">Destinations</a></li><li><a href="story.html">Latest story</a></li><li><a href="guide.html">Itineraries</a></li><li><a href="about.html">About us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-uppercase ls-wide text-white">Regions</h2>
+          <ul class="list-unstyled small mb-0 footer-links">
+            <li><a href="destinations.html">Europe</a></li><li><a href="destinations.html">Asia</a></li><li><a href="destinations.html">Americas</a></li><li><a href="destinations.html">Africa &amp; Oceania</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="h6 text-uppercase ls-wide text-white">Trail letters</h2>
+          <p class="small">One email a month: a new route, a packing tip and zero spam.</p>
+          <form class="d-flex gap-2 needs-validation footer-form" novalidate>
+            <label class="visually-hidden" for="footEmail">Email address</label>
+            <input class="form-control" id="footEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-primary flex-shrink-0" type="submit">Join</button>
+            <span class="form-success d-none visually-hidden" tabindex="-1" role="status">Subscribed</span>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between border-top border-light-subtle mt-4 pt-4 small">
+        <p class="mb-2 mb-sm-0">&copy; <span data-year>2026</span> Roamwild. Written on the road.</p>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" aria-label="Roamwild on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Roamwild on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Roamwild on Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a></li>
+          <li class="list-inline-item"><a href="#" aria-label="Roamwild RSS feed"><i class="bi bi-rss" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+<style>.agb-demo-ribbon{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff!important;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}.agb-demo-ribbon:hover{background:#111827}.agb-demo-ribbon span{opacity:.7;font-weight:400}@media print{.agb-demo-ribbon{display:none}}</style>
+<a class="agb-demo-ribbon" href="../" title="All AgeBreak Studio theme demos">Demo by AgeBreak Studio <span>&middot; all themes</span></a>
+</body>
+</html>
