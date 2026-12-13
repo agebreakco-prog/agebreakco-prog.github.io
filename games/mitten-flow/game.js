@@ -38,14 +38,24 @@ GM.on('down', p => {
   if (d >= 0) { paths[d] = [c]; done[d] = false; drawing = d; GM.sfx.tap(); }
   else { const k = occ(c); if (k >= 0) { paths[k] = paths[k].slice(0, paths[k].indexOf(c) + 1); done[k] = false; drawing = k; } }
 });
+function stepTo(c) {
+  const pa = paths[drawing], last = pa[pa.length - 1]; if (c === last || !adj(c, last)) return false;
+  if (pa.length >= 2 && c === pa[pa.length - 2]) { pa.pop(); return true; }
+  const d = dotAt(c);
+  if (d === drawing && c !== pa[0]) { pa.push(c); done[drawing] = true; drawing = -1; GM.sfx.good(); check(); return false; }
+  if (d < 0 && occ(c) < 0) { pa.push(c); GM.beep(500 + pa.length * 30, .04, 'sine', .05); return true; }
+  return false;
+}
 GM.on('move', p => {
   if (st.scene !== 'play' || drawing < 0) return;
-  const c = cellOf(p), pa = paths[drawing]; if (c < 0) return;
-  const last = pa[pa.length - 1]; if (c === last || !adj(c, last)) return;
-  if (pa.length >= 2 && c === pa[pa.length - 2]) { pa.pop(); return; }
-  const d = dotAt(c);
-  if (d === drawing && c !== pa[0]) { pa.push(c); done[drawing] = true; drawing = -1; GM.sfx.good(); check(); return; }
-  if (d < 0 && occ(c) < 0) { pa.push(c); GM.beep(500 + pa.length * 30, .04, 'sine', .05); }
+  const c = cellOf(p); if (c < 0) return;
+  // fast drags can skip cells: walk towards the pointer cell one step at a time
+  for (let i = 0; i < 6 && drawing >= 0; i++) {
+    const pa = paths[drawing], last = pa[pa.length - 1]; if (c === last) return;
+    const dr = Math.floor(c / N) - Math.floor(last / N), dc = c % N - last % N;
+    const nx = Math.abs(dr) >= Math.abs(dc) ? last + Math.sign(dr) * N : last + Math.sign(dc);
+    if (!stepTo(nx)) return;
+  }
 });
 GM.on('up', () => { drawing = -1; });
 function check() {
