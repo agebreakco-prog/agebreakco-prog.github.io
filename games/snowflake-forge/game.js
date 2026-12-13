@@ -13,10 +13,11 @@ const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).to
 function persist() { GM.save('forge', { flakes, total, ups, ts: Date.now() }); }
 function reset() {
   const s = GM.load('forge', null);
-  if (s) { flakes = s.flakes; total = s.total; ups = s.ups; const away = Math.min(8 * 3600, Math.max(0, (Date.now() - s.ts) / 1000)); const g = perSec() * away * 0.5; flakes += g; total += g; }
+  if (s && Array.isArray(s.ups) && s.ups.length === 3 && s.ups.every(Number.isFinite) && Number.isFinite(s.flakes) && Number.isFinite(s.total) && Number.isFinite(s.ts)) { flakes = s.flakes; total = s.total; ups = s.ups; const away = Math.min(8 * 3600, Math.max(0, (Date.now() - s.ts) / 1000)); const g = perSec() * away * 0.5; flakes += g; total += g; }
   else { flakes = 0; total = 0; ups = [0, 0, 0]; }
   pulse = 0; saveT = 0;
 }
+window.addEventListener('pagehide', () => { if (st.scene === 'play') persist(); });
 const st = GM.flow({ id: 'forge', title: 'Snowflake Forge', titleSize: 52, reset, help: ['Tap the snowflake to craft flakes', 'Buy helpers to craft while you rest', 'Progress is saved on your device'] });
 reset();
 const btn = i => ({ x: 30, y: 600 + i * 110, w: 480, h: 96 });
