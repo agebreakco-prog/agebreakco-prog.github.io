@@ -1,0 +1,50 @@
+{
+  "name": "Pastel Fill",
+  "short_name": "Pastel Fill",
+  "description": "Pick a colour to flood the board from the corner and fill everything with one shade in the move limit.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0f6",
+  "theme_color": "#fff0f6",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/tile-44.png",
+      "sizes": "44x44",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/tile-150.png",
+      "sizes": "150x150",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/tile-310.png",
+      "sizes": "310x310",
+      "type": "image/png"
+    }
+  ]
+}
