@@ -25,8 +25,9 @@
     const r = cv.getBoundingClientRect();
     return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
   }
-  cv.addEventListener('pointerdown', e => { const p = toLogical(e); GM.pointer = { ...p, down: true }; sx = p.x; sy = p.y; st = performance.now(); unlockAudio(); if (!GM.paused) GM.emit('down', p); });
+  cv.addEventListener('pointerdown', e => { if (e.button > 0) return; const p = toLogical(e); GM.pointer = { ...p, down: true }; sx = p.x; sy = p.y; st = performance.now(); unlockAudio(); if (!GM.paused) GM.emit('down', p); });
   cv.addEventListener('pointermove', e => { const p = toLogical(e); GM.pointer.x = p.x; GM.pointer.y = p.y; if (!GM.paused) GM.emit('move', p); });
+  window.addEventListener('pointercancel', e => { GM.pointer.down = false; if (!GM.paused) GM.emit('up', toLogical(e)); });
   window.addEventListener('pointerup', e => {
     const p = toLogical(e); GM.pointer.down = false; if (GM.paused) return; GM.emit('up', p);
     const dx = p.x - sx, dy = p.y - sy;
