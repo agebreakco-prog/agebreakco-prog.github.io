@@ -2,7 +2,7 @@
 const { W, H, ctx } = GM;
 const N = 12, CS = 40, X0 = 30, Y0 = 200, COLS = ['#ff9fb8', '#8fd0ff', '#ffe08a', '#a5e8b5', '#c3a6ff', '#ffb98a'];
 let b, moves, limit, score;
-function build() { b = []; for (let i = 0; i < N * N; i++) b.push(GM.ri(0, 5)); moves = 0; limit = 24; }
+function build() { b = []; for (let i = 0; i < N * N; i++) b.push(GM.ri(0, 5)); moves = 0; limit = 26; }
 function reset() { score = 0; build(); }
 const st = GM.flow({ id: 'pastelfill', title: 'Pastel Fill', reset, help: ['Pick a colour to flood from the corner', 'Fill the board in the move limit'] });
 reset();
