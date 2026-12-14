@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEPA QR &amp; IBAN Check – Help</title>
+<meta name="description" content="Google Sheets add-on: create one SEPA payment QR code per row and check IBANs. Help, FAQ and contact.">
+<link rel="icon" href="icon-128.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><img src="icon-128.png" alt=""><h1>SEPA QR &amp; IBAN Check</h1></header>
+<p>A Google Sheets™ add-on that puts a scannable SEPA payment QR code (EPC QR, also known as "pay by code") in every row of your invoice list, and checks IBANs and BICs for typos.</p>
+<nav><a href="./">Help &amp; FAQ</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+
+<h2>Getting started</h2>
+<ol>
+<li>Install the add-on from the Google Workspace Marketplace.</li>
+<li>Open a spreadsheet where row 1 holds headers, for example <code>Invoice | Customer | Total | IBAN</code>.</li>
+<li>Go to <b>Extensions › SEPA QR &amp; IBAN Check › Open sidebar</b>.</li>
+<li>Map the columns. Fields that are the same for every row (usually your own company name and IBAN) can be set as <b>Same for all rows</b>.</li>
+<li>Click <b>Preview selected row</b>, scan the preview with your banking app, then click <b>QR for all rows</b>.</li>
+</ol>
+<p>The add-on adds two columns: <code>Payment QR</code> (the image) and <code>QR status</code> (OK, or what to fix). <b>Check IBANs</b> adds an <code>IBAN check</code> column.</p>
+
+<h2>What goes into the QR code</h2>
+<table>
+<tr><th>Field</th><th>Rules</th></tr>
+<tr><td>Beneficiary</td><td>Required, up to 70 characters</td></tr>
+<tr><td>IBAN</td><td>Required; country, length and checksum are verified</td></tr>
+<tr><td>BIC</td><td>Optional inside the EEA</td></tr>
+<tr><td>Amount</td><td>Optional, in euro, 0.01 – 999,999,999.99. Both <code>1.234,56</code> and <code>1,234.56</code> are understood</td></tr>
+<tr><td>Reference</td><td>An ISO 11649 creditor reference (<code>RF…</code>) is sent as a structured reference; anything else goes into the payment message</td></tr>
+<tr><td>Message</td><td>Optional; reference + message are cut to 140 characters</td></tr>
+</table>
+<p>Codes follow the European Payments Council guideline EPC069-12 (version 002, UTF-8, error correction level M). Many banking apps in Germany, Austria, the Netherlands, Belgium, Finland, the Baltics and other SEPA countries can scan them. Support differs by bank, so always test one code with your own banking app first.</p>
+
+<h2>Free and Pro</h2>
+<div class="box">
+<b>Free:</b> 10 QR codes and 200 IBAN checks per day.<br>
+<b>Pro:</b> unlimited QR codes and checks, <b>€24 per year</b> (one payment, no auto-renewal).
+</div>
+<p>To upgrade, click <b>Get Pro</b> in the sidebar and pay with the same email address you use in Google Sheets. We email your licence key within one working day. Paste it into the sidebar and click <b>Activate</b>. The key is checked inside the add-on; nothing is sent to us.</p>
+
+<h2>FAQ</h2>
+<p><b>Does my data leave the spreadsheet?</b> No. QR codes and IBAN checks are calculated inside Google Apps Script. The add-on makes no network calls and only opens the spreadsheet you are using.</p>
+<p><b>Does a valid IBAN mean the account exists?</b> No. The check catches typos (wrong length, wrong checksum, unknown country) but cannot confirm that an account is open or who owns it.</p>
+<p><b>My banking app does not react to the code.</b> Some apps only scan EPC codes from their "scan to pay" or "photo transfer" screen. Try Large size, make sure the amount is in euro and the IBAN is in the SEPA area.</p>
+<p><b>Can I print the codes?</b> Yes. The images sit inside cells, so they stay with the row when you sort, filter, copy to Docs or export to PDF.</p>
+<p><b>Refunds?</b> If Pro does not work for you, email us within 14 days of purchase for a full refund.</p>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a>. We answer within two working days.</p>
+
+<h2>How this add-on was made</h2>
+<p>Made with AI-assisted tools. The code was reviewed and tested by us, including a test suite that decodes every generated QR code with an independent decoder.</p>
+<footer>SEPA QR &amp; IBAN Check is made by Pajaron OÜ, Ristiku tn 75-13, 10317 Tallinn, Estonia · registry code 16450952 · <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a><br>Google Sheets is a trademark of Google LLC. QR Code is a registered trademark of DENSO WAVE INCORPORATED. This add-on is not made or endorsed by Google, the European Payments Council or any bank.</footer>
+</main></body></html>
