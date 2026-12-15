@@ -1,0 +1,60 @@
+# Phase 1 stack sketch: everything on cq_net, bound to 127.0.0.1 only (existing nginx/apache keeps 80/443)
+name: cq
+networks: { cq_net: { driver: bridge } }
+volumes: { pg: {}, n8n: {}, redis: {} }
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: cq, POSTGRES_USER: cq, POSTGRES_PASSWORD_FILE: /run/secrets/pg_pw }
+    secrets: [pg_pw]
+    volumes: [pg:/var/lib/postgresql/data, ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro]
+    mem_limit: 768m
+    networks: [cq_net]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "200mb", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    volumes: [redis:/data]
+    mem_limit: 256m
+    networks: [cq_net]
+    restart: unless-stopped
+  n8n:
+    image: n8nio/n8n:latest   # pin the exact version at kickoff
+    environment:
+      N8N_HOST: n8n.example.com
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://n8n.example.com/
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: cq
+      DB_POSTGRESDB_USER: cq
+      DB_POSTGRESDB_PASSWORD_FILE: /run/secrets/pg_pw
+      N8N_ENCRYPTION_KEY_FILE: /run/secrets/n8n_key
+    secrets: [pg_pw, n8n_key]
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8n:/home/node/.n8n]
+    mem_limit: 1g
+    depends_on: [postgres, redis]
+    networks: [cq_net]
+    restart: unless-stopped
+  audit-api:
+    build: ./audit-api          # Fastify: POST /api/v1/audit, GET /api/v1/audit/:id, /r/:slug
+    environment: { REDIS_URL: redis://redis:6379, DATABASE_URL_FILE: /run/secrets/db_url }
+    secrets: [db_url]
+    ports: ["127.0.0.1:8080:8080"]
+    mem_limit: 512m
+    networks: [cq_net]
+    restart: unless-stopped
+  audit-worker:
+    build: ./audit-worker       # Node + Playwright Chromium + Lighthouse CLI + @axe-core/playwright
+    user: "pwuser"              # non-root
+    init: true                  # reaps zombie chromium processes
+    shm_size: "1gb"             # with --disable-dev-shm-usage: no /dev/shm tab crashes under mem cap
+    environment: { CONCURRENCY: "2", RECYCLE_AFTER_JOBS: "50", MIN_FREE_HOST_RAM_MB: "1536" }
+    mem_limit: 2560m
+    networks: [cq_net]
+    restart: unless-stopped
+secrets:
+  pg_pw: { file: ./secrets/pg_pw }
+  n8n_key: { file: ./secrets/n8n_key }
+  db_url: { file: ./secrets/db_url }
