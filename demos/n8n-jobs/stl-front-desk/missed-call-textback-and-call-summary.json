@@ -1,0 +1,352 @@
+{
+  "name": "Front Desk: missed-call text-back + call summary",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio-call-status",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a752cde3-dc2b-5735-aa80-effe70eabfd9",
+      "name": "Twilio Call Status Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "twilio-call-status"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "typeValidation": "loose"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.DialCallStatus || $json.body.CallStatus }}",
+              "rightValue": "no-answer",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.body.DialCallStatus || $json.body.CallStatus }}",
+              "rightValue": "busy",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.body.DialCallStatus || $json.body.CallStatus }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0a97cc0c-cbae-564e-980a-0384412eeba5",
+      "name": "Missed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Prevents double texts when Twilio retries or the caller rings twice.\nconst sd = $getWorkflowStaticData('global');\nconst from = $input.first().json.body.From; const now = Date.now();\nsd.seen = Object.fromEntries(Object.entries(sd.seen || {}).filter(([, t]) => now - t < 600000));\nif (sd.seen[from]) return [];\nsd.seen[from] = now;\nreturn [{ json: { from, to: $input.first().json.body.To, client: $env.CLIENT_NAME } }];\n"
+      },
+      "id": "c9ecf8a7-b835-5a78-99a3-b1af967550e9",
+      "name": "Dedupe 10 min",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $json.to }}",
+        "to": "={{ $json.from }}",
+        "message": "={{ 'Sorry we missed your call at ' + $json.client + '! Reply here with your name, address and what is going on, and we will get you booked. If it is an emergency, reply URGENT.' }}",
+        "options": {}
+      },
+      "id": "87a8ef99-ef9b-557e-ac12-4fcc436f6074",
+      "name": "Text-Back SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "twilioApi": {
+          "id": "REPLACE",
+          "name": "Agency Twilio (A2P approved)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell-call-analyzed",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "d5f7a40b-408f-5336-9518-9feab6346aa9",
+      "name": "Retell call_analyzed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        480
+      ],
+      "webhookId": "retell-call-analyzed"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "call_analyzed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fa1ed3b3-dc2b-5ac2-8508-32791db65cf2",
+      "name": "Only call_analyzed",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        220,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst c = $input.first().json.body.call;\nconst a = c.call_analysis || {}; const v = a.custom_analysis_data || {};\nreturn [{ json: {\n  call_id: c.call_id, from: c.from_number, started: new Date(c.start_timestamp).toISOString(),\n  duration_s: Math.round((c.end_timestamp - c.start_timestamp) / 1000),\n  name: v.caller_name || '', address: v.service_address || '', problem: v.problem || '', urgency: v.urgency || 'normal',\n  booked: !!v.booked, summary: a.call_summary || '', sentiment: a.user_sentiment || '', recording: c.recording_url || ''\n}}];\n"
+      },
+      "id": "a4eaa6da-bfc6-51f1-99b4-9d8381d111d5",
+      "name": "Build Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $env.AGENCY_FROM }}",
+        "to": "={{ $env.OWNER_PHONE }}",
+        "message": "={{ ($json.urgency === 'emergency' ? 'EMERGENCY ' : '') + 'Call from ' + $json.name + ' ' + $json.from + ': ' + $json.problem + ' | ' + ($json.booked ? 'BOOKED' : 'not booked') }}",
+        "options": {}
+      },
+      "id": "0592dfa5-d2f0-5c07-918c-1b61318c27c3",
+      "name": "SMS Owner",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        660,
+        380
+      ],
+      "credentials": {
+        "twilioApi": {
+          "id": "REPLACE",
+          "name": "Agency Twilio (A2P approved)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.AGENCY_EMAIL }}",
+        "toEmail": "={{ $env.OWNER_EMAIL }}",
+        "subject": "={{ 'Call summary: ' + $json.name + ' (' + $json.urgency + ')' }}",
+        "emailFormat": "text",
+        "text": "={{ $json.summary + '\\n\\nAddress: ' + $json.address + '\\nRecording: ' + $json.recording }}",
+        "options": {}
+      },
+      "id": "ef144677-a7cc-5b38-a4ae-f160e89d916f",
+      "name": "Email Owner",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        480
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE",
+          "name": "SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.CALL_LOG_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Calls"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "9cf53db4-fc66-52fa-b106-4b3b0fb5fe1e",
+      "name": "Log to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        580
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE",
+          "name": "Client Google"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AGENCY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "84f3373e-521a-5880-a016-afb9183d25bb",
+      "name": "Forward to Agency Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        680
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3
+    }
+  ],
+  "connections": {
+    "Twilio Call Status Webhook": {
+      "main": [
+        [
+          {
+            "node": "Missed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missed?": {
+      "main": [
+        [
+          {
+            "node": "Dedupe 10 min",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Dedupe 10 min": {
+      "main": [
+        [
+          {
+            "node": "Text-Back SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retell call_analyzed Webhook": {
+      "main": [
+        [
+          {
+            "node": "Only call_analyzed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only call_analyzed": {
+      "main": [
+        [
+          {
+            "node": "Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Summary": {
+      "main": [
+        [
+          {
+            "node": "SMS Owner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Owner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Forward to Agency Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
