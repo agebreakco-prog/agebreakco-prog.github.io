@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pajaron OÜ | Web &amp; automation studio, Tallinn</title>
-<meta name="description" content="Pajaron OÜ is a small web and automation studio in Tallinn, Estonia. Fixed-price site fixes, one-page sites, Google Sheets and n8n/Make automations. Preview first, pay after approval.">
+<title>Pajaron OÜ | Web studio, Tallinn</title>
+<meta name="description" content="Pajaron OÜ is a small web studio in Tallinn, Estonia. Fixed-price website fixes from $109 / £149 / €99, new small-business websites from $249 / £199. Fixed within 48 hours, pay by invoice after you approve.">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--mut:#5c5c66;--line:#e4e1da;--card:#fff;--acc:#1f5f5b;--accbg:#e6f0ee}
 @media (prefers-color-scheme:dark){:root{--bg:#141516;--fg:#ececec;--mut:#a3a3ad;--line:#2c2e30;--card:#1c1d1f;--acc:#7cc4bb;--accbg:#1d2d2b}}
@@ -41,96 +41,116 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mut)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
 dt{color:var(--mut)}dd{margin:0}
 @media (max-width:560px){nav a{margin:0 12px 0 0}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gal a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.gal a:hover{border-color:var(--acc)}
+.gal b{display:block;font-size:15px}.gal span{font-size:13px;color:var(--mut)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.trust li:before{content:"\2713  ";color:var(--acc);font-weight:700}
+ol.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+ol.how li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+ol.how li:before{content:counter(s);display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;margin-bottom:8px}
+ol.how p{color:var(--mut);font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+td.p{white-space:nowrap;font-weight:700;color:var(--acc)}
+td small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+@media (max-width:560px){table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:2px 0}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <div class="logo">Pajaron OÜ</div>
-<nav><a href="#services">Services</a><a href="#how">How we work</a><a href="#samples">Samples</a><a href="#contact">Contact</a></nav>
+<nav><a href="#mockups">Mock-ups</a><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main class="w">
-<h1>Small web and automation jobs, done at a fixed price.</h1>
-<p class="lead">Pajaron OÜ is a small studio in Tallinn, Estonia. We fix slow or broken websites, build simple one-page sites, and automate repetitive office work with Google Sheets, n8n and Make. You see a preview first and pay only after you approve it.</p>
-<a class="btn" href="mailto:agebreak.co@gmail.com?subject=Website%20or%20automation%20enquiry">Email us</a>
+<h1>Website fixes and small-business sites, at a fixed price.</h1>
+<p class="lead">If you got an email from us, it listed a few specific things we noticed on your website. Reply "yes" and we fix them within 48 hours. You pay by invoice only after you have seen the result and approved it.</p>
+<a class="btn" href="mailto:agebreak.co@gmail.com?subject=Yes%2C%20please%20go%20ahead">Reply by email</a>
+<ul class="trust">
+<li>Registered EU company (Estonia)</li>
+<li>Fixed price agreed first</li>
+<li>Nothing goes live without your OK</li>
+<li>Pay after approval</li>
+</ul>
 
-<section id="services">
-<h2>Services and prices</h2>
-<p class="small">Fixed prices, agreed in writing before work starts. No hourly billing. Prices are final; Pajaron OÜ invoices from Estonia (EU B2B: reverse charge with your VAT number).</p>
-
-<h3 style="margin-top:20px">Website fix packages</h3>
-<div class="grid">
-<div class="card"><div class="row"><h3>Quick fix</h3><span class="price">$149 / £149</span></div><p>Up to 3 named issues from a free audit: tap-to-call links, mobile zoom/viewport, broken links or forms, page titles and meta descriptions, HTTPS redirect.</p></div>
-<div class="card"><div class="row"><h3>Speed + mobile</h3><span class="price">$249 / £199</span></div><p>Recompress and resize up to 40 images, lazy-loading, remove dead scripts. Before/after page-weight report.</p></div>
-<div class="card"><div class="row"><h3>Enquiry pack</h3><span class="price">£269 / €309</span></div><p>Speed + mobile, plus a working contact or booking form with spam protection, click-to-call/email, alt text on key images, meta per main page.</p></div>
-<div class="card"><div class="row"><h3>Full fix</h3><span class="price">$390 / £349</span></div><p>All of the above, plus SEO meta on main service pages, form labels and a re-check after 30 days.</p></div>
+<section id="mockups">
+<h2>Recent mock-ups</h2>
+<p class="small">These are concept mock-ups we made ourselves to show how a small-business site could look. They are not client work: the businesses they are based on have not hired us or endorsed us.</p>
+<div class="gal">
+<a href="/demos/concepts/a-piece-of-cake-nj/"><b>Custom cake bakery</b><span>Concept mock-up · US</span></a>
+<a href="/demos/concepts/federhofers-bakery/"><b>Neighbourhood bakery</b><span>Concept mock-up · US</span></a>
+<a href="/demos/concepts/galaxy-bakery/"><b>Bakery and coffee house</b><span>Concept mock-up · US</span></a>
+<a href="/demos/concepts/bonnie-brae-cleaners/"><b>Dry cleaner</b><span>Concept mock-up · US</span></a>
+<a href="/demos/concepts/magic-needle-by-yvonne/"><b>Tailoring and alterations</b><span>Concept mock-up · US</span></a>
+<a href="/demos/concepts/harefield-garage/"><b>Garage and MOT centre</b><span>Concept mock-up · UK</span></a>
+<a href="/demos/concepts/sugar-n-spice-cakes/"><b>Cake shop and classes</b><span>Concept mock-up · UK</span></a>
+<a href="/demos/concepts/the-sofa-library/"><b>Sofas made to order</b><span>Concept mock-up · UK</span></a>
+<a href="/demos/concepts/hf-stiles-butchers/"><b>Family butcher</b><span>Concept mock-up · UK</span></a>
+<a href="/demos/concepts/north-rode-timber/"><b>Timber merchant</b><span>Concept mock-up · UK</span></a>
 </div>
+</section>
 
-<h3 style="margin-top:24px">Other work</h3>
-<div class="grid">
-<div class="card"><div class="row"><h3>Accessibility basics</h3><span class="price">$190 / £149</span></div><p>One template: form labels, alt text, link and button names, contrast, pinch-zoom, skip link, heading order. WCAG 2.2 AA checklist report. A basics pass, not a legal certification.</p></div>
-<div class="card"><div class="row"><h3>Page-speed fix</h3><span class="price">$149 / £119</span></div><p>One template or page type: images, lazy-load, render-blocking CSS/JS, caching, font loading. Before/after PageSpeed report.</p></div>
-<div class="card"><div class="row"><h3>One-page website</h3><span class="price">$249 / £199</span></div><p>A clean, fast one-page site for a local business, on your own domain. Text and photo changes included. Optional hosting and small updates: $15 / £12 a month.</p></div>
-<div class="card"><div class="row"><h3>Google Sheets / Apps Script</h3><span class="price">from $200 / £159</span></div><p>Form to sheet to email, reports, clean-up scripts, small custom menus. Includes a short how-to note.</p></div>
-<div class="card"><div class="row"><h3>n8n / Make automation</h3><span class="price">from $200 / £159</span></div><p>One workflow: lead or order routing, CRM updates, notifications, scheduled reports. Documented so you can maintain it.</p></div>
-<div class="card"><div class="row"><h3>WordPress / Shopify tweak</h3><span class="price">$60 / £49</span></div><p>One fixed-scope change: CSS or layout fix, theme or plugin issue, form, menu, tracking tag. Five for $270 / £219.</p></div>
-</div>
+<section id="prices">
+<h2>Prices</h2>
+<p class="small">Fixed prices, agreed in writing before any work. No hourly billing, no deposit. Pajaron OÜ invoices from Estonia (EU B2B: reverse charge with your VAT number).</p>
 
-<div class="card" style="margin-top:16px"><span class="tag">For agencies</span><h3>White-label overflow</h3><p>We take small site and automation tickets under your name, at the prices above, usually in 24-48 hours. We never contact your client, leave no credits, remove our access when done, and are happy to sign your NDA. First task 50% off. Health check with a prioritised fix list: $79 / £65.</p></div>
-<p class="small" style="margin-top:12px">Not included: full multi-page builds, paid plugins or apps (bought on your account), ongoing retainers (ask us).</p>
+<h3 style="margin-top:20px">Website quick-fix packages</h3>
+<table>
+<thead><tr><th>Package</th><th>What is included</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Quick fix</strong></td><td>Up to 3 named issues from our email: mobile zoom/viewport, tap-to-call, broken links or forms, page titles and descriptions, HTTPS redirect, missing alt text.</td><td class="p">$109–$149<small>£149 · €99</small></td></tr>
+<tr><td><strong>Accessibility basics</strong></td><td>Quick fix plus alt text across key pages, form labels, contrast and a short accessibility statement page. A basics pass, not a legal certification.</td><td class="p">$165–$209<small>£149–£199 · €149–€199</small></td></tr>
+<tr><td><strong>Speed + mobile</strong></td><td>Images recompressed and resized, lazy-loading, dead scripts removed, meta titles. Before/after page-weight report.</td><td class="p">$229<small>£199 · €229</small></td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:28px">New small-business website</h3>
+<table>
+<thead><tr><th>Option</th><th>What is included</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><strong>One-page site</strong></td><td>A clean, fast, mobile-first page like the mock-ups above, on your own domain (it stays in your name). Your text and photo changes included.</td><td class="p">$249<small>£199</small></td></tr>
+<tr><td><strong>+ menu, price list or gallery</strong></td><td>One extra section of your choice.</td><td class="p">$349<small>£279</small></td></tr>
+<tr><td><strong>+ up to 3 pages or a form</strong></td><td>Extra pages, or an enquiry/order form.</td><td class="p">$449<small>£349</small></td></tr>
+<tr><td><strong>Monthly care (optional)</strong></td><td>Hosting and small text or photo updates. Cancel any time, or host it yourself.</td><td class="p">$15/mo<small>£12/mo</small></td></tr>
+</tbody>
+</table>
+
+<div class="card" style="margin-top:20px"><span class="tag">For agencies</span><h3>White-label work</h3><p>We take small site fixes, speed work and one-page builds under your name, at the prices above, usually within 24–48 hours. We never contact your client, leave no credits, remove our access when done, and are happy to sign your NDA.</p></div>
+<p class="small" style="margin-top:12px">Also available: Google Sheets / Apps Script and n8n / Make automations from $200 / £159, WordPress or Shopify tweaks from $60 / £49. Not included: large multi-page builds, paid plugins or apps (bought on your account).</p>
 </section>
 
 <section id="how">
-<h2>How we work</h2>
-<ol class="steps">
-<li><strong>Audit.</strong> We look at your site or process and send a short list of what we would change, with a fixed price. The audit is free and you are under no obligation.</li>
-<li><strong>Preview.</strong> We make the changes on a copy, staging page or test sheet and send you a link. Nothing goes live without your OK.</li>
-<li><strong>Pay after approval.</strong> When you are happy, we put it live and send a Pajaron OÜ invoice. If it is not right, you do not pay.</li>
+<h2>How it works</h2>
+<ol class="how">
+<li><h3>We spot issues</h3><p>We look at your site and email you a short list of specific problems, with a fixed price. No obligation.</p></li>
+<li><h3>You reply yes</h3><p>One reply is enough. We may ask for site access or send you the changes to apply.</p></li>
+<li><h3>We fix within 48h</h3><p>We make the changes on a copy or preview first and send you a link. Nothing goes live without your OK.</p></li>
+<li><h3>You pay after you approve</h3><p>When you are happy, we send a Pajaron OÜ invoice. If it is not right, you do not pay.</p></li>
 </ol>
-<div class="note" style="margin-top:16px"><strong>AI-assisted, human-reviewed.</strong> We use AI tools to speed up drafting and code, and a person checks every change before you see it. We tell you what we changed and why.</div>
-</section>
-
-<section id="samples">
-<h2>Sample work</h2>
-<p class="small">These are concepts and samples we made to show our approach. They are not commissioned client projects, and the businesses named in the concept pages have not hired us.</p>
-<div class="grid">
-<div class="card"><span class="tag">Concepts</span><h3>One-page site concepts</h3>
-<ul class="plain">
-<li><a href="/demos/concepts/a-piece-of-cake-nj/">Bakery concept</a></li>
-<li><a href="/demos/concepts/federhofers-bakery/">Bakery concept 2</a></li>
-<li><a href="/demos/concepts/galaxy-bakery/">Bakery concept 3</a></li>
-<li><a href="/demos/concepts/bonnie-brae-cleaners/">Dry cleaner concept</a></li>
-<li><a href="/demos/concepts/magic-needle-by-yvonne/">Tailoring concept</a></li>
-</ul></div>
-<div class="card"><span class="tag">Samples</span><h3>Automation samples (n8n)</h3>
-<ul class="plain">
-<li><a href="/demos/n8n-jobs/audit-speed-to-lead/">Speed-to-lead audit</a></li>
-<li><a href="/demos/n8n-jobs/stl-front-desk/">Front-desk lead workflow</a></li>
-</ul></div>
-<div class="card"><span class="tag">Mock-up</span><h3>Landing page mock-up</h3>
-<ul class="plain">
-<li><a href="/demos/community-jobs/mimic-proxy-vps-site/">VPS / proxy service page</a></li>
-</ul></div>
-</div>
+<div class="note" style="margin-top:16px"><strong>AI-assisted, human-reviewed.</strong> We use AI tools to speed up audits, drafting and code. A person checks every change before you see it, and we tell you exactly what we changed and why.</div>
 </section>
 
 <section id="contact">
-<h2>Contact</h2>
-<p>Email <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a> with your site address or a short description of the task. We reply with an audit or a fixed quote, usually within one working day.</p>
+<h2>Contact and company details</h2>
+<p>Email <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a>, or simply reply to the email we sent you. We usually answer within one working day.</p>
 <dl style="margin-top:16px">
 <dt>Company</dt><dd>Pajaron OÜ</dd>
 <dt>Registry code</dt><dd>16450952 (Estonian Business Register)</dd>
 <dt>VAT number</dt><dd>EE103049939</dd>
 <dt>Address</dt><dd>Ristiku tn 75-13, 10317 Tallinn, Estonia</dd>
+<dt>Email</dt><dd><a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a></dd>
 </dl>
 </section>
 
 <section id="privacy" style="border-bottom:0">
 <h2>Privacy</h2>
-<p>This page uses no cookies, no analytics, no trackers and no external fonts or scripts. It is a static page hosted on GitHub Pages; GitHub may keep standard server logs. If you email us, we use your message only to reply and to do the work you ask for, and we delete client access and data after handover.</p>
+<p class="small">This page uses no cookies, no analytics, no trackers and no external fonts or scripts. It is a static page hosted on GitHub Pages; GitHub may keep standard server logs. If you email us, we use your message only to reply and to do the work you ask for, and we remove site access and client data after handover.</p>
 </section>
 </main>
 
-<footer><div class="w">© 2026 Pajaron OÜ · Tallinn, Estonia · <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a></div></footer>
+<footer><div class="w">© 2026 Pajaron OÜ · Reg. 16450952 · VAT EE103049939 · Tallinn, Estonia · <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a></div></footer>
 </body>
 </html>
