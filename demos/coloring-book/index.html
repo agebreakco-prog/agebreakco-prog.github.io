@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalised Coloring Book Demo</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--acc:#2563eb;--acc2:#1d4ed8;--line:#dbe3ec;--ok:#15803d;--warn:#b45309;--code:#0f172a;--codeink:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161e28;--ink:#e8eef5;--mut:#9aabbc;--line:#2a3643;--code:#0a0f15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.7rem;margin:0 0 6px}h2{font-size:1.2rem;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,a.btn{appearance:none;border:0;border-radius:8px;padding:11px 16px;font-size:1rem;font-weight:600;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none;display:inline-block}
+button:hover,a.btn:hover{background:var(--acc2)}
+button.sec,a.btn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.hide{display:none}
+.note{color:var(--mut);font-size:.9rem;margin-top:10px}
+.steps{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.steps.three{grid-template-columns:1fr 1fr 1fr}}
+.step h3{font-size:.95rem;margin:0 0 6px}
+.step .n{display:inline-block;background:var(--acc);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-size:.8rem;line-height:22px;margin-right:6px}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;overflow:auto;font-size:.78rem;line-height:1.45;margin:0;max-height:340px}
+.status{margin-top:12px;font-weight:600}
+.ok{color:var(--ok)}.skip{color:var(--warn)}
+ul.pdfs{margin:12px 0 0;padding:0;list-style:none}
+ul.pdfs li{margin:6px 0}
+footer{color:var(--mut);margin-top:26px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Personalised Coloring Book: live demo</h1>
+<p class="lead">Type a child's name and get a print-ready cover and 24-page interior in Lulu's 8.5 x 11 in spec (+0.125 in bleed). This runs entirely in your browser: nothing is uploaded.</p>
+
+<div class="card">
+<h2>1. Generate the book</h2>
+<label for="nm">Child's name</label>
+<input id="nm" type="text" value="Emma" maxlength="24" autocomplete="off">
+<div class="row"><button id="gen">Generate</button></div>
+<div id="out" class="hide">
+<ul class="pdfs" id="links"></ul>
+<p class="note" id="specs"></p>
+</div>
+<p class="note">Pages: 8.75 x 11.25 in (trim 8.5 x 11 in + 0.125 in bleed each side), trim and bleed boxes set, 0.5 in safe margin. The cover here is the front panel; the full wrap (back + spine + front) uses the spine width from Lulu's cover-dimensions API in the real build.</p>
+</div>
+
+<div class="card">
+<h2>2. What happens on a real order</h2>
+<p class="note" style="margin-top:0">A Shopify order arrives, the PDFs are generated from the buyer's personalisation, and a print job is posted to the Lulu Print API (sandbox first). The order ID is stored, so a repeated webhook can never print twice.</p>
+<div class="steps three">
+<div class="step"><h3><span class="n">1</span>Shopify order (webhook)</h3><pre id="j1"></pre></div>
+<div class="step"><h3><span class="n">2</span>PDFs generated</h3><pre id="j2"></pre></div>
+<div class="step"><h3><span class="n">3</span>Lulu print-job payload</h3><pre id="j3"></pre></div>
+</div>
+<div class="row"><button id="send">Send order</button><button id="reset" class="sec">Clear order memory</button></div>
+<div class="status" id="st"></div>
+<p class="note">Demo only: nothing is actually sent. In production the same payload is POSTed to Lulu's sandbox <code>/print-jobs/</code> endpoint with an OAuth token, then tracking is written back to Shopify and failures raise an alert.</p>
+</div>
+
+<footer>Built by <strong>Mick Paja</strong>, freelance automation developer.</footer>
+</div>
+
+<script>
+/* ---- PDF generator (port of make_book.py) ---- */
+var PT=72,BLEED=0.125*PT,TW=8.5*PT,TH=11*PT,W=TW+2*BLEED,H=TH+2*BLEED;
+function f1(x){return x.toFixed(1)}
+function Page(){this.o=["1.6 w 1 J 1 j 0 0 0 RG"]}
+Page.prototype.add=function(x){this.o.push(x)};
+Page.prototype.circle=function(cx,cy,r){this.ellipse(cx,cy,r,r)};
+Page.prototype.ellipse=function(cx,cy,rx,ry){var k=0.5523;
+ this.add(f1(cx+rx)+" "+f1(cy)+" m "+
+ f1(cx+rx)+" "+f1(cy+k*ry)+" "+f1(cx+k*rx)+" "+f1(cy+ry)+" "+f1(cx)+" "+f1(cy+ry)+" c "+
+ f1(cx-k*rx)+" "+f1(cy+ry)+" "+f1(cx-rx)+" "+f1(cy+k*ry)+" "+f1(cx-rx)+" "+f1(cy)+" c "+
+ f1(cx-rx)+" "+f1(cy-k*ry)+" "+f1(cx-k*rx)+" "+f1(cy-ry)+" "+f1(cx)+" "+f1(cy-ry)+" c "+
+ f1(cx+k*rx)+" "+f1(cy-ry)+" "+f1(cx+rx)+" "+f1(cy-k*ry)+" "+f1(cx+rx)+" "+f1(cy)+" c S")};
+Page.prototype.poly=function(pts,close){if(close===undefined)close=true;
+ this.add(pts.map(function(p,i){return f1(p[0])+" "+f1(p[1])+" "+(i==0?"m":"l")}).join(" ")+(close?" h S":" S"))};
+Page.prototype.line=function(x1,y1,x2,y2){this.poly([[x1,y1],[x2,y2]],false)};
+Page.prototype.text=function(x,y,t,size,font){font=font||"F1";
+ t=t.replace(/[^\x20-\x7e]/g,"?").replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+ var w=t.length*size*0.55;this.add("BT /"+font+" "+size+" Tf "+f1(x-w/2)+" "+f1(y)+" Td ("+t+") Tj ET")};
+function star(p,cx,cy,r){var n=5,pts=[];for(var i=0;i<2*n;i++){var a=Math.PI/2+i*Math.PI/n,rr=i%2==0?r:r*0.42;pts.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}p.poly(pts)}
+function flower(p,cx,cy,r){for(var i=0;i<6;i++){var a=2*Math.PI*i/6;p.circle(cx+r*0.62*Math.cos(a),cy+r*0.62*Math.sin(a),r*0.38)}p.circle(cx,cy,r*0.28)}
+function sun(p,cx,cy,r){p.circle(cx,cy,r);
+ for(var i=0;i<12;i++){var a=2*Math.PI*i/12;p.line(cx+r*1.25*Math.cos(a),cy+r*1.25*Math.sin(a),cx+r*1.7*Math.cos(a),cy+r*1.7*Math.sin(a))}
+ p.circle(cx-r*.3,cy+r*.15,r*.08);p.circle(cx+r*.3,cy+r*.15,r*.08);
+ p.add(f1(cx-r*.4)+" "+f1(cy-r*.2)+" m "+f1(cx-r*.2)+" "+f1(cy-r*.55)+" "+f1(cx+r*.2)+" "+f1(cy-r*.55)+" "+f1(cx+r*.4)+" "+f1(cy-r*.2)+" c S")}
+function cloud(p,cx,cy,r){[[-1.1,0,.7],[0,.4,.95],[1.1,0,.7]].forEach(function(d){p.circle(cx+d[0]*r,cy+d[1]*r,d[2]*r)});p.line(cx-1.6*r,cy-.7*r,cx+1.6*r,cy-.7*r)}
+function fish(p,cx,cy,r){p.ellipse(cx,cy,r,r*.6);p.poly([[cx+r*.9,cy],[cx+r*1.6,cy+r*.5],[cx+r*1.6,cy-r*.5]]);p.circle(cx-r*.5,cy+r*.12,r*.09);
+ for(var i=0;i<3;i++)p.add(f1(cx+i*r*.25-r*.1)+" "+f1(cy+r*.3)+" m "+f1(cx+i*r*.25+r*.1)+" "+f1(cy)+" "+f1(cx+i*r*.25+r*.1)+" "+f1(cy)+" "+f1(cx+i*r*.25-r*.1)+" "+f1(cy-r*.3)+" c S")}
+function house(p,cx,cy,r){p.poly([[cx-r,cy-r*.8],[cx+r,cy-r*.8],[cx+r,cy+r*.3],[cx-r,cy+r*.3]]);
+ p.poly([[cx-r*1.2,cy+r*.3],[cx,cy+r*1.2],[cx+r*1.2,cy+r*.3]]);
+ p.poly([[cx-r*.25,cy-r*.8],[cx-r*.25,cy-r*.1],[cx+r*.25,cy-r*.1],[cx+r*.25,cy-r*.8]]);
+ p.poly([[cx+r*.45,cy-r*.1],[cx+r*.8,cy-r*.1],[cx+r*.8,cy+r*.2],[cx+r*.45,cy+r*.2]])}
+function butterfly(p,cx,cy,r){[-1,1].forEach(function(sx){p.ellipse(cx+sx*r*.55,cy+r*.45,r*.5,r*.4);p.ellipse(cx+sx*r*.4,cy-r*.4,r*.35,r*.3);
+ p.line(cx,cy+r*.5,cx+sx*r*.4,cy+r*1.1);p.circle(cx+sx*r*.4,cy+r*1.12,r*.05)});p.ellipse(cx,cy,r*.1,r*.6)}
+function moon(p,cx,cy,r){p.add(f1(cx)+" "+f1(cy+r)+" m "+f1(cx-r*1.3)+" "+f1(cy+r*.6)+" "+f1(cx-r*1.3)+" "+f1(cy-r*.6)+" "+f1(cx)+" "+f1(cy-r)+" c "+f1(cx-r*.5)+" "+f1(cy-r*.4)+" "+f1(cx-r*.5)+" "+f1(cy+r*.4)+" "+f1(cx)+" "+f1(cy+r)+" c S")}
+function balloon(p,cx,cy,r){p.ellipse(cx,cy,r*.75,r);p.poly([[cx-r*.1,cy-r],[cx+r*.1,cy-r],[cx,cy-r*1.12]]);
+ p.add(f1(cx)+" "+f1(cy-r*1.12)+" m "+f1(cx-r*.3)+" "+f1(cy-r*1.6)+" "+f1(cx+r*.3)+" "+f1(cy-r*1.9)+" "+f1(cx)+" "+f1(cy-r*2.4)+" c S")}
+var SHAPES=[star,flower,sun,cloud,fish,house,butterfly,moon,balloon];
+var TITLES=["Stars","Flowers","Sunshine","Clouds","Fish","Home","Butterflies","Moon","Balloons"];
+
+function makeRng(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+ var a=h>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){for(var i=arr.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}}
+
+function scene(p,name,i,rnd){
+ var cx0=BLEED+TW/2,cy0=BLEED+TH/2,k=i%SHAPES.length;
+ p.text(cx0,BLEED+TH-60,name+"'s "+TITLES[k],26,"F2");
+ var size=(k==2)?115:(k==8)?140:([3,4,5,6].indexOf(k)>=0?150:170);
+ SHAPES[k](p,cx0,cy0+(k==8?40:20),size);
+ var slots=[[BLEED+85,BLEED+TH-150],[BLEED+TW-85,BLEED+TH-150],[BLEED+85,BLEED+150],[BLEED+TW-85,BLEED+150]];
+ var pool=[];for(var j=0;j<SHAPES.length;j++)if(j!=k&&j!=2&&j!=8)pool.push(j);
+ shuffle(pool,rnd);
+ for(var s=0;s<4;s++)SHAPES[pool[s]](p,slots[s][0],slots[s][1],34);
+ p.text(cx0,BLEED+40,"Colored by "+name,12,"F1");
+}
+
+function build(pages){
+ var objs=[];function add(b){objs.push(b);return objs.length}
+ var cat=add(null),pgs=add(null),a=add("<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"),b=add("<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>"),ids=[];
+ pages.forEach(function(pg){var data=pg.o.join("\n");
+  var c=add("<</Length "+data.length+">>stream\n"+data+"\nendstream");
+  ids.push(add("<</Type/Page/Parent "+pgs+" 0 R/MediaBox[0 0 "+W.toFixed(2)+" "+H.toFixed(2)+"]/TrimBox["+BLEED.toFixed(2)+" "+BLEED.toFixed(2)+" "+(BLEED+TW).toFixed(2)+" "+(BLEED+TH).toFixed(2)+"]/BleedBox[0 0 "+W.toFixed(2)+" "+H.toFixed(2)+"]/Contents "+c+" 0 R/Resources<</Font<</F1 "+a+" 0 R/F2 "+b+" 0 R>>>>>>"))});
+ objs[cat-1]="<</Type/Catalog/Pages "+pgs+" 0 R>>";
+ objs[pgs-1]="<</Type/Pages/Count "+ids.length+"/Kids["+ids.map(function(i){return i+" 0 R"}).join(" ")+"]>>";
+ var out="%PDF-1.4\n",offs=[];
+ objs.forEach(function(o,n){offs.push(out.length);out+=(n+1)+" 0 obj\n"+o+"\nendobj\n"});
+ var x=out.length;out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+ offs.forEach(function(o){out+=("0000000000"+o).slice(-10)+" 00000 n \n"});
+ out+="trailer<</Size "+(objs.length+1)+"/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF\n";
+ var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u;
+}
+
+function makeBook(name){
+ var rnd=makeRng(name),cx0=BLEED+TW/2,inter=[];
+ var p=new Page();p.text(cx0,BLEED+TH/2+60,name+"'s",40,"F2");p.text(cx0,BLEED+TH/2,"Coloring Book",40,"F2");star(p,cx0,BLEED+TH/2-140,70);inter.push(p);
+ for(var i=0;i<22;i++){p=new Page();scene(p,name,i,rnd);inter.push(p)}
+ p=new Page();p.text(cx0,BLEED+TH/2,"Made just for "+name,24,"F2");inter.push(p);
+ var c=new Page();c.add("0.9 w");
+ c.add("0.85 0.93 1 rg 0 0 "+f1(W)+" "+f1(H)+" re f 0 0 0 rg 0 0 0 RG 1.6 w");
+ c.text(cx0,BLEED+TH-150,name+"'s",54,"F2");c.text(cx0,BLEED+TH-215,"Coloring Book",54,"F2");
+ sun(c,cx0-140,BLEED+TH/2-10,60);cloud(c,cx0+140,BLEED+TH/2+20,50);flower(c,cx0-110,BLEED+190,55);butterfly(c,cx0+150,BLEED+180,50);
+ c.text(cx0,BLEED+70,"A story to color, made for you",16,"F1");
+ return {interior:build(inter),cover:build([c]),pages:inter.length};
+}
+if(typeof module!=="undefined")module.exports={makeBook:makeBook};
+
+/* ---- UI ---- */
+if(typeof document!=="undefined"){(function(){
+var $=function(i){return document.getElementById(i)};
+var urls=[],cur=null;
+function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"book"}
+function cleanName(){var n=$("nm").value.replace(/\s+/g," ").trim();return n||"Emma"}
+function link(blob,fn,label){var u=URL.createObjectURL(blob);urls.push(u);return '<li><a class="btn" href="'+u+'" download="'+fn+'">'+label+'</a> <span class="note">'+fn+' ('+Math.round(blob.size/1024)+' KB)</span></li>'}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function generate(){
+ urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+ var name=cleanName(),s=slug(name),bk=makeBook(name);cur={name:name,slug:s};
+ var ci=new Blob([bk.cover],{type:"application/pdf"}),ii=new Blob([bk.interior],{type:"application/pdf"});
+ $("links").innerHTML=link(ci,s+"-cover.pdf","Download cover PDF")+link(ii,s+"-interior.pdf","Download interior PDF ("+bk.pages+" pages)");
+ $("specs").textContent="Generated for "+name+": cover 1 page, interior "+bk.pages+" pages, each 8.75 x 11.25 in.";
+ $("out").classList.remove("hide");renderOrder();
+}
+function orderFor(name,s){
+ var id=1000+(name.length*37+name.charCodeAt(0))%9000;
+ return {id:5550000000000+id,name:"#"+id,email:"carla.demo.customer@example.com",
+  line_items:[{title:"Personalised Coloring Book",quantity:1,properties:[{name:"Child's name",value:name},{name:"Avatar",value:"Sun and butterfly"}]}],
+  shipping_address:{name:"Sample Customer",address1:"12 Example Street",city:"Austin",province_code:"TX",zip:"78701",country_code:"US",phone:"+15125550123"},
+  shipping_lines:[{code:"MAIL"}]};
+}
+function jobFor(o,s){
+ var nm=o.line_items[0].properties[0].value;
+ return {contact_email:"orders@your-shop.example",external_id:"shopify-"+o.id,
+  line_items:[{external_id:"shopify-"+o.id+"-1",title:nm+"'s Coloring Book",quantity:1,
+   printable_normalization:{pod_package_id:"0850X1100FCSTDPB080CW444GXX",
+    cover:{source_url:"https://files.your-shop.example/"+o.id+"/"+s+"-cover.pdf"},
+    interior:{source_url:"https://files.your-shop.example/"+o.id+"/"+s+"-interior.pdf"}}}],
+  production_delay:120,shipping_level:"MAIL",
+  shipping_address:{name:o.shipping_address.name,street1:o.shipping_address.address1,city:o.shipping_address.city,state_code:o.shipping_address.province_code,postcode:o.shipping_address.zip,country_code:o.shipping_address.country_code,phone_number:o.shipping_address.phone}};
+}
+var order,job;
+function renderOrder(){
+ if(!cur){var n=cleanName();cur={name:n,slug:slug(n)}}
+ order=orderFor(cur.name,cur.slug);job=jobFor(order,cur.slug);
+ $("j1").textContent=JSON.stringify(order,null,2);
+ $("j2").textContent=JSON.stringify({cover:{file:cur.slug+"-cover.pdf",pages:1,size_in:"8.75 x 11.25",trim_in:"8.5 x 11",bleed_in:0.125},interior:{file:cur.slug+"-interior.pdf",pages:24,size_in:"8.75 x 11.25"},personalisation:{child_name:cur.name}},null,2);
+ $("j3").textContent=JSON.stringify(job,null,2);
+}
+var mem={};
+function seen(id){try{return localStorage.getItem("sent-"+id)||mem[id]}catch(e){return mem[id]}}
+function mark(id,v){mem[id]=v;try{localStorage.setItem("sent-"+id,v)}catch(e){}}
+$("gen").onclick=generate;
+$("nm").addEventListener("keydown",function(e){if(e.key==="Enter")generate()});
+$("nm").addEventListener("input",function(){cur=null;renderOrder()});
+$("send").onclick=function(){
+ renderOrder();var id=String(order.id),st=$("st"),t=seen(id);
+ if(t){st.className="status skip";st.textContent="Order "+order.name+" skipped: already sent ("+t+"). No duplicate print job created."}
+ else{var ts=new Date().toLocaleTimeString();mark(id,ts);st.className="status ok";st.textContent="Order "+order.name+" sent (sandbox simulation) at "+ts+". Click again to see the duplicate check."}
+};
+$("reset").onclick=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("sent-")==0)localStorage.removeItem(k)})}catch(e){}mem={};$("st").className="status";$("st").textContent="Order memory cleared."};
+renderOrder();
+})()}
+</script>
+</body>
+</html>
