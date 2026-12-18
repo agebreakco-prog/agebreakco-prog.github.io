@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix "550 5.7.30 Basic authentication is not supported" (Microsoft 365 SMTP)</title>
+<meta name="description" content="Getting 550 5.7.30 Basic authentication is not supported for Client Submission? What it means, what Microsoft changes at the end of December 2026, and free step-by-step fixes for WordPress, scanners, printers and old apps.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/fix-550-5-7-30/">
+<meta property="og:title" content="Fix 550 5.7.30 Basic authentication is not supported (Microsoft 365 SMTP)">
+<meta property="og:description" content="Plain-language explanation, Microsoft's SMTP AUTH deadline, and free fixes for WordPress, scanners and printers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/fix-550-5-7-30/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 550 5.7.30 Basic authentication is not supported for Client Submission mean?","acceptedAnswer":{"@type":"Answer","text":"Microsoft 365 / Exchange Online refused to let your device or app send mail with a plain username and password (Basic authentication over SMTP AUTH). The sender must use OAuth 2.0 (modern authentication), or send through a different supported route such as an SMTP relay connector, direct send or High Volume Email."}},
+{"@type":"Question","name":"When does Microsoft turn off Basic authentication for SMTP AUTH?","acceptedAnswer":{"@type":"Answer","text":"According to Microsoft's updated timeline (Exchange Team blog, 27 January 2026), SMTP AUTH Basic authentication behaviour is unchanged until the end of December 2026, when it becomes disabled by default for existing tenants. Administrators will still be able to enable it. Microsoft says it will announce a final removal date in the second half of 2027."}},
+{"@type":"Question","name":"Do app passwords still work for Microsoft 365 SMTP?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Microsoft notes that the deprecation of Basic authentication also prevents the use of app passwords with apps that do not support two-step verification. Use OAuth 2.0, a relay connector or another supported route instead."}},
+{"@type":"Question","name":"How do I fix Microsoft 365 email in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Use a WordPress mail plugin that supports Microsoft OAuth, for example the Microsoft 365 / Outlook mailer in WP Mail SMTP Pro, connect it with an Entra app registration, and send the plugin's test email. This replaces the username and password with an OAuth token."}},
+{"@type":"Question","name":"How do I make a scanner or printer send email after Basic auth is disabled?","acceptedAnswer":{"@type":"Answer","text":"Most scanners and printers cannot do OAuth. Use an Exchange Online connector with SMTP relay or direct send to your tenant's MX endpoint (tenant.mail.protection.outlook.com, port 25) restricted by your public IP address, or High Volume Email where it fits."}}
+]}
+</script>
+</head><body><main>
+<h1>Fix "550 5.7.30 Basic authentication is not supported" in Microsoft 365</h1>
+<p class="sub">Free step-by-step guide for WordPress, scanners, printers and old apps. By Mick Paja. Last checked 18 December 2026.</p>
+
+<h2>What the error means</h2>
+<p>Your device or app tried to send email through Microsoft 365 / Outlook (Exchange Online) using only a username and password. That method is called <b>Basic authentication</b> over <b>SMTP AUTH</b>. Microsoft is switching it off, and the server answers with an error like:</p>
+<pre>550 5.7.30 Basic authentication is not supported for Client Submission</pre>
+<p>Some setups instead show <code>535 5.7.139 Authentication unsuccessful, basic authentication is disabled</code>. Same cause, same fixes. If your error says "the user name or password is incorrect" (535 5.7.3), check that first, it may be a plain wrong password or blocked sign-in.</p>
+
+<h2>The deadline, precisely</h2>
+<div class="box warn">
+<p>From Microsoft's Exchange Team blog post "Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline" (27 January 2026, updated 29 January 2026):</p>
+<ul>
+<li>Until the end of December 2026, SMTP AUTH Basic authentication behaviour stays unchanged.</li>
+<li><b>At the end of December 2026</b>, it becomes <b>disabled by default for existing tenants</b>. No exact day is given.</li>
+<li>Administrators will still be able to enable it if needed. Microsoft had not published the exact steps in that post.</li>
+<li>New tenants created after December 2026: not available by default, OAuth is the supported method.</li>
+<li>A final removal date will be announced in the second half of 2027.</li>
+</ul>
+<p>Sources: <a href="https://techcommunity.microsoft.com/blog/Exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener">Microsoft Tech Community post</a> and <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener">Microsoft Learn: Deprecation of Basic authentication in Exchange Online</a>. Microsoft can change dates, so check the post for the latest.</p>
+</div>
+<p>You may see the error earlier than that if your tenant has Security Defaults, an authentication policy or a Conditional Access rule that already blocks legacy sign-in.</p>
+
+<h2>Quick checklist</h2>
+<ul>
+<li>List everything that sends mail: website, CRM, accounting, scanner, printer, NAS, camera, old scripts.</li>
+<li>For each: can it do OAuth 2.0 / "modern authentication"? Update its firmware or plugin first.</li>
+<li>Can it only do username + password? Use a connector/relay or HVE (below).</li>
+<li>Does it send to people outside your company? Check which route allows external recipients (see below).</li>
+<li>Set SPF for your domain to include <code>spf.protection.outlook.com</code> (and your public IP if you use direct send).</li>
+<li>Send a test email from each device and read the real error text.</li>
+<li>Last resort for a few days: an admin can still turn SMTP AUTH on per mailbox (see "Temporary stop-gap").</li>
+</ul>
+
+<h2>Fix 1: WordPress (contact forms, WooCommerce emails)</h2>
+<ol>
+<li>Pick a mail plugin with a Microsoft OAuth connection. Example: <b>WP Mail SMTP</b>, Microsoft 365 / Outlook mailer (this mailer needs the paid Pro licence). Other plugins offer one too, so check that your version lists Microsoft/Outlook with OAuth, not only "Other SMTP".</li>
+<li>In the Microsoft Entra admin center: App registrations, New registration. Name it, choose a supported account type, and set the Redirect URI (type Web) to the URL the plugin shows you.</li>
+<li>Copy the Application (client) ID. Under Certificates and secrets, create a client secret and copy its value immediately.</li>
+<li>Paste both into the plugin, save, and click the "Authorize / Connect" button. Sign in with the mailbox that should send and accept the permissions.</li>
+<li>Set "From email" to that mailbox or an alias it can send as.</li>
+<li>Send the plugin's test email. Then submit a real contact form and check delivery.</li>
+</ol>
+<p>Watch out: the secret expires (default up to 24 months). Put a reminder in your calendar.</p>
+
+<h2>Fix 2: Scanners and printers (no OAuth support)</h2>
+<p>Most devices cannot do OAuth. Use a connector so the device never logs in.</p>
+<h3>Option A: Direct send (simplest, internal recipients only)</h3>
+<ul>
+<li>Server: your tenant MX endpoint, e.g. <code>yourcompany-com.mail.protection.outlook.com</code> (Microsoft 365 admin center, Settings, Domains, DNS records, MX).</li>
+<li>Port 25, no username/password, no TLS required but allowed.</li>
+<li>Needs a static public IP, and your network must allow outbound port 25.</li>
+<li>Sender address must be in your own domain. Delivers to mailboxes in your tenant only.</li>
+</ul>
+<h3>Option B: SMTP relay with an inbound connector (can send to external recipients)</h3>
+<ol>
+<li>Exchange admin center, Mail flow, Connectors, Add: From "Your organization's email server" to "Office 365".</li>
+<li>Authenticate by your public IP address (or a certificate if the device supports it).</li>
+<li>Add an accepted domain/sender domain as asked, save, then point the device to the same MX endpoint on port 25.</li>
+<li>Add your public IP to your domain's SPF record.</li>
+</ol>
+<p>Tip: use a dedicated shared mailbox or address like <code>scanner@yourcompany.com</code> as the sender.</p>
+<h3>Option C: High Volume Email (HVE)</h3>
+<p>HVE is Microsoft's service for apps and devices that can only do username and password. Check Microsoft Learn for its current limits (recipient scope, volume, licensing) before choosing it, since this is still evolving.</p>
+
+<h2>Fix 3: Old apps and scripts</h2>
+<ul>
+<li>Update the app first. Many vendors added OAuth for Microsoft 365.</li>
+<li>Custom code: use OAuth 2.0 for SMTP AUTH, or <b>Microsoft Graph sendMail</b> (often the cleaner choice). Microsoft's guide: "Authenticate an IMAP, POP, or SMTP connection using OAuth" on Learn.</li>
+<li>If the app can only do Basic and cannot be changed: relay connector (Fix 2) or HVE.</li>
+</ul>
+
+<h2>"I created an app password and it still fails"</h2>
+<p>Microsoft's own documentation says the deprecation of Basic authentication also prevents the use of app passwords with apps that do not support two-step verification. App passwords are not a lasting fix for Microsoft 365 SMTP. Use OAuth or a connector.</p>
+
+<h2>Temporary stop-gap (admins only)</h2>
+<p>Microsoft says admins will still be able to enable SMTP AUTH after the change. The long-standing settings are below. Because the post-deadline procedure was not fully published in the source above, confirm in Microsoft's current docs. This is a short-term bridge, not a fix.</p>
+<pre># one mailbox
+Set-CASMailbox -Identity scanner@yourcompany.com -SmtpClientAuthenticationDisabled $false
+# whole organisation (less safe)
+Set-TransportConfig -SmtpClientAuthenticationDisabled $false</pre>
+<p>Basic auth is also blocked by Security Defaults and by Conditional Access rules that block legacy authentication. Those need their own exception.</p>
+
+<h2>FAQ</h2>
+<details><summary>What does 550 5.7.30 mean?</summary><p>Exchange Online refused plain username and password sending. Switch to OAuth or a connector.</p></details>
+<details><summary>When is the deadline?</summary><p>End of December 2026, basic auth SMTP is disabled by default for existing tenants. Final removal date to be announced in the second half of 2027, per Microsoft's January 2026 post.</p></details>
+<details><summary>Do app passwords work?</summary><p>Generally not, see above.</p></details>
+<details><summary>Does Gmail or my own mail host have the same problem?</summary><p>No. This is specific to Microsoft 365 / Exchange Online. Other providers have their own rules.</p></details>
+
+<h2>Done-for-you same-day fix: $49 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will write the exact settings for your plugin, scanner, printer or app and walk you through them, and we test until the email arrives. You pay the fixed $49 only after it works.</p>
+<ul>
+<li>Send me: which device/app, the exact error text, and whether you are the Microsoft 365 admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Same-day reply on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Fix%20550%205.7.30%20email%20error">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
