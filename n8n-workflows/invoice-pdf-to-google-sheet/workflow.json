@@ -1,0 +1,203 @@
+{
+ "name": "Invoice PDF in Gmail -> Sheet row",
+ "nodes": [
+  {
+   "id": "n1",
+   "name": "Invoice Email",
+   "type": "n8n-nodes-base.gmailTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyFiveMinutes"
+      }
+     ]
+    },
+    "filters": {
+     "q": "has:attachment filename:pdf label:invoices"
+    },
+    "simple": false,
+    "options": {
+     "downloadAttachments": true
+    }
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Extract PDF Text",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    260,
+    440
+   ],
+   "parameters": {
+    "operation": "pdf",
+    "binaryPropertyName": "attachment_0"
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Pull Fields",
+   "type": "@n8n/n8n-nodes-langchain.chainLlm",
+   "typeVersion": 1.5,
+   "position": [
+    520,
+    300
+   ],
+   "parameters": {
+    "promptType": "define",
+    "text": "=Extract from this invoice and return ONLY JSON {\"supplier\":\"\",\"invoice_no\":\"\",\"date\":\"YYYY-MM-DD\",\"net\":0,\"vat\":0,\"total\":0,\"currency\":\"\"}\n\n{{ $json.text }}"
+   }
+  },
+  {
+   "id": "n4",
+   "name": "OpenAI Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    780,
+    440
+   ],
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "list",
+     "value": "gpt-4o-mini"
+    },
+    "options": {
+     "temperature": 0
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "SET_ME",
+     "name": "OpenAI"
+    }
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Parse + Check",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1040,
+    300
+   ],
+   "parameters": {
+    "jsCode": "let o; try { o = JSON.parse(($input.first().json.text||'').replace(/```json|```/g,'')); } catch(e) { o = {}; }\no.check = (Math.abs((o.net||0)+(o.vat||0)-(o.total||0)) < 0.02 && o.invoice_no) ? 'OK' : 'REVIEW';\no.email_id = $('Invoice Email').first().json.id;\nreturn [{json:o}];"
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Append To Sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1300,
+    440
+   ],
+   "parameters": {
+    "operation": "appendOrUpdate",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Invoices"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "matchingColumns": [
+      "invoice_no"
+     ],
+     "value": {}
+    }
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Sheets"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Invoice Email": {
+   "main": [
+    [
+     {
+      "node": "Extract PDF Text",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract PDF Text": {
+   "main": [
+    [
+     {
+      "node": "Pull Fields",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pull Fields": {
+   "main": [
+    [
+     {
+      "node": "Parse + Check",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse + Check": {
+   "main": [
+    [
+     {
+      "node": "Append To Sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Pull Fields",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": []
+}
