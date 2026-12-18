@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify script tags stop working on 1 March 2027: check your apps and widgets</title>
+<meta name="description" content="Shopify stops injecting script tags into storefronts on 1 March 2027. Which store features break, how to switch on app embeds in the theme editor, and free fixes.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/shopify-script-tags-stop-march-2027/">
+<meta property="og:title" content="Shopify script tags stop working on 1 March 2027: check your apps and widgets">
+<meta property="og:description" content="Shopify stops injecting script tags into storefronts on 1 March 2027. Which store features break, how to switch on app embeds in the theme editor, and free fixes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/shopify-script-tags-stop-march-2027/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When do Shopify script tags stop working?","acceptedAnswer":{"@type":"Answer","text":"According to Shopify's developer changelog, Shopify stops injecting script tags into online store pages on 1 March 2027. Since 1 October 2026 apps can no longer create or update them."}},{"@type":"Question","name":"How do I know if an app on my store uses script tags?","acceptedAnswer":{"@type":"Answer","text":"Ask the app's developer or check its help page for a theme app extension or app embed. Apps that use the new method appear under App embeds in the theme editor."}},{"@type":"Question","name":"What replaces script tags?","acceptedAnswer":{"@type":"Answer","text":"Shopify says to use app embed blocks in a theme app extension, or a web pixel if the script only collects analytics or conversion data."}},{"@type":"Question","name":"Will I see an error on my store after March 2027?","acceptedAnswer":{"@type":"Answer","text":"Probably not. The feature that relied on the script tag simply stops appearing, so check your storefront for missing widgets, popups, reviews or tracking."}},{"@type":"Question","name":"Does pinning an older API version delay the deadline?","acceptedAnswer":{"@type":"Answer","text":"No. Shopify states the deprecation applies to all API versions, including older ones."}}]}
+</script>
+</head><body><main>
+<h1>Shopify script tags stop working on 1 March 2027: what to check on your store</h1>
+<p class="sub">Free guide for Shopify merchants and app developers. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is changing</h2>
+<p>Many Shopify apps put features on your online store (popups, review widgets, upsells, countdown bars, chat buttons, tracking snippets) by adding a <b>script tag</b> through Shopify's API. Shopify's official changelog sets these dates:</p>
+<ul><li><b>1 October 2026</b>: apps can no longer create or update script tags (the <code>scriptTagCreate</code> and <code>scriptTagUpdate</code> mutations return a user error and the REST ScriptTag resource rejects POST and PUT). This applies to every API version.</li>
+<li><b>1 March 2027</b>: Shopify <b>stops injecting script tags into storefronts</b>. Existing script tags keep running until then.</li></ul>
+<p>After 1 March 2027 any app feature that still depends on a script tag simply disappears from your store: no popup, no widget, no tracking, usually with no visible error. If the app developer already updated the app, you may only need to switch it on in the theme editor. (Script tags limited to the order status page already stopped under an earlier deprecation.)</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://shopify.dev/changelog/online-store-script-tags-deprecation.md" rel="noopener">Shopify developer changelog: Online store script tags deprecation</a></li>
+<li><a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront" rel="noopener">Shopify.dev: Storefront script tags migration</a></li>
+<li><a href="https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/migrate" rel="noopener">Shopify.dev: Migrate to theme app extensions</a></li>
+</ul>
+<h2>Who is affected</h2>
+<ul><li>Merchants whose store runs older apps that may not have been updated.</li>
+<li>Stores with custom code from a developer that adds a script tag by API.</li>
+<li>Agencies and developers who maintain custom or private apps.</li></ul>
+<h2>Free fixes for merchants</h2>
+<ol><li>Open <b>Settings, Apps</b> and list every app installed. Remove those you no longer use.</li>
+<li>For each remaining app that shows something on the storefront, update it and read its help page for "app embed" or "theme app extension".</li>
+<li>Open <b>Online Store, Themes, Customize</b>, then click the <b>App embeds</b> icon on the left. Switch on the embed for each app listed. Save.</li>
+<li>Look at your store in a private window: are the widget, popup, reviews, chat and so on still present? Test checkout and any discount or tracking features.</li>
+<li>If an app is abandoned (no update in over a year) ask support for a date, or replace it with a maintained app.</li>
+<li>For analytics and ad pixels, ask whether the app uses a <b>web pixel</b>. Per Shopify, those need no action from merchants.</li></ol>
+<h2>Free fixes for developers</h2>
+<ol><li>Replace storefront script tags with <b>app embed blocks</b> in a theme app extension; merchants enable them in the theme editor.</li>
+<li>If the script only collects analytics or conversion data, use a <b>web pixel</b>.</li>
+<li>Audit existing tags: the <code>scriptTags</code> query and <code>scriptTagDelete</code> mutation still work, so you can clean up.</li></ol>
+<p>If <code>scriptTagCreate</code> returns a user error since 1 October 2026, this deprecation is the cause.</p>
+<h2>FAQ</h2>
+<details><summary>When do Shopify script tags stop working?</summary><p>According to Shopify's developer changelog, Shopify stops injecting script tags into online store pages on 1 March 2027. Since 1 October 2026 apps can no longer create or update them.</p></details><details><summary>How do I know if an app on my store uses script tags?</summary><p>Ask the app's developer or check its help page for a theme app extension or app embed. Apps that use the new method appear under App embeds in the theme editor.</p></details><details><summary>What replaces script tags?</summary><p>Shopify says to use app embed blocks in a theme app extension, or a web pixel if the script only collects analytics or conversion data.</p></details><details><summary>Will I see an error on my store after March 2027?</summary><p>Probably not. The feature that relied on the script tag simply stops appearing, so check your storefront for missing widgets, popups, reviews or tracking.</p></details><details><summary>Does pinning an older API version delay the deadline?</summary><p>No. Shopify states the deprecation applies to all API versions, including older ones.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Shopify%20script%20tags%20March%202027">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
