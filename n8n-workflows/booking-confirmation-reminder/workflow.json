@@ -1,0 +1,284 @@
+{
+ "name": "Booking -> confirmation + 24h reminder + daily exceptions",
+ "nodes": [
+  {
+   "id": "n1",
+   "name": "New Booking",
+   "type": "n8n-nodes-base.googleCalendarTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "triggerOn": "eventCreated",
+    "calendarId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "CALENDAR_ID"
+    },
+    "options": {}
+   },
+   "credentials": {
+    "googleCalendarOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Calendar"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Has Attendee Email?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    260,
+    440
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.attendees?.[0]?.email }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Send Confirmation",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    520,
+    300
+   ],
+   "parameters": {
+    "sendTo": "={{ $json.attendees[0].email }}",
+    "subject": "=Booking confirmed: {{ $json.summary }}",
+    "message": "=Hi, your booking is confirmed for {{ $json.start.dateTime }}. Reply to this email to reschedule.",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  },
+  {
+   "id": "n4",
+   "name": "Log Booking",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    780,
+    440
+   ],
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Bookings"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "event_id": "={{ $json.id }}",
+      "email": "={{ $('New Booking').item.json.attendees[0].email }}",
+      "start": "={{ $('New Booking').item.json.start.dateTime }}",
+      "reminded": "no"
+     }
+    }
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Sheets"
+    }
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Flag Missing Email",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1040,
+    300
+   ],
+   "parameters": {
+    "sendTo": "OWNER@EXAMPLE.COM",
+    "subject": "Booking without customer email",
+    "message": "=Event {{ $json.summary }} has no attendee email, no confirmation sent.",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Every Morning 08:00",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    1300,
+    440
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 8 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n7",
+   "name": "Bookings Tomorrow",
+   "type": "n8n-nodes-base.googleCalendar",
+   "typeVersion": 1.3,
+   "position": [
+    1560,
+    300
+   ],
+   "parameters": {
+    "operation": "getAll",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "CALENDAR_ID"
+    },
+    "returnAll": false,
+    "limit": 50,
+    "timeMin": "={{ $now.plus({days:1}).startOf('day').toISO() }}",
+    "timeMax": "={{ $now.plus({days:1}).endOf('day').toISO() }}",
+    "options": {}
+   },
+   "credentials": {
+    "googleCalendarOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Calendar"
+    }
+   }
+  },
+  {
+   "id": "n8",
+   "name": "Send Reminder",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1820,
+    440
+   ],
+   "parameters": {
+    "sendTo": "={{ $json.attendees?.[0]?.email }}",
+    "subject": "Reminder: your booking tomorrow",
+    "message": "=Hi, a reminder of your booking tomorrow at {{ $json.start.dateTime }}.",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "New Booking": {
+   "main": [
+    [
+     {
+      "node": "Has Attendee Email?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Has Attendee Email?": {
+   "main": [
+    [
+     {
+      "node": "Send Confirmation",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Flag Missing Email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Confirmation": {
+   "main": [
+    [
+     {
+      "node": "Log Booking",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Every Morning 08:00": {
+   "main": [
+    [
+     {
+      "node": "Bookings Tomorrow",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bookings Tomorrow": {
+   "main": [
+    [
+     {
+      "node": "Send Reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": []
+}
