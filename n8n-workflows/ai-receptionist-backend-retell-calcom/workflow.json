@@ -1,0 +1,509 @@
+{
+ "name": "Retell receptionist backend (availability, book, message, post-call)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "retell-availability",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "a1",
+   "name": "Availability",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "retell-availability"
+  },
+  {
+   "parameters": {
+    "method": "GET",
+    "url": "https://api.cal.com/v2/slots",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "eventTypeId",
+       "value": "={{$env.CAL_EVENT_TYPE_ID}}"
+      },
+      {
+       "name": "start",
+       "value": "={{$now.toISODate()}}"
+      },
+      {
+       "name": "end",
+       "value": "={{$now.plus({days:5}).toISODate()}}"
+      }
+     ]
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "=Bearer {{$env.CAL_API_KEY}}"
+      },
+      {
+       "name": "cal-api-version",
+       "value": "2024-09-04"
+      }
+     ]
+    }
+   },
+   "id": "a2",
+   "name": "Cal.com slots",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const days=$json.data||{};const out=[];for(const d of Object.keys(days).sort()){for(const s of days[d]){out.push(s.start);if(out.length>=2)break;}if(out.length>=2)break;}\nreturn [{json:{windows:out,ok:out.length>0}}];"
+   },
+   "id": "a3",
+   "name": "Pick 2 windows",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {}
+   },
+   "id": "a4",
+   "name": "Reply windows",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "retell-book",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "b1",
+   "name": "Book",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    220
+   ],
+   "webhookId": "retell-book"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.cal.com/v2/bookings",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "=Bearer {{$env.CAL_API_KEY}}"
+      },
+      {
+       "name": "cal-api-version",
+       "value": "2024-08-13"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({start:$json.body.args.window_start,eventTypeId:Number($env.CAL_EVENT_TYPE_ID),attendee:{name:$json.body.args.name,email:'noreply@example.com',timeZone:'America/New_York',phoneNumber:$json.body.args.phone},metadata:{address:$json.body.args.address,problem:$json.body.args.problem}}) }}",
+    "options": {
+     "neverError": true
+    }
+   },
+   "id": "b2",
+   "name": "Cal.com book",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    220
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const CFG={eventTypeId:0,owner_sms:'+15550001111',owner_email:'owner@example.com',company:'Example HVAC',tz:'America/New_York'}; // per-client config: edit this one block\nconst ok=$json.status==='success';const a=$('Book').first().json.body.args;\nreturn [{json:{ok,window:a.window_start,sms:ok?`New booking ${a.window_start}: ${a.name} ${a.phone}, ${a.address}. ${a.problem}`:'',}}];"
+   },
+   "id": "b3",
+   "name": "Shape result + alert",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    220
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ok:$json.ok,window:$json.window}) }}",
+    "options": {}
+   },
+   "id": "b4",
+   "name": "Reply booked",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    220
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "retell-message",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "m1",
+   "name": "Message",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    440
+   ],
+   "webhookId": "retell-message"
+  },
+  {
+   "parameters": {
+    "jsCode": "const CFG={eventTypeId:0,owner_sms:'+15550001111',owner_email:'owner@example.com',company:'Example HVAC',tz:'America/New_York'}; // per-client config: edit this one block\nconst a=$json.body.args;return [{json:{text:`MESSAGE (${a.urgency||'normal'}) for ${CFG.company}: ${a.name} ${a.phone}: ${a.message}`,to:CFG.owner_sms,email:CFG.owner_email,args:a}}];"
+   },
+   "id": "m2",
+   "name": "Format message",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    440
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "=https://api.twilio.com/2010-04-01/Accounts/{{$env.TWILIO_SID}}/Messages.json",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{$json.to}}"
+      },
+      {
+       "name": "From",
+       "value": "={{$env.TWILIO_FROM}}"
+      },
+      {
+       "name": "Body",
+       "value": "={{$json.text}}"
+      }
+     ]
+    }
+   },
+   "id": "m3",
+   "name": "SMS owner (Twilio)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    440
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ok:true}) }}",
+    "options": {}
+   },
+   "id": "m4",
+   "name": "Reply saved",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    440
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "retell-post-call",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "p1",
+   "name": "Post-call",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    700
+   ],
+   "webhookId": "retell-post-call"
+  },
+  {
+   "parameters": {
+    "jsCode": "const CFG={eventTypeId:0,owner_sms:'+15550001111',owner_email:'owner@example.com',company:'Example HVAC',tz:'America/New_York'}; // per-client config: edit this one block\nconst c=$json.body.call||{};const an=c.call_analysis||{};const cd=an.custom_analysis_data||{};\nconst transcript=c.transcript||'';const booked=(cd.booked===true||String(cd.booked)==='true')&&!/incomplete/i.test(an.call_summary||'');\nconst status=booked?'Booked':(c.disconnection_reason==='user_hangup'&&!cd.booked?'Incomplete, callback needed':'Callback needed');\nconst urgency=cd.urgency||'normal';\nconst row={time:new Date(c.start_timestamp||Date.now()).toISOString(),from:c.from_number||'',name:cd.name||'',phone:cd.callback_number||c.from_number||'',address:cd.address||'',problem:cd.problem||'',urgency,status,summary:an.call_summary||'',recording:c.recording_url||'',duration_s:Math.round((c.duration_ms||0)/1000)};\nreturn [{json:{row,sms:`${CFG.company} call: ${status} (${urgency}). ${row.name} ${row.phone} ${row.address}. ${row.problem}`.slice(0,300),to:CFG.owner_sms,email:CFG.owner_email,subject:`[${status}] ${row.name||row.phone} - ${row.problem||'call'}`.slice(0,120)}}];"
+   },
+   "id": "p2",
+   "name": "Summarise call",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    700
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Calls"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "time": "={{$json.row.time}}",
+      "from": "={{$json.row.from}}",
+      "name": "={{$json.row.name}}",
+      "phone": "={{$json.row.phone}}",
+      "address": "={{$json.row.address}}",
+      "problem": "={{$json.row.problem}}",
+      "urgency": "={{$json.row.urgency}}",
+      "status": "={{$json.row.status}}",
+      "summary": "={{$json.row.summary}}",
+      "recording": "={{$json.row.recording}}",
+      "duration_s": "={{$json.row.duration_s}}"
+     }
+    },
+    "options": {}
+   },
+   "id": "p3",
+   "name": "Log to Google Sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    440,
+    640
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "=https://api.twilio.com/2010-04-01/Accounts/{{$env.TWILIO_SID}}/Messages.json",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{$json.to}}"
+      },
+      {
+       "name": "From",
+       "value": "={{$env.TWILIO_FROM}}"
+      },
+      {
+       "name": "Body",
+       "value": "={{$json.sms}}"
+      }
+     ]
+    }
+   },
+   "id": "p4",
+   "name": "SMS summary (Twilio)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    780
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "alerts@example.com",
+    "toEmail": "={{$json.email}}",
+    "subject": "={{$json.subject}}",
+    "emailFormat": "text",
+    "text": "={{$json.row.summary}}\n\nName: {{$json.row.name}}\nPhone: {{$json.row.phone}}\nAddress: {{$json.row.address}}\nProblem: {{$json.row.problem}}\nUrgency: {{$json.row.urgency}}\nStatus: {{$json.row.status}}\nRecording: {{$json.row.recording}}"
+   },
+   "id": "p5",
+   "name": "Email summary",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    440,
+    920
+   ]
+  }
+ ],
+ "connections": {
+  "Availability": {
+   "main": [
+    [
+     {
+      "node": "Cal.com slots",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cal.com slots": {
+   "main": [
+    [
+     {
+      "node": "Pick 2 windows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pick 2 windows": {
+   "main": [
+    [
+     {
+      "node": "Reply windows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Book": {
+   "main": [
+    [
+     {
+      "node": "Cal.com book",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cal.com book": {
+   "main": [
+    [
+     {
+      "node": "Shape result + alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Shape result + alert": {
+   "main": [
+    [
+     {
+      "node": "Reply booked",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message": {
+   "main": [
+    [
+     {
+      "node": "Format message",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format message": {
+   "main": [
+    [
+     {
+      "node": "SMS owner (Twilio)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "SMS owner (Twilio)": {
+   "main": [
+    [
+     {
+      "node": "Reply saved",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post-call": {
+   "main": [
+    [
+     {
+      "node": "Summarise call",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Summarise call": {
+   "main": [
+    [
+     {
+      "node": "Log to Google Sheet",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "SMS summary (Twilio)",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Email summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "note": "Importable n8n workflow. Set env CAL_API_KEY, CAL_EVENT_TYPE_ID, TWILIO_SID, TWILIO_FROM; connect Google Sheets + SMTP credentials; edit CFG block per client. Not yet run against live accounts."
+ }
+}
