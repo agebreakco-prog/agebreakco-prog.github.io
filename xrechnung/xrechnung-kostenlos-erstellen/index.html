@@ -1,1 +1,120 @@
-stub
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XRechnung kostenlos erstellen: Online-Generator ohne Anmeldung</title>
+<meta name="description" content="XRechnung und ZUGFeRD kostenlos im Browser erstellen: Anleitung, Prüfung gegen KoSIT/EN-16931-Regeln, typische Validator-Fehlermeldungen.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/xrechnung/xrechnung-kostenlos-erstellen/">
+<meta property="og:title" content="XRechnung kostenlos erstellen: Online-Generator ohne Anmeldung"><meta property="og:description" content="XRechnung und ZUGFeRD kostenlos im Browser erstellen: Anleitung, Prüfung gegen KoSIT/EN-16931-Regeln, typische Validator-Fehlermeldungen."><meta property="og:type" content="website"><meta property="og:url" content="https://agebreakco-prog.github.io/xrechnung/xrechnung-kostenlos-erstellen/">
+<style>
+:root{--bg:#fff;--fg:#1b2230;--mut:#5a6477;--ac:#1a56c4;--bd:#d9deea;--card:#f5f7fb;--warn:#fff6e0;--ok:#e8f6ec}
+@media(prefers-color-scheme:dark){:root{--bg:#101521;--fg:#e6eaf3;--mut:#9aa5ba;--ac:#7fb0ff;--bd:#2a3350;--card:#182037;--warn:#3a3016;--ok:#173223}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.3rem}
+a{color:var(--ac)}.sub{color:var(--mut)}nav.top{font-size:.9rem;margin-bottom:1rem}nav.top a{margin-right:12px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:16px 0}.warn{background:var(--warn)}.okb{background:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}
+details{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+label{display:block;font-size:.85rem;color:var(--mut);margin-top:8px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.lines{overflow-x:auto}.lines table input,.lines table select{min-width:70px}.err{color:#c0262d;margin:4px 0}
+@media(prefers-color-scheme:dark){.err{color:#ff8b92}}footer{margin-top:40px;color:var(--mut);font-size:.9rem}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Kann ich eine XRechnung wirklich kostenlos erstellen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja, mit dem Generator auf dieser Seite. Er läuft komplett im Browser; Ihre Rechnungsdaten werden nirgends hin übertragen."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ist eine XRechnung dasselbe wie ein PDF?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein. Die XRechnung ist eine XML-Datei mit strukturierten Daten. Ein normales PDF genügt ab der Pflicht nicht; ZUGFeRD ist ein PDF mit eingebettetem XML."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wie schicke ich die E-Rechnung an meinen Kunden?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Das Gesetz schreibt keinen Weg vor. Üblich ist der Versand per E-Mail. Der Kunde muss E-Rechnungen seit 2025 empfangen können."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wie lange muss ich E-Rechnungen aufbewahren?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "8 Jahre; der strukturierte Teil muss unversehrt im Original erhalten bleiben (§ 14b UStG, BMF-FAQ Frage 13)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Prüft das Tool die Rechnung amtlich?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Im Browser läuft eine Vorprüfung. Die Ausgabe des Generators wurde offline gegen XSD, EN-16931- und KoSIT-XRechnung-Schematron geprüft. Eine amtliche Anerkennung gibt es nicht; das BMF empfiehlt keine bestimmte Validierungsanwendung."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head><body><main>
+<nav class="top"><a href="https://agebreakco-prog.github.io/xrechnung/">XRechnung-Generator (kostenlos)</a><a href="https://agebreakco-prog.github.io/xrechnung/was-aendert-sich-am-1-januar-2027/">Was ändert sich 2027?</a><a href="https://agebreakco-prog.github.io/xrechnung/wer-muss-e-rechnung-ausstellen/">Wer muss?</a><a href="https://agebreakco-prog.github.io/xrechnung/xrechnung-kostenlos-erstellen/">Kostenlos erstellen</a></nav>
+<h1>XRechnung kostenlos erstellen</h1>
+<p class="sub">Von Mick Paja. Stand: 18. Dezember 2026. Keine Steuer- oder Rechtsberatung; maßgeblich sind Gesetz und BMF-Schreiben.</p>
+<p><b>Kurz:</b> Mit dem <a href="https://agebreakco-prog.github.io/xrechnung/">XRechnung-Generator</a> erzeugen Sie eine gültige XRechnung (XML, Syntax CII oder UBL) oder ein ZUGFeRD/Factur-X-PDF direkt im Browser. Kein Konto, keine Installation, keine Datenübertragung.</p>
+<h2>Schritt für Schritt</h2>
+<ol><li>Öffnen Sie den <a href="https://agebreakco-prog.github.io/xrechnung/">Generator</a>.</li>
+<li>Tragen Sie Ihre Firmendaten ein: Name, Anschrift, <b>USt-IdNr. oder Steuernummer</b>, Ansprechpartner, Telefon, E-Mail (diese drei sind in der XRechnung Pflicht), IBAN.</li>
+<li>Tragen Sie die Kundendaten ein, <b>inklusive E-Mail</b> und einer <b>Käuferreferenz</b> (Leitweg-ID bei Behörden, sonst z. B. Kundennummer oder Bestellnummer).</li>
+<li>Erfassen Sie Rechnungsnummer, Rechnungsdatum, Leistungsdatum und Positionen mit Menge, Einheit, Netto-Einzelpreis und Steuersatz (19 %, 7 %, 0 % oder steuerfrei/Kleinunternehmer).</li>
+<li>Klicken Sie auf <b>XRechnung (CII)</b>, <b>XRechnung (UBL)</b> oder <b>ZUGFeRD-PDF</b>. Die Datei wird heruntergeladen.</li>
+<li>Senden Sie die Datei per E-Mail an Ihren Kunden (das Gesetz schreibt keinen Übertragungsweg vor, BMF-FAQ Frage 8) und bewahren Sie sie unverändert 8 Jahre auf.</li></ol>
+<h2>XRechnung oder ZUGFeRD?</h2>
+<table><tr><th></th><th>XRechnung</th><th>ZUGFeRD / Factur-X</th></tr>
+<tr><td>Was ist es?</td><td>Reine XML-Datei</td><td>PDF zum Lesen mit eingebettetem XML</td></tr>
+<tr><td>Typisch für</td><td>Behörden, Konzerne, automatische Verarbeitung</td><td>Mittelstand, Kunden, die ein lesbares PDF wollen</td></tr>
+<tr><td>Steuerlich zulässig?</td><td>Ja</td><td>Ja, ab 2.0.1 außer MINIMUM/BASIC-WL (BMF Frage 7)</td></tr></table>
+<h2>Wie geprüft wurde (Transparenz)</h2>
+<p>Die vom Generator erzeugten Dateien habe ich vor der Veröffentlichung <b>offline</b> geprüft, nicht im Browser:</p>
+<ul><li>XML-Schema: UN/CEFACT CII D16B und OASIS UBL 2.1, jeweils bestanden.</li>
+<li>Geschäftsregeln EN 16931 (Schematron, Validation Artefacts 1.3.17 der EU-Kommission/CEN): bestanden für die Standardrechnung (CII, UBL, ZUGFeRD-XML). Die Kleinunternehmer-Rechnung mit nur Steuernummer besteht die XRechnung-Regeln, aber nicht EN-16931-Regel BR-CO-26 (USt-IdNr. fehlt); deshalb sperrt der Generator das ZUGFeRD-PDF in diesem Fall.</li>
+<li>XRechnung-Regeln (KoSIT-Schematron 2.6.0 für XRechnung 3.0.2): bestanden, für CII und UBL, mit Standardrechnung (19 % und 7 %) und Kleinunternehmer-Rechnung (steuerfrei, nur Steuernummer).</li>
+<li>Das ZUGFeRD-PDF enthält das CII-XML nach EN 16931 als <code>factur-x.xml</code>, ist aber <b>kein zertifiziertes PDF/A-3</b>. Die meisten Empfangssysteme lesen das eingebettete XML trotzdem; wenn Ihr Kunde strikt PDF/A-3 verlangt, senden Sie die XML-Datei (XRechnung).</li>
+<li>Im Browser läuft nur eine Vorprüfung (Pflichtfelder, IBAN-Prüfziffer, Summen). Prüfen Sie wichtige Rechnungen zusätzlich mit einem Validator, z. B. dem <a href="https://github.com/itplr-kosit/validator" rel="noopener">KoSIT-Validator</a>. Das BMF hält eine Validierung für sinnvoll, aber nicht für eine steuerliche Voraussetzung (Frage 7).</li></ul>
+<h2>Grenzen des Tools</h2>
+<ul><li>Eine Rechnung in EUR, Rechnungstyp 380, Zahlungsart Überweisung.</li><li>Keine Rabatte/Zuschläge auf Dokumentebene, keine Anhänge, keine Gutschriften, kein Reverse-Charge.</li><li>Umsatzsteuerlich verbindliche Auskünfte erteilt nur Ihr Steuerberater oder das Finanzamt.</li></ul>
+<h2>Typische Fehlermeldungen</h2>
+<table><tr><th>Meldung im Validator</th><th>Bedeutung</th></tr>
+<tr><td>BR-DE-15 Buyer reference</td><td>Käuferreferenz (BT-10) fehlt. Leitweg-ID bzw. Kundennummer eintragen.</td></tr>
+<tr><td>BR-DE-2 / BR-DE-5 / BR-DE-6 / BR-DE-7</td><td>Verkäufer-Kontakt (Name, Telefon, E-Mail) fehlt.</td></tr>
+<tr><td>BR-CO-26</td><td>Verkäufer nur mit Steuernummer: bei XRechnung ok, bei ZUGFeRD/EN 16931 fehlt die USt-IdNr.</td></tr>
+<tr><td>BR-E-10</td><td>Steuerbefreite Position ohne Befreiungsgrund (BT-120).</td></tr>
+<tr><td>BR-CO-15 / BR-CO-13</td><td>Summen stimmen nicht: Beträge nicht auf zwei Stellen gerundet.</td></tr></table>
+<h2>Häufige Fragen</h2>
+<details><summary>Kann ich eine XRechnung wirklich kostenlos erstellen?</summary><p>Ja, mit dem Generator auf dieser Seite. Er läuft komplett im Browser; Ihre Rechnungsdaten werden nirgends hin übertragen.</p></details><details><summary>Ist eine XRechnung dasselbe wie ein PDF?</summary><p>Nein. Die XRechnung ist eine XML-Datei mit strukturierten Daten. Ein normales PDF genügt ab der Pflicht nicht; ZUGFeRD ist ein PDF mit eingebettetem XML.</p></details><details><summary>Wie schicke ich die E-Rechnung an meinen Kunden?</summary><p>Das Gesetz schreibt keinen Weg vor. Üblich ist der Versand per E-Mail. Der Kunde muss E-Rechnungen seit 2025 empfangen können.</p></details><details><summary>Wie lange muss ich E-Rechnungen aufbewahren?</summary><p>8 Jahre; der strukturierte Teil muss unversehrt im Original erhalten bleiben (§ 14b UStG, BMF-FAQ Frage 13).</p></details><details><summary>Prüft das Tool die Rechnung amtlich?</summary><p>Im Browser läuft eine Vorprüfung. Die Ausgabe des Generators wurde offline gegen XSD, EN-16931- und KoSIT-XRechnung-Schematron geprüft. Eine amtliche Anerkennung gibt es nicht; das BMF empfiehlt keine bestimmte Validierungsanwendung.</p></details>
+<h2>Einrichtung in Ihrer Buchhaltung oder Ihrem Shop: 49 EUR Festpreis, Zahlung nach Erfolg</h2>
+<div class="box"><p>Sie möchten nicht jede Rechnung von Hand eingeben? Ich richte die E-Rechnung in Ihrer bestehenden Rechnungsvorlage, Buchhaltungssoftware oder Ihrem Shop so ein, dass gültige XRechnung- bzw. ZUGFeRD-Dateien herauskommen, und teste sie mit einem Validator.</p>
+<ul><li>Festpreis <b>49 EUR</b>, Zahlung erst, wenn eine Test-Rechnung aus Ihrem System den Validator besteht.</li><li>Ich brauche nie Ihre Passwörter; Zugänge und Freigaben erledigen Sie selbst.</li><li>Antwort in der Regel am selben Werktag.</li><li>Grenzen: Ich kann nur einrichten, was Ihr System technisch hergibt. Wenn es keinen Weg gibt, sage ich das vorher und es kostet nichts.</li></ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=E-Rechnung%%20Einrichtung%%2049%%20EUR">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, Einzelunternehmer, <a href="https://agebreakco-prog.github.io/work/">weitere Arbeiten</a></p></div>
+<h2>Quellen</h2><ul>
+<li><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener">BMF: Fragen und Antworten zur Einführung der obligatorischen E-Rechnung (Fragen 3, 4, 7, 8, 11, 12b, 12c, 13)</a>, abgerufen am 18.12.2026</li>
+<li><a href="https://www.gesetze-im-internet.de/ustg_1980/__27.html" rel="noopener">§ 27 Abs. 38 UStG (Übergangsregelung), Gesetze im Internet</a></li>
+<li><a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html" rel="noopener">§ 14 UStG (Ausstellung von Rechnungen)</a></li>
+<li><a href="https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590" rel="noopener">DIHK: E-Rechnung, 2027 endet für größere Betriebe die allgemeine Übergangsfrist (16.12.2026)</a></li>
+<li><a href="https://xeinkauf.de/xrechnung/" rel="noopener">KoSIT / xeinkauf.de: Standard XRechnung</a></li></ul>
+<footer>Mick Paja &middot; <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a> &middot; Dieses Tool verarbeitet alle Eingaben ausschließlich lokal in Ihrem Browser.</footer>
+</main></body></html>
