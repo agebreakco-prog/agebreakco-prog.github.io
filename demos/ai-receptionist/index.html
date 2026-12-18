@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Receptionist Build Kit</title>
+<meta name="description" content="Retell AI receptionist for home-service companies: sample call, flow diagram, price card. Fictitious data.">
+<style>
+:root{--bg:#f6f7f9;--fg:#15202b;--card:#fff;--mut:#5a6672;--ac:#0b6e4f;--bd:#dfe3e8}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--fg:#e8edf2;--card:#192028;--mut:#9aa7b3;--ac:#4cc79a;--bd:#2a343e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}h1{font-size:1.7rem;margin:.2em 0}h2{margin-top:2em;font-size:1.25rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.mut{color:var(--mut)}.tag{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:1px 10px;font-size:.8rem}
+.t p{margin:.45em 0}.a{color:var(--ac);font-weight:600}.c{font-weight:600}.fn{font:13px ui-monospace,monospace;color:var(--mut);background:var(--bg);border-radius:6px;padding:3px 8px;display:block;margin:.4em 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.price{font-size:1.8rem;font-weight:700}
+svg{max-width:100%;height:auto}svg text{fill:var(--fg);font:13px system-ui,sans-serif}svg rect{fill:var(--card);stroke:var(--ac);stroke-width:1.5}svg .e rect{stroke:#c0392b}svg path{stroke:var(--mut);fill:none;stroke-width:1.4}
+li{margin:.3em 0}
+</style></head><body><main>
+<span class="tag">Demo with fictitious data</span>
+<h1>AI phone receptionist for home-service companies</h1>
+<p class="mut">Built on Retell AI + n8n + Cal.com / Google Calendar. Everything below is a sample for a made-up company, "Laurel Creek Heating &amp; Air". No real caller data.</p>
+
+<h2>Sample call</h2>
+<div class="card t">
+<p><span class="a">Assistant:</span> Thanks for calling Laurel Creek Heating &amp; Air, this is the virtual assistant. How can I help?</p>
+<p><span class="c">Caller:</span> Hi, my furnace stopped working. It's pretty cold in here.</p>
+<p><span class="a">Assistant:</span> Sorry to hear that. Can I get your name?</p>
+<p><span class="c">Caller:</span> Dana Whitfield.</p>
+<p><span class="a">Assistant:</span> Thanks Dana. What's the best number to reach you, and the address of the home?</p>
+<p><span class="c">Caller:</span> 404-555-0142. 18 Birch Lane, Alpharetta.</p>
+<p><span class="a">Assistant:</span> Got it: 4-0-4, 5-5-5, 0-1-4-2, 18 Birch Lane, Alpharetta. Is there anyone in the home who is elderly, a baby, or unwell?</p>
+<p><span class="c">Caller:</span> No, just me. I don't smell gas.</p>
+<span class="fn">check_availability()  &rarr;  {"windows":["2026-12-21T08:00","2026-12-21T12:00"]}</span>
+<p><span class="a">Assistant:</span> I have Monday morning, 8 to 12, or Monday afternoon, 12 to 4. Which suits you? The diagnostic visit is $89.</p>
+<p><span class="c">Caller:</span> Morning.</p>
+<span class="fn">book_appointment(name, phone, address, problem, window_start)  &rarr;  {"ok":true}</span>
+<p><span class="a">Assistant:</span> You're booked for Monday 8 to 12 at 18 Birch Lane. Anything else?</p>
+<p><span class="c">Caller:</span> No, thanks.</p>
+<p><span class="a">Assistant:</span> Thanks Dana, stay warm. Goodbye.</p>
+<span class="fn">post-call webhook &rarr; Sheet row "Booked" + SMS and email to the owner</span>
+<p class="mut" style="margin-bottom:0">Gas smell instead? The assistant gives safety steps, never offers a booking, flags EMERGENCY. Owner not answering? One transfer try, then a message is taken.</p>
+</div>
+
+<h2>Call flow</h2>
+<div class="card"><svg viewBox="0 0 800 330" role="img" aria-label="Call flow: greet, then emergency, urgent transfer, or intake to booking; all end in a post-call log">
+<g><rect x="10" y="130" width="90" height="44" rx="8"/><text x="55" y="157" text-anchor="middle">Greet</text></g>
+<g class="e"><rect x="190" y="10" width="170" height="44" rx="8"/><text x="275" y="37" text-anchor="middle">Emergency: safety steps</text></g>
+<g><rect x="190" y="100" width="170" height="44" rx="8"/><text x="275" y="127" text-anchor="middle">Urgent: 1 transfer try</text></g>
+<g><rect x="190" y="190" width="170" height="44" rx="8"/><text x="275" y="217" text-anchor="middle">Intake: name, no., address</text></g>
+<g><rect x="190" y="270" width="170" height="44" rx="8"/><text x="275" y="297" text-anchor="middle">FAQ (script only)</text></g>
+<g><rect x="450" y="100" width="150" height="44" rx="8"/><text x="525" y="127" text-anchor="middle">Take message</text></g>
+<g><rect x="450" y="190" width="150" height="44" rx="8"/><text x="525" y="217" text-anchor="middle">Offer slots + book</text></g>
+<g><rect x="670" y="130" width="120" height="60" rx="8"/><text x="730" y="157" text-anchor="middle">Post-call</text><text x="730" y="175" text-anchor="middle">Sheet + SMS + email</text></g>
+<path d="M100 152L190 32M100 152L190 122M100 152L190 212M100 152L190 292M360 32L670 150M360 122L450 122M450 135L360 135M360 212L450 212M600 122L670 150M600 212L670 170M360 292L670 180"/>
+</svg>
+<p class="mut" style="margin-bottom:0">Transfer declined, screened or unanswered goes to Take message. Hang-up before booking is logged "incomplete, callback needed", never "Booked".</p></div>
+
+<h2>What I deliver per client</h2>
+<ul><li>Retell agent (prompt + conversation flow + functions), per-client variables for script, prices, hours, area, owner number</li>
+<li>n8n workflow: availability, booking (Cal.com or Google Calendar), take-message, post-call summary to Sheet / SMS / email / your webhook</li>
+<li>Missed-call text-back module (Twilio webhook, reply summary), already built</li>
+<li>30-scenario test sheet (emergencies, interruptions, wrong info, Spanish, failed booking) with results</li>
+<li>Built inside accounts you own. No contact with your clients.</li></ul>
+
+<h2>Price card</h2>
+<div class="grid">
+<div class="card"><b>Starter</b><div class="price">$300</div><div class="mut">24/7 answer, FAQ, safety branch, transfer then message, Sheet log, email summary. Pay after it is live on your first client.</div></div>
+<div class="card"><b>Pro</b><div class="price">$550</div><div class="mut">Starter + calendar booking, SMS + email summary, English/Spanish, 30-scenario test, free pre-sale demo.</div></div>
+<div class="card"><b>Front Desk</b><div class="price">$1,100</div><div class="mut">Pro + missed-call text-back, 60-second web-lead call-back, webhook to your system.</div></div>
+</div>
+<p><b>Maintenance</b> $90/month per live client, same-day fix on a dead line. <b>Booking connector</b> (Jobber / Housecall Pro / ServiceTitan) $250 each, proven in a test account first. <b>Extras</b> $40/hour, quoted first. 50% upfront, 50% after your test calls. From the 3rd client: Pro $500, maintenance $80.</p>
+<p class="mut">Honest note: this is a build kit and a sample transcript, not a live phone number. I have no live client lines yet. Mick Paja, <a href="https://agebreakco-prog.github.io/work/">portfolio</a>. Sample content was written with AI assistance.</p>
+</main></body></html>
