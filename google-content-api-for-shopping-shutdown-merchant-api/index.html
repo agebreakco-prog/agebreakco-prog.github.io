@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Content API for Shopping shutdown (410 content_api_sunset): migrate to Merchant API</title>
+<meta name="description" content="Google is shutting down the Content API for Shopping in stages: 410 errors since September 2026, full decommissioning in early 2027. What breaks in Merchant Center and free fixes.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/google-content-api-for-shopping-shutdown-merchant-api/">
+<meta property="og:title" content="Google Content API for Shopping shutdown (410 content_api_sunset): migrate to Merchant API">
+<meta property="og:description" content="Google is shutting down the Content API for Shopping in stages: 410 errors since September 2026, full decommissioning in early 2027. What breaks in Merchant Center and free fixes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/google-content-api-for-shopping-shutdown-merchant-api/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does the Content API for Shopping shut down?","acceptedAnswer":{"@type":"Answer","text":"Google's sunset page says it officially reached sunset on 18 August 2026, with intermittent HTTP 410 errors since 1 September 2026 and full decommissioning in early 2027. Google gives no exact day for the final shutdown."}},{"@type":"Question","name":"What does the content_api_sunset 410 error mean?","acceptedAnswer":{"@type":"Answer","text":"It means your project is calling the retired Content API for Shopping. The response is HTTP 410 Gone with status ABORTED and reason content_api_sunset, and asks you to migrate to Merchant API v1."}},{"@type":"Question","name":"Do I need to do anything if I use a hosted shop platform?","acceptedAnswer":{"@type":"Answer","text":"Google says that if you access Merchant Center through an e-commerce platform partner, the platform handles the migration and no action is required from you."}},{"@type":"Question","name":"Can I still request an extension?","acceptedAnswer":{"@type":"Answer","text":"No. Google's page states the extension form stopped accepting new submissions on 11 December 2026, and extensions do not run past the early 2027 decommissioning."}},{"@type":"Question","name":"My Google Shopping products stopped updating. What should I check first?","acceptedAnswer":{"@type":"Answer","text":"Check whether your plugin or script uses the Content API, update the plugin, reconnect your Google account, and look at Merchant Center Diagnostics. As a fallback, use a scheduled feed file as a data source."}}]}
+</script>
+</head><body><main>
+<h1>Google Content API for Shopping is shutting down: fix the 410 "content_api_sunset" error</h1>
+<p class="sub">Free guide for shops whose Google Shopping products stopped updating. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is changing</h2>
+<p>Google's <b>Content API for Shopping</b> is the old connection that many product-feed tools, WooCommerce/WordPress plugins, ERP exports, price scripts and custom programs use to send products to <b>Google Merchant Center</b> (which feeds Google Shopping and Performance Max ads). Google replaced it with the <b>Merchant API</b>. Google's official sunset page gives these dates:</p>
+<ul><li><b>18 August 2026</b>: the Content API for Shopping officially reached its sunset.</li>
+<li><b>1 September 2026</b>: requests from projects without an active extension began failing intermittently with <b>HTTP 410 Gone</b>.</li>
+<li><b>11 December 2026</b>: the extension request form stopped accepting new submissions.</li>
+<li><b>Early 2027</b>: full decommissioning. All endpoints are turned down and every request fails. Google gives no exact day and says the timing may change.</li></ul>
+<div class="box warn"><p><b>The error you may see.</b> The 410 response carries <code>"status": "ABORTED"</code> and <code>"reason": "content_api_sunset"</code>, with text asking you to migrate to Merchant API v1. If your products stop updating in Merchant Center, prices or stock go out of date, or a feed plugin reports a 410 error, this is the likely cause. Retrying sometimes works, but failures become more frequent until the final shutdown.</p></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.google.com/shopping-content/guides/sunset" rel="noopener">Google for Developers: Content API for Shopping, Deprecation and sunset</a></li>
+<li><a href="https://developers.google.com/shopping-content/guides/deprecation-and-sunset" rel="noopener">Google for Developers: Deprecation and sunset (migration steps)</a></li>
+</ul>
+<h2>Who is affected</h2>
+<ul><li>You use a plugin, add-on or app that has its own connection to Google Merchant Center: its vendor must update it.</li>
+<li>A developer once wrote a script or integration that calls the Content API directly: it must be rewritten for the Merchant API.</li>
+<li>Per Google, if you reach Merchant Center only through an e-commerce platform partner, the platform handles the migration and you do not need to act.</li>
+<li>A plain file or Google Sheets feed in Merchant Center is not the Content API. Check the type under Products, Data sources.</li></ul>
+<h2>Free fixes</h2>
+<h3>If you use a plugin or app</h3>
+<ol><li>Update the plugin to its latest version and read its changelog for "Merchant API".</li>
+<li>Disconnect and reconnect your Google account inside the plugin if it asks you to.</li>
+<li>In Merchant Center open <b>Products, Diagnostics</b> and check that item counts and "last updated" times are moving again.</li>
+<li>If the vendor has no Merchant API version, ask support for a date, or use the file fallback below.</li></ol>
+<h3>Fallback that needs no API: scheduled feed file</h3>
+<ol><li>Export your product feed as a file (most shop systems can produce a Google Shopping feed file or CSV).</li>
+<li>In Merchant Center add a <b>data source</b> with a scheduled fetch from the file's web address, or upload a Google Sheet.</li>
+<li>Set the schedule to daily, then disable the old API-based data source once the new one shows products as approved.</li></ol>
+<h3>If you own custom code</h3>
+<ol><li>Read Google's migration guide and map each Content API call to its Merchant API equivalent.</li>
+<li>Install the current Merchant API client library for your language and test in a development account first.</li>
+<li>Switch over, then watch Merchant Center diagnostics for a few days.</li></ol>
+<p>The extension request window closed on 11 December 2026, and extensions do not run past the early 2027 shutdown anyway.</p>
+<h2>FAQ</h2>
+<details><summary>When does the Content API for Shopping shut down?</summary><p>Google's sunset page says it officially reached sunset on 18 August 2026, with intermittent HTTP 410 errors since 1 September 2026 and full decommissioning in early 2027. Google gives no exact day for the final shutdown.</p></details><details><summary>What does the content_api_sunset 410 error mean?</summary><p>It means your project is calling the retired Content API for Shopping. The response is HTTP 410 Gone with status ABORTED and reason content_api_sunset, and asks you to migrate to Merchant API v1.</p></details><details><summary>Do I need to do anything if I use a hosted shop platform?</summary><p>Google says that if you access Merchant Center through an e-commerce platform partner, the platform handles the migration and no action is required from you.</p></details><details><summary>Can I still request an extension?</summary><p>No. Google's page states the extension form stopped accepting new submissions on 11 December 2026, and extensions do not run past the early 2027 decommissioning.</p></details><details><summary>My Google Shopping products stopped updating. What should I check first?</summary><p>Check whether your plugin or script uses the Content API, update the plugin, reconnect your Google account, and look at Merchant Center Diagnostics. As a fallback, use a scheduled feed file as a data source.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Google%20Merchant%20API%20migration">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
