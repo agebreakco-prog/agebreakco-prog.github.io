@@ -1,0 +1,287 @@
+{
+ "name": "Form -> Sheet (dedupe) -> email alert",
+ "nodes": [
+  {
+   "id": "n1",
+   "name": "Form Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "form-intake",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Normalise",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    440
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "email",
+       "type": "string",
+       "value": "={{ ($json.body.email || '').toLowerCase().trim() }}"
+      },
+      {
+       "id": "a2",
+       "name": "name",
+       "type": "string",
+       "value": "={{ $json.body.name }}"
+      },
+      {
+       "id": "a3",
+       "name": "message",
+       "type": "string",
+       "value": "={{ $json.body.message }}"
+      },
+      {
+       "id": "a4",
+       "name": "submission_id",
+       "type": "string",
+       "value": "={{ $json.body.submission_id || ($json.body.email + '|' + $json.body.message).slice(0,120) }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Already Logged?",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    520,
+    300
+   ],
+   "parameters": {
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "filtersUI": {
+     "values": [
+      {
+       "lookupColumn": "submission_id",
+       "lookupValue": "={{ $json.submission_id }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Sheets"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "n4",
+   "name": "Is New?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    780,
+    440
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.submission_id }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "empty",
+        "singleValue": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Append Row",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1040,
+    300
+   ],
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "submission_id": "={{ $('Normalise').item.json.submission_id }}",
+      "name": "={{ $('Normalise').item.json.name }}",
+      "email": "={{ $('Normalise').item.json.email }}",
+      "message": "={{ $('Normalise').item.json.message }}",
+      "received": "={{ $now.toISO() }}"
+     }
+    }
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Sheets"
+    }
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Alert Owner",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1300,
+    440
+   ],
+   "parameters": {
+    "sendTo": "OWNER@EXAMPLE.COM",
+    "subject": "=New enquiry from {{ $('Normalise').item.json.name }}",
+    "message": "=Email: {{ $('Normalise').item.json.email }}\n\n{{ $('Normalise').item.json.message }}",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  },
+  {
+   "id": "n7",
+   "name": "Thank The Sender",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    300
+   ],
+   "parameters": {
+    "sendTo": "={{ $('Normalise').item.json.email }}",
+    "subject": "Thanks, we got your message",
+    "message": "=Hi {{ $('Normalise').item.json.name }}, thanks for getting in touch. We will reply within one working day.",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Form Webhook": {
+   "main": [
+    [
+     {
+      "node": "Normalise",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalise": {
+   "main": [
+    [
+     {
+      "node": "Already Logged?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Already Logged?": {
+   "main": [
+    [
+     {
+      "node": "Is New?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is New?": {
+   "main": [
+    [
+     {
+      "node": "Append Row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append Row": {
+   "main": [
+    [
+     {
+      "node": "Alert Owner",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert Owner": {
+   "main": [
+    [
+     {
+      "node": "Thank The Sender",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": []
+}
