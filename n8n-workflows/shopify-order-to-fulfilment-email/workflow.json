@@ -1,0 +1,238 @@
+{
+ "name": "Shopify order -> sheet + packing email + low-stock alert",
+ "nodes": [
+  {
+   "id": "n1",
+   "name": "Shopify Order",
+   "type": "n8n-nodes-base.shopifyTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "topic": "orders/paid"
+   },
+   "credentials": {
+    "shopifyAccessTokenApi": {
+     "id": "SET_ME",
+     "name": "Shopify"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Shape Order",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    440
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "order",
+       "type": "string",
+       "value": "={{ $json.name }}"
+      },
+      {
+       "id": "a2",
+       "name": "customer",
+       "type": "string",
+       "value": "={{ $json.shipping_address.name }}"
+      },
+      {
+       "id": "a3",
+       "name": "country",
+       "type": "string",
+       "value": "={{ $json.shipping_address.country_code }}"
+      },
+      {
+       "id": "a4",
+       "name": "items",
+       "type": "string",
+       "value": "={{ $json.line_items.map(i => i.quantity + ' x ' + i.title + ' (' + i.sku + ')').join('; ') }}"
+      },
+      {
+       "id": "a5",
+       "name": "total",
+       "type": "string",
+       "value": "={{ $json.total_price + ' ' + $json.currency }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Log Order",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    520,
+    300
+   ],
+   "parameters": {
+    "operation": "appendOrUpdate",
+    "documentId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "SHEET_ID"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Orders"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "matchingColumns": [
+      "order"
+     ],
+     "value": {}
+    }
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "SET_ME",
+     "name": "Google Sheets"
+    }
+   }
+  },
+  {
+   "id": "n4",
+   "name": "Email Fulfilment",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    780,
+    440
+   ],
+   "parameters": {
+    "sendTo": "FULFILMENT@EXAMPLE.COM",
+    "subject": "=Pack order {{ $('Shape Order').item.json.order }}",
+    "message": "=Ship to {{ $('Shape Order').item.json.customer }} ({{ $('Shape Order').item.json.country }})\n{{ $('Shape Order').item.json.items }}",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Stock Low?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1040,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.line_items.some(i => i.fulfillable_quantity !== undefined && i.fulfillable_quantity < 3) }}",
+       "rightValue": "true",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Low Stock Alert",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1300,
+    440
+   ],
+   "parameters": {
+    "sendTo": "OWNER@EXAMPLE.COM",
+    "subject": "Low stock on a sold item",
+    "message": "=Check stock after order {{ $('Shape Order').item.json.order }}.",
+    "options": {}
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "SET_ME",
+     "name": "Gmail"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Shopify Order": {
+   "main": [
+    [
+     {
+      "node": "Shape Order",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Stock Low?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Shape Order": {
+   "main": [
+    [
+     {
+      "node": "Log Order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Log Order": {
+   "main": [
+    [
+     {
+      "node": "Email Fulfilment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Stock Low?": {
+   "main": [
+    [
+     {
+      "node": "Low Stock Alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": []
+}
