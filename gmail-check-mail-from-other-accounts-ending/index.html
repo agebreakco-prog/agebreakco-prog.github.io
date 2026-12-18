@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gmail &quot;Check mail from other accounts&quot; and Gmailify ending January 2027: what to do</title>
+<meta name="description" content="Google removes Gmailify and POP import (Check mail from other accounts) in Gmail on the web in January 2027. What breaks, what keeps working (Send as), and free fixes.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/gmail-check-mail-from-other-accounts-ending/">
+<meta property="og:title" content="Gmail &quot;Check mail from other accounts&quot; and Gmailify ending January 2027: what to do">
+<meta property="og:description" content="Google removes Gmailify and POP import (Check mail from other accounts) in Gmail on the web in January 2027. What breaks, what keeps working (Send as), and free fixes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/gmail-check-mail-from-other-accounts-ending/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ending in Gmail in January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "According to Google's Gmail Help pages, Gmailify and the 'Check mail from other accounts' (POP import) feature are removed in Gmail on the web in January 2027. Existing setups keep working until then; new setups have been closed since early 2026."}}, {"@type": "Question", "name": "Is Gmail 'Send as' for my business email address ending?", "acceptedAnswer": {"@type": "Answer", "text": "Not according to Google's current help page. It says 'Send as' for third-party addresses, including custom domains using an external SMTP server, remains supported and existing setups need no action. Many older articles say otherwise because Google reversed its earlier plan."}}, {"@type": "Question", "name": "What happens to the emails already in my Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "Messages already imported stay in your inbox. New messages from the other account stop syncing on the web after removal."}}, {"@type": "Question", "name": "What is the easiest replacement for Check mail from other accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Set up automatic forwarding from the other provider to your Gmail address, or add the account in the Gmail mobile app, or use a desktop app such as Outlook, Apple Mail or Thunderbird with IMAP."}}, {"@type": "Question", "name": "Do I need to do anything if I only use Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "No. This only affects people who have other non-Gmail accounts linked into Gmail."}}]}
+</script>
+</head><body><main>
+<h1>Gmail is removing "Check mail from other accounts" (POP) and Gmailify in January 2027</h1>
+<p class="sub">Plain-language guide and free step-by-step fixes. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is changing</h2>
+<p>Gmail has two features that pull mail from your other email accounts (for example an address from your web host, an old ISP or Yahoo/Outlook account) into your Gmail inbox on a computer:</p>
+<ul><li><b>Gmailify</b>: gives Gmail spam protection and organising to a non-Gmail account.</li>
+<li><b>"Check mail from other accounts" (POP import)</b>: Gmail on the web fetches the other account's mail with POP.</li></ul>
+<p>In <b>January 2027</b> these are removed in Gmail on the web. Setups made before the cut-off keep working until then; new ones have been closed since the first quarter of 2026. After removal, <b>new messages from those accounts stop arriving</b> in your Gmail on the web. Mail already imported stays in your inbox.</p>
+<div class="box warn"><p><b>Good news, and a correction.</b> Many blog posts say Gmail is also ending "Send as" for outside addresses. Google's own help page now says "Send as" for third-party addresses, including custom domains using an external SMTP server, <b>keeps working</b> and needs no action for an existing setup. The earlier plan was reversed. Only the receiving side (Gmailify and POP fetching on the web) is going away.</p></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.google.com/mail/answer/17101213?hl=en" rel="noopener">Google Gmail Help: Learn about changes to third-party email account support in Gmail</a></li>
+<li><a href="https://support.google.com/mail/answer/16604719" rel="noopener">Google Gmail Help: Gmail will start removing support for the following features</a></li>
+</ul>
+<p>Google gives "January 2027" without an exact day. Plan to switch before the start of January.</p>
+<h2>How to tell if you are affected</h2>
+<ol><li>Open Gmail on a computer, click the gear, then <b>See all settings</b>, then <b>Accounts and Import</b>.</li>
+<li>Look under <b>Check mail from other accounts</b>. If an address is listed there, you are affected.</li>
+<li>Also affected if Gmailify is linked to a non-Gmail address (same page).</li></ol>
+<h2>Free fixes (pick one)</h2>
+<h3>Fix A: Automatic forwarding (best for most small businesses)</h3>
+<ol><li>Log in to the other account's own webmail (your web host's, Outlook.com, Yahoo and so on).</li>
+<li>Find <b>Forwarding</b> in its settings and forward all new mail to your Gmail address. Keep a copy in the original account if the option exists.</li>
+<li>Send a test message to the old address and check it reaches Gmail.</li>
+<li>Replying as your business address still works with "Send as" (Settings, Accounts and Import, Send mail as). Check the test reply shows the right From address.</li></ol>
+<p>Limit: forwarding can be flagged as spam by Gmail for some senders; check the Spam folder during the first days. Actions in Gmail (read, delete) do not sync back to the other account.</p>
+<h3>Fix B: Add the account to the Gmail mobile app</h3>
+<p>Google says you can keep accessing third-party accounts in the Gmail app on Android, iPhone and iPad (IMAP, and POP on Android). Gmailify features such as spam filtering will not apply.</p>
+<h3>Fix C: Use a desktop mail app with IMAP</h3>
+<p>Connect the other account to Outlook, Apple Mail or Thunderbird using IMAP, with the settings from your email provider. You can connect your Gmail there as well, so both are in one place.</p>
+<h3>Fix D: Move everything to one provider</h3>
+<p>If you pay for Google Workspace or another host, migrate the old mailbox into it once, then retire the POP fetching.</p>
+<h2>Checklist after switching</h2>
+<ul><li>Send a test to every address that used to be fetched.</li><li>Check forwarding does not loop (Gmail forwarding back to the other account).</li><li>Old mail already imported stays; export anything still only in the other account.</li><li>Remove the old entry under Check mail from other accounts when it is no longer needed.</li></ul>
+<h2>FAQ</h2>
+<details><summary>What is ending in Gmail in January 2027?</summary><p>According to Google&#x27;s Gmail Help pages, Gmailify and the &#x27;Check mail from other accounts&#x27; (POP import) feature are removed in Gmail on the web in January 2027. Existing setups keep working until then; new setups have been closed since early 2026.</p></details><details><summary>Is Gmail &#x27;Send as&#x27; for my business email address ending?</summary><p>Not according to Google&#x27;s current help page. It says &#x27;Send as&#x27; for third-party addresses, including custom domains using an external SMTP server, remains supported and existing setups need no action. Many older articles say otherwise because Google reversed its earlier plan.</p></details><details><summary>What happens to the emails already in my Gmail?</summary><p>Messages already imported stay in your inbox. New messages from the other account stop syncing on the web after removal.</p></details><details><summary>What is the easiest replacement for Check mail from other accounts?</summary><p>Set up automatic forwarding from the other provider to your Gmail address, or add the account in the Gmail mobile app, or use a desktop app such as Outlook, Apple Mail or Thunderbird with IMAP.</p></details><details><summary>Do I need to do anything if I only use Gmail?</summary><p>No. This only affects people who have other non-Gmail accounts linked into Gmail.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Gmail%20other%20accounts%20January%202027">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
