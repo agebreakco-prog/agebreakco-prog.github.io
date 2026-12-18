@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook / Instagram Graph API v21.0 expires 21 January 2027: what to check</title>
+<meta name="description" content="Meta lists Graph API v21.0 expiry on 21 January 2027. Who is affected, what Meta says happens to old-version calls, and free steps for plugins, custom apps and auto-posting tools.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/facebook-graph-api-v21-expiry-january-2027/">
+<meta property="og:title" content="Facebook / Instagram Graph API v21.0 expires 21 January 2027: what to check">
+<meta property="og:description" content="Meta lists Graph API v21.0 expiry on 21 January 2027. Who is affected, what Meta says happens to old-version calls, and free steps for plugins, custom apps and auto-posting tools.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/facebook-graph-api-v21-expiry-january-2027/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does Facebook Graph API v21.0 expire?", "acceptedAnswer": {"@type": "Answer", "text": "Meta's Graph API version table lists v21.0 with an expiration date of 21 January 2027."}}, {"@type": "Question", "name": "What happens to calls to an expired Graph API version?", "acceptedAnswer": {"@type": "Answer", "text": "According to Meta's versioning guide they are not rejected; they are routed to the next oldest version that can still be used. Responses can therefore change."}}, {"@type": "Question", "name": "How do I find which Graph API version my Meta app uses?", "acceptedAnswer": {"@type": "Answer", "text": "In the Meta App Dashboard go to App settings, then Advanced. The Upgrade API version card shows the version used by calls that do not specify one."}}, {"@type": "Question", "name": "I use a Facebook auto-post plugin. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Update the plugin to its latest version, reconnect your Facebook or Instagram account if asked, and send a test post. The plugin vendor owns the API version for its own app."}}, {"@type": "Question", "name": "Which Graph API version should I move to?", "acceptedAnswer": {"@type": "Answer", "text": "Meta's table lists v25.0 (expiring July 2028) and the newer v26.0 with no expiry date announced yet. Pick a current version and test your calls."}}]}
+</script>
+</head><body><main>
+<h1>Facebook / Instagram Graph API v21.0 expires on 21 January 2027: what to check</h1>
+<p class="sub">Free guide for auto-posting plugins, lead tools and custom Meta apps. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is changing</h2>
+<p>Meta's Graph API (the connection behind Facebook Page and Instagram auto-posting plugins, lead-form tools, review widgets, chatbots and ad reporting) is versioned. Meta's version table lists <b>Graph API v21.0 expiring on 21 January 2027</b> (v22.0 expires 20 May 2027, v23.0 on 8 October 2027).</p>
+<p>Meta's versioning documentation says calls to an expired version are not rejected: they are sent to the next oldest version still available. So the usual result is not an instant error, but behaviour can change under you: fields renamed or removed, different responses. A tool that quietly stops posting, stops syncing leads or shows empty data after late January is the symptom.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.facebook.com/docs/graph-api/changelog/versions" rel="noopener">Meta for Developers: Graph API version table</a></li>
+<li><a href="https://developers.facebook.com/docs/graph-api/guides/versioning" rel="noopener">Meta for Developers: Graph API versioning guide</a></li>
+</ul>
+<p>Meta's pages are partly shown in translation depending on your language. Check the version table in your own browser for the latest.</p>
+<h2>Who is affected</h2>
+<ul><li>You own a tool or script that calls the Graph API directly with <code>/v21.0/</code> in the address.</li>
+<li>You (or a developer) created your own Meta app for a plugin, and that app is set to v21.0.</li>
+<li>A commercial plugin or SaaS tool uses its own Meta app: then the vendor must update. You only need to update the plugin and reconnect.</li></ul>
+<h2>Free fixes</h2>
+<h3>If you use a ready-made plugin or service</h3>
+<ol><li>Update the plugin or tool to the latest version.</li>
+<li>Check the vendor's changelog or support page for "Graph API" or "Meta API version".</li>
+<li>Reconnect Facebook/Instagram inside the tool if it asks you to.</li>
+<li>Do a test post or test lead and confirm it arrives.</li></ol>
+<h3>If you made your own Meta app</h3>
+<ol><li>Open <b>developers.facebook.com</b>, My Apps, pick the app.</li>
+<li>Go to <b>App settings, Advanced</b> and find the <b>Upgrade API version</b> card. Unversioned calls use the version shown there.</li>
+<li>Take a backup of the integration code. Then change the app's version to the current one (v25.0 is listed with expiry in July 2028).</li>
+<li>Search your code or plugin settings for <code>v21.0</code> and change it to the same newer version.</li>
+<li>Test posting, lead retrieval and webhooks, then read the new response fields.</li></ol>
+<h3>Check for removed fields</h3>
+<p>Read Meta's changelog for each version between 21.0 and your target. Fields or endpoints you use may have changed. Test one call at a time.</p>
+<h2>FAQ</h2>
+<details><summary>When does Facebook Graph API v21.0 expire?</summary><p>Meta&#x27;s Graph API version table lists v21.0 with an expiration date of 21 January 2027.</p></details><details><summary>What happens to calls to an expired Graph API version?</summary><p>According to Meta&#x27;s versioning guide they are not rejected; they are routed to the next oldest version that can still be used. Responses can therefore change.</p></details><details><summary>How do I find which Graph API version my Meta app uses?</summary><p>In the Meta App Dashboard go to App settings, then Advanced. The Upgrade API version card shows the version used by calls that do not specify one.</p></details><details><summary>I use a Facebook auto-post plugin. What should I do?</summary><p>Update the plugin to its latest version, reconnect your Facebook or Instagram account if asked, and send a test post. The plugin vendor owns the API version for its own app.</p></details><details><summary>Which Graph API version should I move to?</summary><p>Meta&#x27;s table lists v25.0 (expiring July 2028) and the newer v26.0 with no expiry date announced yet. Pick a current version and test your calls.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Facebook%20API%20v21%20expiry">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
