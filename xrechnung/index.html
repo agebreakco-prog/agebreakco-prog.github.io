@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XRechnung kostenlos erstellen: Generator für XRechnung und ZUGFeRD</title>
+<meta name="description" content="Kostenloser Online-Generator für XRechnung (CII/UBL) und ZUGFeRD-PDF. Läuft komplett im Browser, ohne Anmeldung. Für die E-Rechnungspflicht ab 2027.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/xrechnung/">
+<meta property="og:title" content="XRechnung kostenlos erstellen: Generator für XRechnung und ZUGFeRD"><meta property="og:description" content="Kostenloser Online-Generator für XRechnung (CII/UBL) und ZUGFeRD-PDF. Läuft komplett im Browser, ohne Anmeldung. Für die E-Rechnungspflicht ab 2027."><meta property="og:type" content="website"><meta property="og:url" content="https://agebreakco-prog.github.io/xrechnung/">
+<style>
+:root{--bg:#fff;--fg:#1b2230;--mut:#5a6477;--ac:#1a56c4;--bd:#d9deea;--card:#f5f7fb;--warn:#fff6e0;--ok:#e8f6ec}
+@media(prefers-color-scheme:dark){:root{--bg:#101521;--fg:#e6eaf3;--mut:#9aa5ba;--ac:#7fb0ff;--bd:#2a3350;--card:#182037;--warn:#3a3016;--ok:#173223}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.3rem}
+a{color:var(--ac)}.sub{color:var(--mut)}nav.top{font-size:.9rem;margin-bottom:1rem}nav.top a{margin-right:12px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:16px 0}.warn{background:var(--warn)}.okb{background:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}
+details{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+label{display:block;font-size:.85rem;color:var(--mut);margin-top:8px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.lines{overflow-x:auto}.lines table input,.lines table select{min-width:70px}.err{color:#c0262d;margin:4px 0}
+@media(prefers-color-scheme:dark){.err{color:#ff8b92}}footer{margin-top:40px;color:var(--mut);font-size:.9rem}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Ist der XRechnung-Generator wirklich kostenlos und privat?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja. Er läuft vollständig in Ihrem Browser, ohne Server, ohne Konto und ohne externe Skripte. Ihre Rechnungsdaten werden nicht übertragen."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Welche Formate erzeugt das Tool?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "XRechnung 3.0 als XML in den Syntaxen CII und UBL sowie ein ZUGFeRD/Factur-X-PDF (Profil EN 16931) mit eingebettetem XML."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wurde die Ausgabe validiert?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja, offline gegen die XSD-Schemata (CII D16B, UBL 2.1), die EN-16931-Schematron-Regeln 1.3.17 und die KoSIT-XRechnung-Schematron-Regeln 2.6.0 (XRechnung 3.0.2). Im Browser läuft nur eine Vorprüfung."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ist das ZUGFeRD-PDF ein PDF/A-3?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein, es ist kein zertifiziertes PDF/A-3, enthält aber das EN-16931-XML als factur-x.xml. Für strikte PDF/A-3-Anforderungen nutzen Sie die XRechnung-XML."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "XRechnung-Generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "de",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "EUR"
+  },
+  "url": "https://agebreakco-prog.github.io/xrechnung/",
+  "description": "Kostenloser XRechnung- und ZUGFeRD-Generator im Browser."
+ }
+]
+</script>
+</head><body><main>
+<nav class="top"><a href="https://agebreakco-prog.github.io/xrechnung/">XRechnung-Generator (kostenlos)</a><a href="https://agebreakco-prog.github.io/xrechnung/was-aendert-sich-am-1-januar-2027/">Was ändert sich 2027?</a><a href="https://agebreakco-prog.github.io/xrechnung/wer-muss-e-rechnung-ausstellen/">Wer muss?</a><a href="https://agebreakco-prog.github.io/xrechnung/xrechnung-kostenlos-erstellen/">Kostenlos erstellen</a></nav>
+<h1>XRechnung &amp; ZUGFeRD Generator</h1>
+<p class="sub">Von Mick Paja. Stand: 18. Dezember 2026. Keine Steuer- oder Rechtsberatung; maßgeblich sind Gesetz und BMF-Schreiben.</p>
+<p><b>Kostenlos, ohne Anmeldung, alles lokal im Browser.</b> Ihre Daten verlassen diese Seite nicht. Ergebnis: XRechnung 3.0 (XML, Syntax CII oder UBL) oder ZUGFeRD/Factur-X-PDF. Hintergrund: <a href="https://agebreakco-prog.github.io/xrechnung/was-aendert-sich-am-1-januar-2027/">Was ändert sich am 1.1.2027?</a> &middot; <a href="https://agebreakco-prog.github.io/xrechnung/wer-muss-e-rechnung-ausstellen/">Wer muss?</a></p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="grid"><div class="box"><b>Verkäufer (Sie)</b>
+<label>Firma / Name<input name="s_name"></label><label>Straße und Hausnummer<input name="s_street"></label>
+<div class="grid"><label>PLZ<input name="s_zip"></label><label>Ort<input name="s_city"></label></div>
+<label>Land (Code)<input name="s_country" value="DE" maxlength="2"></label>
+<label>USt-IdNr. (z. B. DE123456789)<input name="s_vat"></label><label>oder Steuernummer<input name="s_tax"></label>
+<label>Ansprechpartner<input name="s_contact"></label><label>Telefon<input name="s_phone"></label><label>E-Mail<input name="s_email" type="email"></label>
+<label>IBAN<input name="iban"></label></div>
+<div class="box"><b>Kunde (Empfänger)</b>
+<label>Firma / Name<input name="b_name"></label><label>Straße und Hausnummer<input name="b_street"></label>
+<div class="grid"><label>PLZ<input name="b_zip"></label><label>Ort<input name="b_city"></label></div>
+<label>Land (Code)<input name="b_country" value="DE" maxlength="2"></label>
+<label>USt-IdNr. (optional)<input name="b_vat"></label><label>E-Mail des Kunden<input name="b_email" type="email"></label>
+<label>Käuferreferenz (Leitweg-ID, Kunden- oder Bestellnummer)<input name="buyerRef"></label></div></div>
+<div class="box"><b>Rechnung</b><div class="grid">
+<label>Rechnungsnummer<input name="number"></label><label>Rechnungsdatum<input name="date" type="date"></label>
+<label>Leistungs-/Lieferdatum<input name="deliveryDate" type="date"></label><label>Fällig am<input name="dueDate" type="date"></label></div>
+<label>Zahlungsbedingung (optional, Freitext)<input name="terms" placeholder="Zahlbar innerhalb von 14 Tagen ohne Abzug."></label>
+<label>Hinweis auf der Rechnung (optional)<input name="note"></label>
+<label>Grund bei Steuerbefreiung (nur bei 0 % steuerfrei)<input name="exemptReason" placeholder="Kein Ausweis der Umsatzsteuer, Kleinunternehmer gemäß § 19 UStG"></label></div>
+<div class="box lines"><b>Positionen</b>
+<table id="lt"><thead><tr><th>Bezeichnung</th><th>Menge</th><th>Einheit</th><th>Netto-Einzelpreis</th><th>Steuer</th><th>Netto</th><th></th></tr></thead><tbody></tbody></table>
+<p><button type="button" class="btn" id="add">+ Position</button> <button type="button" class="btn" id="demo">Beispiel einfügen</button></p>
+<p id="tot"></p></div>
+<div id="errs"></div>
+<p><button type="button" class="btn" id="b_cii">XRechnung (CII) herunterladen</button> <button type="button" class="btn" id="b_ubl">XRechnung (UBL) herunterladen</button> <button type="button" class="btn" id="b_pdf">ZUGFeRD-PDF herunterladen</button></p>
+<p class="sub">Die Dateien sind Entwürfe nach bestem Wissen; Sie bleiben für den Inhalt Ihrer Rechnung verantwortlich. Details zur Prüfung: <a href="https://agebreakco-prog.github.io/xrechnung/xrechnung-kostenlos-erstellen/">Wie geprüft wurde</a>.</p>
+</form>
+<script src="xr.js"></script>
+<script>
+(function(){
+var f=document.getElementById('f'),tb=document.querySelector('#lt tbody');
+var U=XR.UNITS;
+function row(v){v=v||{};var tr=document.createElement('tr');
+var uo=Object.keys(U).map(function(k){return '<option value="'+k+'"'+(v.unit===k?' selected':'')+'>'+U[k]+'</option>';}).join('');
+var vo=[['S19','19 %'],['S7','7 %'],['Z0','0 % (Nullsatz)'],['E0','0 % steuerfrei/§19']].map(function(o){return '<option value="'+o[0]+'"'+(v.vat===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('');
+tr.innerHTML='<td><input class="n" value="'+(v.name||'').replace(/"/g,'&quot;')+'"></td><td><input class="q" inputmode="decimal" value="'+(v.qty||'1')+'"></td><td><select class="u">'+uo+'</select></td><td><input class="p" inputmode="decimal" value="'+(v.price||'')+'"></td><td><select class="v">'+vo+'</select></td><td class="nt">0,00</td><td><button type="button" class="x" title="Entfernen">x</button></td>';
+tb.appendChild(tr);}
+function g(n){return f.elements[n].value.trim();}
+function data(){var lines=[].map.call(tb.rows,function(r){var v=r.querySelector('.v').value;return{name:r.querySelector('.n').value,qty:r.querySelector('.q').value,unit:r.querySelector('.u').value,price:r.querySelector('.p').value,vat:v.slice(1),cat:v.charAt(0)};});
+return{number:g('number'),date:g('date'),deliveryDate:g('deliveryDate'),dueDate:g('dueDate'),terms:g('terms'),note:g('note'),exemptReason:g('exemptReason'),buyerRef:g('buyerRef'),currency:'EUR',iban:g('iban'),
+seller:{name:g('s_name'),street:g('s_street'),zip:g('s_zip'),city:g('s_city'),country:g('s_country').toUpperCase(),vatId:g('s_vat'),taxNo:g('s_tax'),contact:g('s_contact'),phone:g('s_phone'),email:g('s_email')},
+buyer:{name:g('b_name'),street:g('b_street'),zip:g('b_zip'),city:g('b_city'),country:g('b_country').toUpperCase(),vatId:g('b_vat'),email:g('b_email')},lines:lines};}
+function m(n){return n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function upd(){var d=data();var ok=d.lines.every(function(l){return l.qty!==''&&!isNaN(parseFloat(l.qty.replace(',','.')))&&!isNaN(parseFloat((l.price||'x').replace(',','.')));});
+[].forEach.call(tb.rows,function(r,i){var l=d.lines[i],q=parseFloat(l.qty.replace(',','.')),p=parseFloat((l.price||'').replace(',','.'));r.querySelector('.nt').textContent=(isNaN(q)||isNaN(p))?'':m(Math.round(q*p*100)/100);});
+if(ok&&d.lines.length){try{var c=XR.compute(d);document.getElementById('tot').innerHTML='Netto <b>'+m(c.net)+' EUR</b> &middot; USt <b>'+m(c.tax)+' EUR</b> &middot; Brutto <b>'+m(c.gross)+' EUR</b>';}catch(x){}}else document.getElementById('tot').textContent='';}
+function dl(name,mime,content){var b=new Blob([content],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function go(kind){var d=data(),e=XR.check(d);if(kind==='pdf')e=e.concat(XR.checkZugferd(d));
+var box=document.getElementById('errs');if(e.length){box.innerHTML='<div class="box warn"><b>Bitte korrigieren:</b>'+e.map(function(x){return '<p class="err">'+x.replace(/</g,'&lt;')+'</p>';}).join('')+'</div>';return;}
+box.innerHTML='<div class="box okb">Vorprüfung bestanden. Datei wird erstellt (lokal, nichts wird gesendet).</div>';var n=d.number.replace(/[^A-Za-z0-9_.-]/g,'_');
+if(kind==='cii')dl('xrechnung-'+n+'-cii.xml','application/xml',XR.buildCII(d));
+else if(kind==='ubl')dl('xrechnung-'+n+'-ubl.xml','application/xml',XR.buildUBL(d));
+else dl('zugferd-'+n+'.pdf','application/pdf',XR.buildPDF(d,XR.buildCII(d,'zugferd')));}
+document.getElementById('add').onclick=function(){row();upd();};
+document.getElementById('b_cii').onclick=function(){go('cii');};document.getElementById('b_ubl').onclick=function(){go('ubl');};document.getElementById('b_pdf').onclick=function(){go('pdf');};
+tb.addEventListener('click',function(ev){if(ev.target.className==='x'&&tb.rows.length>1){ev.target.closest('tr').remove();upd();}});
+f.addEventListener('input',upd);f.addEventListener('change',upd);
+document.getElementById('demo').onclick=function(){var s={s_name:'Mustermann Webdesign',s_street:'Hauptstraße 1',s_zip:'10115',s_city:'Berlin',s_vat:'DE123456789',s_contact:'Max Mustermann',s_phone:'+49 30 1234567',s_email:'max@example.de',iban:'DE89 3704 0044 0532 0130 00',b_name:'Beispiel GmbH',b_street:'Marktplatz 5',b_zip:'80331',b_city:'München',b_email:'buchhaltung@beispiel.de',buyerRef:'KD-4711',number:'RE-2027-0001',date:'2027-01-15',deliveryDate:'2027-01-10',dueDate:'2027-01-29'};
+Object.keys(s).forEach(function(k){f.elements[k].value=s[k];});tb.innerHTML='';row({name:'Webdesign Startseite',qty:'12,5',unit:'HUR',price:'80',vat:'S19'});row({name:'Fachbuch',qty:'2',unit:'C62',price:'19,99',vat:'S7'});upd();};
+row();upd();})();
+</script>
+<h2>Häufige Fragen</h2>
+<details><summary>Ist der XRechnung-Generator wirklich kostenlos und privat?</summary><p>Ja. Er läuft vollständig in Ihrem Browser, ohne Server, ohne Konto und ohne externe Skripte. Ihre Rechnungsdaten werden nicht übertragen.</p></details><details><summary>Welche Formate erzeugt das Tool?</summary><p>XRechnung 3.0 als XML in den Syntaxen CII und UBL sowie ein ZUGFeRD/Factur-X-PDF (Profil EN 16931) mit eingebettetem XML.</p></details><details><summary>Wurde die Ausgabe validiert?</summary><p>Ja, offline gegen die XSD-Schemata (CII D16B, UBL 2.1), die EN-16931-Schematron-Regeln 1.3.17 und die KoSIT-XRechnung-Schematron-Regeln 2.6.0 (XRechnung 3.0.2). Im Browser läuft nur eine Vorprüfung.</p></details><details><summary>Ist das ZUGFeRD-PDF ein PDF/A-3?</summary><p>Nein, es ist kein zertifiziertes PDF/A-3, enthält aber das EN-16931-XML als factur-x.xml. Für strikte PDF/A-3-Anforderungen nutzen Sie die XRechnung-XML.</p></details>
+<h2>Einrichtung in Ihrer Buchhaltung oder Ihrem Shop: 49 EUR Festpreis, Zahlung nach Erfolg</h2>
+<div class="box"><p>Sie möchten nicht jede Rechnung von Hand eingeben? Ich richte die E-Rechnung in Ihrer bestehenden Rechnungsvorlage, Buchhaltungssoftware oder Ihrem Shop so ein, dass gültige XRechnung- bzw. ZUGFeRD-Dateien herauskommen, und teste sie mit einem Validator.</p>
+<ul><li>Festpreis <b>49 EUR</b>, Zahlung erst, wenn eine Test-Rechnung aus Ihrem System den Validator besteht.</li><li>Ich brauche nie Ihre Passwörter; Zugänge und Freigaben erledigen Sie selbst.</li><li>Antwort in der Regel am selben Werktag.</li><li>Grenzen: Ich kann nur einrichten, was Ihr System technisch hergibt. Wenn es keinen Weg gibt, sage ich das vorher und es kostet nichts.</li></ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=E-Rechnung%%20Einrichtung%%2049%%20EUR">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, Einzelunternehmer, <a href="https://agebreakco-prog.github.io/work/">weitere Arbeiten</a></p></div>
+<h2>Quellen</h2><ul>
+<li><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener">BMF: Fragen und Antworten zur Einführung der obligatorischen E-Rechnung (Fragen 3, 4, 7, 8, 11, 12b, 12c, 13)</a>, abgerufen am 18.12.2026</li>
+<li><a href="https://www.gesetze-im-internet.de/ustg_1980/__27.html" rel="noopener">§ 27 Abs. 38 UStG (Übergangsregelung), Gesetze im Internet</a></li>
+<li><a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html" rel="noopener">§ 14 UStG (Ausstellung von Rechnungen)</a></li>
+<li><a href="https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590" rel="noopener">DIHK: E-Rechnung, 2027 endet für größere Betriebe die allgemeine Übergangsfrist (16.12.2026)</a></li>
+<li><a href="https://xeinkauf.de/xrechnung/" rel="noopener">KoSIT / xeinkauf.de: Standard XRechnung</a></li></ul>
+<footer>Mick Paja &middot; <a href="mailto:agebreak.co@gmail.com">agebreak.co@gmail.com</a> &middot; Dieses Tool verarbeitet alle Eingaben ausschließlich lokal in Ihrem Browser.</footer>
+</main></body></html>
