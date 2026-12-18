@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP 8.2 end of life 31 December 2026: how to upgrade your WordPress site safely</title>
+<meta name="description" content="PHP 8.2 stops getting security fixes on 31 December 2026 (php.net). How to check your PHP version, test, upgrade to 8.3 and fix a broken WordPress site.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/php-8-2-end-of-life-wordpress/">
+<meta property="og:title" content="PHP 8.2 end of life 31 December 2026: how to upgrade your WordPress site safely">
+<meta property="og:description" content="PHP 8.2 stops getting security fixes on 31 December 2026 (php.net). How to check your PHP version, test, upgrade to 8.3 and fix a broken WordPress site.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/php-8-2-end-of-life-wordpress/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does PHP 8.2 reach end of life?", "acceptedAnswer": {"@type": "Answer", "text": "According to php.net's Supported Versions page, PHP 8.2 receives security fixes until 31 December 2026. Active support ended on 31 December 2024."}}, {"@type": "Question", "name": "Will my WordPress site stop working on 1 January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. The site keeps running, but PHP 8.2 stops receiving security fixes, and plugin authors and hosts will increasingly drop it. Upgrading to a supported version is the safe course."}}, {"@type": "Question", "name": "Which PHP version should I use?", "acceptedAnswer": {"@type": "Answer", "text": "WordPress.org recommends PHP 8.3 or later. On php.net, 8.3 is supported until 31 December 2027, 8.4 until 31 December 2028 and 8.5 until 31 December 2029."}}, {"@type": "Question", "name": "How do I check my PHP version in WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Go to Tools, then Site Health, then the Info tab, and open the Server section. The PHP version is listed there."}}, {"@type": "Question", "name": "What if my site breaks after I upgrade PHP?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the PHP version back in your host's control panel, then update or replace the plugin or theme named in the error. Take a backup before changing anything."}}]}
+</script>
+</head><body><main>
+<h1>PHP 8.2 reaches end of life on 31 December 2026: upgrade your WordPress site safely</h1>
+<p class="sub">Free step-by-step guide for WordPress and WooCommerce owners. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is happening</h2>
+<p>Every PHP version gets two years of full support, then two more years of critical security fixes only, then it reaches end of life. On php.net, <b>PHP 8.2 security support ends on 31 December 2026</b> (active support already ended on 31 December 2024). After that date, security holes found in PHP 8.2 are not fixed. The same page lists PHP 8.3 until 31 December 2027, PHP 8.4 until 31 December 2028 and PHP 8.5 until 31 December 2029.</p>
+<p>Your site does not stop working on 1 January. The risk is that WordPress, WooCommerce, and plugin authors gradually stop testing on 8.2, hosts retire the version, and unpatched security issues pile up. The wp-admin Site Health screen may already tell you <b>"Your site is running an outdated version of PHP"</b> if your version is old; check what it says for you.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.php.net/supported-versions.php" rel="noopener">php.net: Supported Versions</a> (exact dates above)</li>
+<li><a href="https://wordpress.org/about/requirements/" rel="noopener">WordPress.org: Requirements</a> (recommends PHP 8.3 or later)</li>
+</ul>
+<h2>Step 1: find your PHP version</h2>
+<ol><li>WordPress admin, <b>Tools, Site Health, Info, Server</b>. Read the line "PHP version".</li>
+<li>Or in your host's control panel (cPanel: "MultiPHP Manager" or "Select PHP Version"; Plesk: "PHP Settings"; many hosts: "PHP" under Websites).</li></ol>
+<p>If it shows 8.2 or lower, plan the upgrade. If it shows 8.3 or higher, you are fine for 2027.</p>
+<h2>Step 2: back up first</h2>
+<p>Take a full backup (files and database) with your host's backup tool or a plugin. Know how to restore it.</p>
+<h2>Step 3: test before you switch (safest)</h2>
+<ol><li>Update WordPress core, your theme and all plugins to their latest versions first.</li>
+<li>Remove plugins and themes you no longer use.</li>
+<li>If your host offers a staging site, copy the site there, switch the staging copy to PHP 8.3 and click through the home page, forms, checkout and login.</li>
+<li>Turn on debug logging in staging (<code>WP_DEBUG</code> and <code>WP_DEBUG_LOG</code> in wp-config.php) and read wp-content/debug.log for "Deprecated" or "Fatal error" lines.</li></ol>
+<h2>Step 4: switch the version</h2>
+<ol><li>In the host's PHP selector, choose 8.3 (or 8.4 if your plugins all support it).</li>
+<li>Open the site in a private window and test: home page, a contact form, login, and for shops a full test order.</li>
+<li>If you see a white screen or "There has been a critical error on this website", switch back to the old version in the same selector, then update or replace the plugin named in the error email or debug.log.</li></ol>
+<h2>Common problems</h2>
+<ul><li><b>Abandoned plugin or theme</b> breaks on 8.3: look for an updated version, or replace it with a maintained one.</li>
+<li><b>Warnings only</b> ("Deprecated: ..."): not an outage, but note the plugin and update it.</li>
+<li><b>Host does not offer 8.3</b>: ask support, or consider moving to a host that does.</li>
+<li><b>Custom code</b> from a former developer may need small edits. Send me the exact message.</li></ul>
+<h2>FAQ</h2>
+<details><summary>When does PHP 8.2 reach end of life?</summary><p>According to php.net&#x27;s Supported Versions page, PHP 8.2 receives security fixes until 31 December 2026. Active support ended on 31 December 2024.</p></details><details><summary>Will my WordPress site stop working on 1 January 2027?</summary><p>Not automatically. The site keeps running, but PHP 8.2 stops receiving security fixes, and plugin authors and hosts will increasingly drop it. Upgrading to a supported version is the safe course.</p></details><details><summary>Which PHP version should I use?</summary><p>WordPress.org recommends PHP 8.3 or later. On php.net, 8.3 is supported until 31 December 2027, 8.4 until 31 December 2028 and 8.5 until 31 December 2029.</p></details><details><summary>How do I check my PHP version in WordPress?</summary><p>Go to Tools, then Site Health, then the Info tab, and open the Server section. The PHP version is listed there.</p></details><details><summary>What if my site breaks after I upgrade PHP?</summary><p>Switch the PHP version back in your host&#x27;s control panel, then update or replace the plugin or theme named in the error. Take a backup before changing anything.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=PHP%20upgrade%20for%20my%20website">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
