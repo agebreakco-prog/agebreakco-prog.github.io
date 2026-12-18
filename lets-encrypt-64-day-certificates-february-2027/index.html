@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Encrypt 64-day certificates from 10 February 2027: fix your renewal before it breaks</title>
+<meta name="description" content="Let's Encrypt cuts certificate lifetime from 90 to 64 days on 10 February 2027. How to check your renewal schedule, avoid NET::ERR_CERT_DATE_INVALID and fix certbot cron jobs.">
+<link rel="canonical" href="https://agebreakco-prog.github.io/lets-encrypt-64-day-certificates-february-2027/">
+<meta property="og:title" content="Let's Encrypt 64-day certificates from 10 February 2027: fix your renewal before it breaks">
+<meta property="og:description" content="Let's Encrypt cuts certificate lifetime from 90 to 64 days on 10 February 2027. How to check your renewal schedule, avoid NET::ERR_CERT_DATE_INVALID and fix certbot cron jobs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agebreakco-prog.github.io/lets-encrypt-64-day-certificates-february-2027/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--line:#e3e5ea;--ac:#2f5bea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#eceef3;--mut:#9aa3b5;--card:#1c212c;--line:#2d3342;--ac:#7c9bff;--warn:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 8px}h2{margin:38px 0 10px;font-size:1.3rem}h3{margin:22px 0 6px;font-size:1.05rem}
+a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--line)}
+.sub{color:var(--mut)}li{margin:4px 0}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.btn{color:#101521}}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When do Let's Encrypt certificates become 64 days?","acceptedAnswer":{"@type":"Answer","text":"According to Let's Encrypt, the production default changes to 64 days on 10 February 2027. The last 90-day certificate is expected to expire on 11 May 2027."}},{"@type":"Question","name":"Will my existing certificate stop working on 10 February 2027?","acceptedAnswer":{"@type":"Answer","text":"No. Let's Encrypt says existing valid certificates will not be revoked. The change applies to certificates issued or renewed from that date."}},{"@type":"Question","name":"Why could my site show NET::ERR_CERT_DATE_INVALID after the change?","acceptedAnswer":{"@type":"Answer","text":"If a renewal script uses a fixed interval that is too long for a shorter certificate, the renewal can be missed and the certificate expires. Browsers then show a certificate date error."}},{"@type":"Question","name":"What renewal interval should I use?","acceptedAnswer":{"@type":"Answer","text":"Let's Encrypt recommends renewing at about two thirds of the certificate lifetime, or using an ACME client that supports ARI so the CA tells the client when to renew."}},{"@type":"Question","name":"What comes after 64 days?","acceptedAnswer":{"@type":"Answer","text":"Let's Encrypt plans to move the default to 45 days in 2028 and to reduce the validation reuse period from 30 days to 10 days on 10 February 2027 and to seven hours in 2028."}}]}
+</script>
+</head><body><main>
+<h1>Let's Encrypt moves to 64-day certificates on 10 February 2027: check your renewal now</h1>
+<p class="sub">Free guide for site owners, VPS users and agencies. By Mick Paja. Last checked 18 December 2026.</p>
+<h2>What is changing</h2>
+<p>Let's Encrypt, the free certificate authority behind the padlock on a very large share of small business websites, is shortening how long its certificates last. According to Let's Encrypt's own announcement:</p>
+<ul><li><b>14 October 2026</b>: its staging environment began issuing 64-day certificates for testing.</li>
+<li><b>10 February 2027</b>: the production default becomes <b>64 days</b> instead of 90. Any certificate issued or renewed on or after that date is valid for 64 days (you can choose a shorter 45-day or 6-day profile).</li>
+<li><b>11 May 2027</b>: the last 90-day certificate is expected to expire.</li>
+<li>In <b>2028</b> the default drops again to 45 days, and the domain-validation reuse window shrinks (30 days to 10 days on 10 February 2027, then 7 hours in 2028).</li></ul>
+<p>Existing certificates are not revoked. The risk is a <b>renewal script with a hard-coded schedule</b> (for example "renew every 60 days" or "renew at day 83"). With shorter certificates a fixed schedule can miss the window, the certificate expires, and visitors see browser warnings such as <b>"Your connection is not private" (NET::ERR_CERT_DATE_INVALID)</b> or Firefox's "Warning: Potential Security Risk Ahead". Email and API clients that check the certificate fail too.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://letsencrypt.org/2026/10/07/64-day-certs.html" rel="noopener">Let's Encrypt: 64 day certs (7 Oct 2026)</a></li>
+<li><a href="https://letsencrypt.org/docs/cert-lifetimes/" rel="noopener">Let's Encrypt: Certificate Lifetime Rationale and Plans</a></li>
+<li><a href="https://letsencrypt.org/2025/12/02/from-90-to-45.html" rel="noopener">Let's Encrypt: from 90 to 45</a></li>
+</ul>
+<h2>Who is affected</h2>
+<ul><li>You run your own server or VPS with certbot, acme.sh, Caddy, Traefik or similar: check your renewal settings.</li>
+<li>Your web host or CMS installs Let's Encrypt for you (cPanel AutoSSL, Plesk, managed WordPress): the host should handle it, but ask if unsure.</li>
+<li>You have a cron job or script with a number such as 60, 80 or 83 days in it.</li></ul>
+<h2>Free fixes</h2>
+<h3>Step 1: see what you have</h3>
+<ol><li>Open your site in a browser, click the padlock, view the certificate and note "Valid from / to".</li>
+<li>On the server run <code>sudo certbot certificates</code> (certbot) to see expiry dates, and <code>systemctl list-timers | grep -i certbot</code> to see the renewal timer.</li></ol>
+<h3>Step 2: remove hard-coded intervals</h3>
+<ol><li>Search cron jobs, scripts and runbooks for hard-coded numbers like 83, 80 or 60 (Let's Encrypt's own suggestion).</li>
+<li>Prefer a client that supports ACME Renewal Info (ARI): the CA then tells the client when to renew. Check your client's documentation.</li>
+<li>Otherwise renew at about two thirds of the lifetime: for 64 days that is roughly day 42. The simplest setup is a daily or twice-daily timer that renews only when needed (certbot's <code>certbot renew</code> does this).</li></ol>
+<h3>Step 3: make renewal reload your server</h3>
+<ol><li>Add a deploy hook so nginx, Apache or your mail server reloads after renewal, for example <code>--deploy-hook "systemctl reload nginx"</code>.</li>
+<li>Add an alert (any uptime monitor with certificate expiry checks) so a failed renewal reaches you at least two weeks before expiry.</li></ol>
+<h3>Step 4: test</h3>
+<p>Run <code>sudo certbot renew --dry-run</code>. Let's Encrypt recommends testing in its staging environment before the change if your setup is unusual.</p>
+<h3>If your host manages it</h3>
+<p>Ask host support one question: "Will your Let's Encrypt automation keep renewing correctly when certificates become 64 days on 10 February 2027?"</p>
+<h2>FAQ</h2>
+<details><summary>When do Let's Encrypt certificates become 64 days?</summary><p>According to Let's Encrypt, the production default changes to 64 days on 10 February 2027. The last 90-day certificate is expected to expire on 11 May 2027.</p></details><details><summary>Will my existing certificate stop working on 10 February 2027?</summary><p>No. Let's Encrypt says existing valid certificates will not be revoked. The change applies to certificates issued or renewed from that date.</p></details><details><summary>Why could my site show NET::ERR_CERT_DATE_INVALID after the change?</summary><p>If a renewal script uses a fixed interval that is too long for a shorter certificate, the renewal can be missed and the certificate expires. Browsers then show a certificate date error.</p></details><details><summary>What renewal interval should I use?</summary><p>Let's Encrypt recommends renewing at about two thirds of the certificate lifetime, or using an ACME client that supports ARI so the CA tells the client when to renew.</p></details><details><summary>What comes after 64 days?</summary><p>Let's Encrypt plans to move the default to 45 days in 2028 and to reduce the validation reuse period from 30 days to 10 days on 10 February 2027 and to seven hours in 2028.</p></details>
+<h2>Done-for-you fix: $49-99 fixed, pay after it works</h2>
+<div class="box">
+<p>Short on time? I will tell you the exact steps for your setup and we test until it works. You pay the fixed price only after it works.</p>
+<ul>
+<li>Send me: what you use, what you see on screen, and whether you are the admin.</li>
+<li>I never need your password. You (or your admin) enter credentials and approvals yourself.</li>
+<li>Reply the same day on weekdays.</li>
+</ul>
+<p><a class="btn" href="mailto:agebreak.co@gmail.com?subject=Lets%20Encrypt%2064%20day%20certificate">agebreak.co@gmail.com</a></p>
+<p>Mick Paja, <a href="https://agebreakco-prog.github.io/work/">more of my work</a></p>
+</div>
+</main></body></html>
