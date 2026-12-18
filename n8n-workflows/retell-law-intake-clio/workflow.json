@@ -1,0 +1,190 @@
+{
+ "name": "Law firm post-call: email summary + Clio contact and note",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "law-post-call",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "p1",
+   "name": "Retell post-call",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{$json.body.event}}",
+       "rightValue": "call_analyzed",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ]
+    }
+   },
+   "id": "p2",
+   "name": "Only call_analyzed",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const c=$json.body.call||{};const a=c.call_analysis||{};const d=a.custom_analysis_data||{};const v=c.retell_llm_dynamic_variables||{};\nreturn [{json:{call_id:c.call_id,from:c.from_number,duration_s:Math.round((c.duration_ms||0)/1000),summary:a.call_summary||'',name:d.caller_name||'',email:d.caller_email||'',phone:d.caller_phone||c.from_number||'',practice_area:d.practice_area||'',urgent:!!d.urgent,booked:!!d.consultation_booked,transcript:c.transcript||'',recording:c.recording_url||'',firm:v.firm_name||''}}];"
+   },
+   "id": "p3",
+   "name": "Shape summary",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{$env.MAIL_FROM}}",
+    "toEmail": "={{$env.FIRM_INBOX}}",
+    "subject": "={{($json.urgent?'URGENT - ':'')+'New enquiry: '+($json.name||$json.phone)+' ('+$json.practice_area+')'}}",
+    "emailFormat": "text",
+    "text": "={{'Caller: '+$json.name+'\\nPhone: '+$json.phone+'\\nEmail: '+$json.email+'\\nArea: '+$json.practice_area+'\\nUrgent: '+$json.urgent+'\\nConsultation booked: '+$json.booked+'\\n\\nSummary:\\n'+$json.summary+'\\n\\nRecording: '+$json.recording}}",
+    "options": {}
+   },
+   "id": "p4",
+   "name": "Email summary",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    -120
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://app.clio.com/api/v4/contacts.json",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "=Bearer {{$env.CLIO_TOKEN}}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{JSON.stringify({data:{type:'Person',first_name:($json.name||'Unknown').split(' ')[0],last_name:($json.name||'').split(' ').slice(1).join(' ')||'Caller',email_addresses:$json.email?[{name:'Other',address:$json.email,default_email:true}]:[],phone_numbers:$json.phone?[{name:'Mobile',number:$json.phone,default_number:true}]:[]}})}}",
+    "options": {}
+   },
+   "id": "p5",
+   "name": "Clio create contact",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    660,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://app.clio.com/api/v4/notes.json",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "=Bearer {{$env.CLIO_TOKEN}}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{JSON.stringify({data:{type:'Contact',regarding:{id:$json.data.id,type:'Contact'},subject:'AI receptionist call '+$('Shape summary').item.json.call_id,detail:$('Shape summary').item.json.summary}})}}",
+    "options": {}
+   },
+   "id": "p6",
+   "name": "Clio add note",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    120
+   ]
+  }
+ ],
+ "connections": {
+  "Retell post-call": {
+   "main": [
+    [
+     {
+      "node": "Only call_analyzed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Only call_analyzed": {
+   "main": [
+    [
+     {
+      "node": "Shape summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Shape summary": {
+   "main": [
+    [
+     {
+      "node": "Email summary",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Clio create contact",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Clio create contact": {
+   "main": [
+    [
+     {
+      "node": "Clio add note",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}
