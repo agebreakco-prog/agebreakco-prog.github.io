@@ -26,7 +26,7 @@ function drawGift(it) {
   ctx.restore();
 }
 K.init({
-  id: 'giftcatcher', title: 'Gift Catcher', tagline: 'Catch the gifts, dodge the coal', accent: '#e8506b', theme: ['#20244d', '#6b4fa0'],
+  id: 'giftcatcher', title: BRAND.name, titleSize: Math.min(66, Math.floor(800 / BRAND.name.length)), tagline: BRAND.tagline, accent: BRAND.accent, theme: BRAND.theme,
   levels: [{ name: 'Quiet Night', desc: 'Catch 25 gifts, calm skies' }, { name: 'Snow Storm', desc: 'Catch 40 gifts, gusty wind' },
   { name: 'Golden Eve', desc: 'Catch 55, golden gifts + power-ups' }, { name: 'Christmas Eve Rush', desc: 'Endless run, score as much as you can' }],
   tutorial: [

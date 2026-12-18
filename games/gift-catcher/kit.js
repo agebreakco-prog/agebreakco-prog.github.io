@@ -177,6 +177,7 @@
     if (c.hero) c.hero(ctx, W / 2, 330 + bob, K.t);
     const sc = 1 + Math.sin(K.t * 3) * .02; ctx.save(); ctx.translate(W / 2, 520); ctx.scale(sc, sc);
     K.text(c.title, 0, 0, c.titleSize || 66, '#fff'); ctx.restore();
+    if (K.logo && K.logo.complete && K.logo.naturalWidth) { const lw = Math.min(200, K.logo.naturalWidth), lh = lw * K.logo.naturalHeight / K.logo.naturalWidth, mh = Math.min(lh, 90), mw = mh * lw / lh; ctx.drawImage(K.logo, W / 2 - mw / 2, 60, mw, mh); }
     { let fs = 24; ctx.font = `600 ${fs}px sans-serif`; while (ctx.measureText(c.tagline).width > 480 && fs > 14) { fs--; ctx.font = `600 ${fs}px sans-serif`; } K.text(c.tagline, W / 2, 585, fs, '#ffe9f3', 'center', '600'); }
     K.button('PLAY', W / 2, 680, 300, 84, c.accent, () => { K.sound('tap'); if (!S.seen) { A.tutPage = 0; A.tutAfter = 'levels'; K.go('tutorial'); } else K.go('levels'); }, { primary: true, size: 40 });
     K.button('How to play', W / 2 - 100, 780, 190, 62, '#5b7fe0', () => { K.sound('tap'); A.tutPage = 0; A.tutAfter = 'title'; K.go('tutorial'); }, { size: 24 });
@@ -251,6 +252,8 @@
     if (r.newBest) K.text('New best!', W / 2, 530, 30, '#ffd23f'); else K.text('Best ' + (S.best[K.level] || 0), W / 2, 530, 24, '#ffd23f', 'center', '700');
     (r.lines || []).slice(0, 5).forEach((l, i) => K.text(l, W / 2, 590 + i * 34, 22, '#fff', 'center', '600'));
     ctx.restore();
+    const B = window.BRAND;
+    if (B && B.code) { const lab = (B.cta || 'Your reward') + ': ' + B.code; K.button(lab, W / 2, 905, 440, 60, '#ffd23f', () => { if (B.link) window.open(B.link, '_blank'); }, { size: 24, primary: true }); }
     const hasNext = r.won && K.level + 1 < c.levels.length;
     if (hasNext) { K.button('Next level', W / 2, 740, 330, 76, c.accent, () => K.startLevel(K.level + 1), { primary: true, size: 32 }); K.button('Retry', W / 2 - 100, 820, 180, 56, '#5b7fe0', () => K.restart(), { size: 24 }); K.button('Menu', W / 2 + 100, 820, 180, 56, '#6b6b9c', () => K.go('levels'), { size: 24 }); }
     else { K.button(r.won ? 'Play again' : 'Try again', W / 2, 740, 330, 76, c.accent, () => K.restart(), { primary: true, size: 32 }); K.button('Level select', W / 2, 820, 260, 56, '#6b6b9c', () => K.go('levels'), { size: 24 }); }
@@ -313,7 +316,7 @@
     requestAnimationFrame(frame);
   }
   K.init = function (cfg) {
-    K.cfg = cfg; loadSave(); document.title = cfg.title; K.settingsFrom = 'title';
+    K.cfg = cfg; loadSave(); document.title = cfg.title; if (window.BRAND && window.BRAND.logo) { K.logo = new Image(); K.logo.crossOrigin = 'anonymous'; K.logo.src = window.BRAND.logo; } K.settingsFrom = 'title';
     if (location.hash.indexOf('#debug') === 0) K.debug = true;
     requestAnimationFrame(frame);
   };
