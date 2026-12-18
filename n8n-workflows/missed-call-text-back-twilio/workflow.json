@@ -1,0 +1,311 @@
+{
+ "name": "Missed-call text-back + owner summary (Package A piece)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "twilio-call-status",
+    "options": {}
+   },
+   "id": "m1",
+   "name": "Twilio Call Status Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "twilio-call-status"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": false,
+      "typeValidation": "loose"
+     },
+     "combinator": "or",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.body.CallStatus }}",
+       "rightValue": "no-answer",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      },
+      {
+       "id": "c2",
+       "leftValue": "={{ $json.body.CallStatus }}",
+       "rightValue": "busy",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      },
+      {
+       "id": "c3",
+       "leftValue": "={{ $json.body.DialCallStatus }}",
+       "rightValue": "no-answer",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ]
+    }
+   },
+   "id": "m2",
+   "name": "Was it missed?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $json.body;\nconst customerNumber = b.From;\nconst businessNumber = b.To;\n// per-client config: edit this map (business number -> company)\nconst clients = { '+15550000000': { company: 'Example HVAC', owner: '+15551112222', hours: 'Mon-Sat 7am-7pm', booking: 'https://example.com/book' } };\nconst c = clients[businessNumber] || { company: 'our team', owner: '', hours: '', booking: '' };\nconst text = `Hi, this is ${c.company}. Sorry we missed your call! Reply here with your name, address and what is going on, and we will get back to you within minutes.${c.booking ? ' Or book online: ' + c.booking : ''}`;\nreturn [{ json: { customerNumber, businessNumber, text, owner: c.owner, company: c.company, callSid: b.CallSid, at: new Date().toISOString() } }];"
+   },
+   "id": "m3",
+   "name": "Build Text-Back",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sms",
+    "operation": "send",
+    "from": "={{ $json.businessNumber }}",
+    "to": "={{ $json.customerNumber }}",
+    "message": "={{ $json.text }}"
+   },
+   "id": "m4",
+   "name": "Twilio: Text Back (within 1 min)",
+   "type": "n8n-nodes-base.twilio",
+   "typeVersion": 1,
+   "position": [
+    660,
+    60
+   ],
+   "credentials": {
+    "twilioApi": {
+     "id": "REPLACE",
+     "name": "Twilio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sms",
+    "operation": "send",
+    "from": "={{ $('Build Text-Back').first().json.businessNumber }}",
+    "to": "={{ $('Build Text-Back').first().json.owner }}",
+    "message": "={{ 'Missed call from ' + $('Build Text-Back').first().json.customerNumber + ' - auto text-back sent.' }}"
+   },
+   "id": "m5",
+   "name": "Twilio: Alert Owner",
+   "type": "n8n-nodes-base.twilio",
+   "typeVersion": 1,
+   "position": [
+    660,
+    220
+   ],
+   "credentials": {
+    "twilioApi": {
+     "id": "REPLACE",
+     "name": "Twilio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "REPLACE_SHEET_ID",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Missed Calls",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "time": "={{ $('Build Text-Back').first().json.at }}",
+      "customer": "={{ $('Build Text-Back').first().json.customerNumber }}",
+      "company": "={{ $('Build Text-Back').first().json.company }}",
+      "call_sid": "={{ $('Build Text-Back').first().json.callSid }}"
+     }
+    },
+    "options": {}
+   },
+   "id": "m6",
+   "name": "Log to Google Sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    140
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "REPLACE",
+     "name": "Google Sheets"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "twilio-sms-reply",
+    "options": {}
+   },
+   "id": "m7",
+   "name": "Customer SMS Reply Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    460
+   ],
+   "webhookId": "twilio-sms-reply"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpQueryAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text:'Summarise this customer SMS for a home-service owner in 2 lines: name, address, problem, urgency (emergency/normal). Never invent facts. SMS: ' + $json.body.Body}]}]}) }}",
+    "options": {}
+   },
+   "id": "m8",
+   "name": "Gemini: Summarise Reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    460
+   ],
+   "credentials": {
+    "httpQueryAuth": {
+     "id": "REPLACE",
+     "name": "Gemini key (name=key)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "alerts@example.com",
+    "toEmail": "owner@example.com",
+    "subject": "New customer reply",
+    "emailFormat": "text",
+    "text": "={{ $json.candidates[0].content.parts[0].text + '\\n\\nFrom: ' + $('Customer SMS Reply Webhook').first().json.body.From }}",
+    "options": {}
+   },
+   "id": "m9",
+   "name": "Email Owner Summary",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    440,
+    460
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "REPLACE",
+     "name": "SMTP"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Twilio Call Status Webhook": {
+   "main": [
+    [
+     {
+      "node": "Was it missed?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Was it missed?": {
+   "main": [
+    [
+     {
+      "node": "Build Text-Back",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  },
+  "Build Text-Back": {
+   "main": [
+    [
+     {
+      "node": "Twilio: Text Back (within 1 min)",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Twilio: Alert Owner",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Twilio: Text Back (within 1 min)": {
+   "main": [
+    [
+     {
+      "node": "Log to Google Sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Customer SMS Reply Webhook": {
+   "main": [
+    [
+     {
+      "node": "Gemini: Summarise Reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini: Summarise Reply": {
+   "main": [
+    [
+     {
+      "node": "Email Owner Summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}
