@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Table</title>
+<meta name="description" content="Tide Table: a poem for one day on a tidal shore. Move the hour; the sea covers some words and gives back others.">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2a2c;--dim:#6a7b7d;--sea:#2b6f86;--seaink:#e9f4f6;--line:#c9d6d6;--sand:#e6dcc6}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1416;--ink:#e3ecec;--dim:#8ea1a3;--sea:#1f5a6e;--seaink:#cfe7ee;--line:#26363a;--sand:#2a2820}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:19px/1.7 Georgia,"Iowan Old Style","Palatino Linotype",serif;display:flex;justify-content:center;min-height:100vh}
+main{width:100%;max-width:640px;padding:24px 16px 80px}
+h1{font-weight:normal;font-size:30px;margin:0}
+.sub{color:var(--dim);font-style:italic;margin:4px 0 18px;font-size:16px}
+.ctl{position:sticky;top:0;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);z-index:2}
+label{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--dim);display:flex;justify-content:space-between}
+#hour{width:100%;accent-color:var(--sea);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{font:14px ui-monospace,Menlo,Consolas,monospace;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--sea)}
+#shore{position:relative;margin-top:20px;border-radius:6px;overflow:hidden;background:var(--sand)}
+#water{position:absolute;left:0;right:0;bottom:0;background:var(--sea);opacity:.88;transition:height 1.2s ease;pointer-events:none}
+#poem{position:relative;padding:18px 18px 22px;margin:0}
+#poem p{margin:0 0 .25em;min-height:1.7em;transition:color 1s,opacity 1s}
+.w{transition:opacity 1s,filter 1s}
+.under{color:var(--seaink)}
+.under .w.d{display:none}
+.w.r{display:none}
+.under .w.r{display:inline}
+#plain{margin-top:26px;border-top:1px dashed var(--line);padding-top:12px;font-size:16px;color:var(--dim)}
+#plain summary{cursor:pointer}
+footer{margin-top:40px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){#water,.w,#poem p{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tide Table</h1>
+<p class="sub">A poem for one day on a tidal shore. Move the hour. The sea covers some words and gives others back.</p>
+<div class="ctl">
+  <label for="hour"><span>HOUR</span><span id="hl">06:00 &middot; low water</span></label>
+  <input id="hour" type="range" min="0" max="24" step="0.25" value="6" aria-describedby="hl">
+  <div class="row">
+    <button id="play" type="button" aria-pressed="false">Let the day run</button>
+    <button id="low" type="button">Low water</button>
+    <button id="high" type="button">High water</button>
+  </div>
+</div>
+<div id="shore">
+  <div id="water" aria-hidden="true"></div>
+  <div id="poem"></div>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<details id="plain"><summary>Read both tides as plain text</summary><div id="plaintext"></div></details>
+<footer>Tide Table &middot; created by an AI system (Anthropic Claude) at the direction of Mick Paja &middot; works with keyboard, touch and screen readers; nothing is tracked or saved.</footer>
+</main>
+<script>
+"use strict";
+// Each line: segments. [text, type]  type: ''=always, 'd'=dry-only (drowned at high water), 'r'=revealed only when under water.
+// Lines are listed from the top of the shore (dune) to the bottom (low-water mark). Water rises from the bottom.
+const L=[
+[["At the top of the shore my mother keeps",""]],
+[["a kettle, a chair, a radio","d"],["the wrack line of her week","r"],[" tuned to the shipping forecast",""]],
+[["She says the sea is ",""],["a neighbour","d"],["a lender","r"],[", it",""]],
+[["borrows",""],[" the steps, the bench, the lower name","d"],[" what it is owed","r"],[" twice a day",""]],
+[["and",""],[" always","d"],[" mostly","r"],[" gives them back.",""]],
+[["",""]],
+[["Below the bench is where my father",""]],
+[["dug for lugworm, ","d"],["is not, now; ","r"],["his spade",""]],
+[["rusted into a ",""],["useful","d"],["true","r"],[" shape.",""]],
+[["We said he went out with the tide.",""],[" He did not; he went","r"]],
+[["out in a ward with good blinds",""],[" and no sea in it at all.","r"]],
+[["",""]],
+[["Lower again: the children's names",""]],
+[["in sand, ",""],["written to last","d"],["written to be read once","r"],[",",""]],
+[["and a heart around two letters",""],[" that the water","r"]],
+[["has ",""],["no opinion on","d"],["already loved","r"],[".",""]],
+[["",""]],
+[["Lowest: the mussel bed, the black rocks,",""]],
+[["what I came here to ",""],["say","d"],["hear","r"],[" to her:",""]],
+[["that I am ",""],["leaving","d"],["staying","r"],[" for good,",""]],
+[["that the house will be ",""],["sold","d"],["held","r"],[",",""]],
+[["that I have been ",""],["meaning to call","d"],["here all along","r"],[".",""]]
+];
+const poem=document.getElementById('poem'),water=document.getElementById('water'),hour=document.getElementById('hour'),hl=document.getElementById('hl'),live=document.getElementById('live');
+L.forEach(segs=>{const p=document.createElement('p');segs.forEach(([t,k])=>{const s=document.createElement('span');s.className='w'+(k?' '+k:'');s.textContent=t;if(k==='r')s.setAttribute('data-r','1');if(k==='d')s.setAttribute('data-d','1');p.appendChild(s);});poem.appendChild(p);});
+const ps=[...poem.children];
+// semi-diurnal tide: low at 06:00 and ~18:25, high at ~12:12 and ~00:12
+function level(h){return (1-Math.cos(2*Math.PI*(h-6)/12.42))/2;} // 0 low .. 1 high
+function fmt(h){const hh=Math.floor(h)%24,mm=Math.round((h-Math.floor(h))*60);return String(hh).padStart(2,'0')+':'+String(mm===60?0:mm).padStart(2,'0');}
+function words(lv){if(lv<.15)return 'low water';if(lv>.85)return 'high water';return '';}
+let lastCovered=-1;
+function render(){const h=+hour.value,lv=level(h);
+ const covered=Math.round(lv*(ps.length-1)); // number of lines from bottom under water
+ water.style.height=(lv*100)+'%';
+ ps.forEach((p,i)=>{const under=i>=ps.length-covered;p.classList.toggle('under',under);
+  p.querySelectorAll('[data-d]').forEach(s=>s.setAttribute('aria-hidden',under?'true':'false'));
+  p.querySelectorAll('[data-r]').forEach(s=>s.setAttribute('aria-hidden',under?'false':'true'));});
+ const rising=level(h+0.25)>lv;const w=words(lv);
+ hl.textContent=fmt(h)+' · '+(w||(rising?'flooding':'ebbing'))+' · '+Math.round(lv*100)+'% of the shore under water';
+ if(covered!==lastCovered){lastCovered=covered;live.textContent=covered===0?'The whole shore is dry.':covered>=ps.length-1?'The sea has reached the top of the shore.':'The sea covers '+covered+' of '+ps.length+' lines.';}
+}
+hour.addEventListener('input',render);
+let timer=null;const play=document.getElementById('play');
+play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Let the day run';play.setAttribute('aria-pressed','false');return;}
+ play.textContent='Stop the day';play.setAttribute('aria-pressed','true');
+ timer=setInterval(()=>{let v=+hour.value+0.25;if(v>24)v=0;hour.value=v;render();},matchMedia('(prefers-reduced-motion: reduce)').matches?1400:700);});
+document.getElementById('low').addEventListener('click',()=>{hour.value=6;render();});
+document.getElementById('high').addEventListener('click',()=>{hour.value=12.25;render();});
+// plain-text version for anyone who prefers not to use the slider
+const pt=document.getElementById('plaintext');
+const mk=(title,keep)=>{const d=document.createElement('div');const h=document.createElement('p');h.innerHTML='<strong>'+title+'</strong>';d.appendChild(h);L.forEach(segs=>{const p=document.createElement('p');p.style.margin='0';p.textContent=segs.filter(([,k])=>k===''||k===keep).map(([t])=>t).join('')||' ';d.appendChild(p);});return d;};
+pt.appendChild(mk('Dry (low water)','d'));pt.appendChild(mk('Drowned (high water)','r'));
+render();
+</script>
+</body>
+</html>
