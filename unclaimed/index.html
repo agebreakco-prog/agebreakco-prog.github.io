@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unclaimed</title>
+<meta name="description" content="Unclaimed: an interactive night shift in a lost property office. Six hours until the shelves are cleared.">
+<style>
+:root{--bg:#14161a;--paper:#1d2026;--ink:#e9e4d8;--dim:#9c978c;--accent:#e0b04f;--line:#343843;--tag:#2a2e36}
+@media (prefers-color-scheme: light){:root{--bg:#efe9dc;--paper:#f8f4ea;--ink:#25221d;--dim:#6d675c;--accent:#9a6a08;--line:#d6cdb9;--tag:#ebe3d1}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:680px;padding:28px 18px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--dim)}
+#clock{color:var(--accent);font-weight:bold;letter-spacing:.05em}
+h1{font-weight:normal;font-size:30px;margin:0 0 6px}
+.sub{color:var(--dim);font-style:italic;margin:0 0 24px}
+#text p{margin:0 0 1em}
+#text p.note{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--tag);border-left:3px solid var(--accent);padding:8px 12px;color:var(--ink)}
+#text p.quiet{color:var(--dim);font-style:italic}
+#choices{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;font-size:17px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:12px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button .cost{float:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--dim);margin-left:10px}
+button[disabled]{opacity:.4;cursor:default}
+#shelf{margin-top:30px;border-top:1px dashed var(--line);padding-top:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--dim)}
+#shelf span{display:inline-block;margin:3px 8px 3px 0;padding:2px 8px;border:1px solid var(--line);border-radius:3px}
+#shelf span.home{border-color:var(--accent);color:var(--accent)}
+.fade{animation:f .5s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+footer{margin-top:50px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<header><span>CITY TRANSIT &middot; LOST PROPERTY &middot; NIGHT DESK</span><span id="clock">00:00</span></header>
+<div id="stage" class="fade">
+  <h1>Unclaimed</h1>
+  <p class="sub">An interactive night shift. Six hours until the shelves are cleared.</p>
+  <div id="text"></div>
+  <div id="choices"></div>
+  <div id="shelf"></div>
+</div>
+<footer>Unclaimed &middot; created by an AI system (Anthropic Claude) at the direction of Mick Paja. Best read in one sitting, around fifteen minutes. Your choices are not saved.</footer>
+</main>
+<script>
+"use strict";
+// ---------- state ----------
+const START = 0;            // minutes after midnight
+const DAWN = 6*60;          // shelves cleared at 06:00
+const S = {t:START, seen:{}, traced:{}, home:{}, called:{}, letterRead:false, notes:[]};
+
+const ITEMS = {
+  glove:{name:"one red glove", tag:"Tag 4471. Route 9, back seat. Found 3 Nov."},
+  aid:{name:"a hearing aid", tag:"Tag 4502. Platform 2 bench. Found 19 Nov."},
+  drawing:{name:"a child's drawing", tag:"Tag 4519. Route 14, rolled under a seat. Found 27 Nov."},
+  keys:{name:"keys on a wooden fob", tag:"Tag 4533. Night bus N3. Found 2 Dec."},
+  topper:{name:"a cake topper", tag:"Tag 4540. Central Station, ticket hall. Found 6 Dec."}
+};
+
+function clock(){const h=Math.floor(S.t/60),m=S.t%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");}
+function left(){return DAWN-S.t;}
+function spend(m){S.t=Math.min(DAWN,S.t+m);}
+
+// ---------- render ----------
+function render(paras, choices){
+  const stage=document.getElementById("stage");
+  stage.classList.remove("fade"); void stage.offsetWidth; stage.classList.add("fade");
+  document.getElementById("clock").textContent=clock();
+  const tx=document.getElementById("text"); tx.innerHTML="";
+  paras.forEach(p=>{const el=document.createElement("p");
+    if(typeof p==="object"){el.className=p.c;el.textContent=p.t;} else el.textContent=p; tx.appendChild(el);});
+  const ch=document.getElementById("choices"); ch.innerHTML="";
+  choices.forEach(c=>{const b=document.createElement("button");
+    b.textContent=c.label;
+    if(c.cost){const s=document.createElement("span");s.className="cost";s.textContent=c.cost+" min";b.prepend(s);}
+    if(c.cost && c.cost>left()) b.disabled=true;
+    b.onclick=()=>{ if(c.cost) spend(c.cost); c.go(); window.scrollTo({top:0,behavior:"smooth"}); };
+    ch.appendChild(b);});
+  const sh=document.getElementById("shelf");
+  if(S.t>START){ sh.innerHTML="SHELF: "+Object.keys(ITEMS).map(k=>`<span class="${S.home[k]?'home':''}">${S.home[k]?'&#10003; ':''}${ITEMS[k].name}</span>`).join(""); }
+  else sh.innerHTML="";
+  const firstBtn=ch.querySelector("button:not([disabled])"); if(firstBtn) firstBtn.focus({preventScroll:true});
+}
+
+// ---------- scenes ----------
+function intro(){
+  render([
+    "The office is a long room under the station, painted the green of old hospitals. The radiator knocks like someone who has forgotten the password.",
+    "At six o'clock the van comes. Anything unclaimed after thirty days goes to auction, or to the skip, depending on Mr. Hale's mood and the price of scrap. Tonight five things have reached their thirtieth day.",
+    "You have the night shift, a kettle, a telephone that still has a cord, and a terminal that can search the transit card records if you are patient with it.",
+    {c:"note",t:"Examining an item takes time. Tracing an owner takes more. You will not be able to do everything. Nobody ever can."},
+    "There is also the envelope in your coat pocket. You have been carrying it for nine days. It is not on the shelf, so it is not your job."
+  ],[
+    {label:"Switch on the desk lamp and look at the shelf", go:shelf}
+  ]);
+}
+
+function shelf(){
+  if(left()<=0) return dawn();
+  const ps=[];
+  if(S.t===START) ps.push("Five brown tags, five brown strings. The objects sit on the metal shelf like patients in a waiting room who stopped expecting their names to be called.");
+  else ps.push(["The kettle clicks off somewhere behind you.","A train you cannot hear makes the cups tremble.","The radiator knocks twice and thinks better of a third.","Above you, the station is empty except for the cleaners and the pigeons."][Math.floor(S.t/37)%4]);
+  ps.push(`It is ${clock()}. The van comes in ${Math.floor(left()/60)} h ${left()%60} min.`);
+  const c=[];
+  for(const k in ITEMS){
+    if(S.home[k]) continue;
+    if(!S.seen[k]) c.push({label:`Examine ${ITEMS[k].name}`,cost:20,go:()=>examine(k)});
+    else if(!S.traced[k]) c.push({label:`Trace the owner of ${ITEMS[k].name}`,cost:60,go:()=>trace(k)});
+  }
+  if(!S.letterRead) c.push({label:"Take the envelope out of your pocket",cost:10,go:letter});
+  else if(!S.called.self) c.push({label:"Pick up the telephone and dial the number you know by heart",cost:30,go:selfCall});
+  c.push({label:"Sit down and wait for the van",go:dawn});
+  render(ps,c);
+}
+
+const EX = {
+  glove:[
+    "Red wool, hand-knitted, the thumb darned twice in a slightly different red. Whoever mended it did not own the right yarn and did not let that stop them.",
+    "Inside the cuff, stitched in white: a small letter M and a smaller number, 31.",
+    "One glove is a nuisance. Its partner is out there somewhere, keeping one hand warm and the other one honest."
+  ],
+  aid:[
+    "Behind-the-ear, beige, the battery door cracked and taped. A clinic's sticker on the case: an appointment card number, a date in October, a name smudged to two letters: R. O.",
+    "You hold it near your own ear and hear nothing, which is exactly what its owner has been hearing for a month.",
+    "Some things are lost. Some are put down on a bench because the world has been too loud for one more minute."
+  ],
+  drawing:[
+    "Crayon on the back of a pharmacy receipt. A bus, very long, with eleven windows and a face in every window. At the wheel, a large figure in a hat.",
+    "Under it, in the careful capitals of a child who has just learned that letters have to go in a line: FOR THE DRIVER OF THE 14 BECAUSE HE WAITED.",
+    "The receipt is for cough syrup, children's dose. It is dated the same day as the tag."
+  ],
+  keys:[
+    "Three keys on a fob carved into the shape of a fish. One mortice key, old and heavy. One small brass key, the kind that opens a letterbox. One new key, still bright, cut not long ago.",
+    "Burned into the fob with a hot nail: 'IF FOUND, I'M SORRY. — L.'",
+    "Not 'please return'. Not 'reward'. I'm sorry."
+  ],
+  topper:[
+    "Two small porcelain figures under a porcelain arch: two people in suits, holding hands. One figure's head has been glued back on, slightly crooked, so that it seems to be looking at the other with great attention.",
+    "Taped underneath: a florist's card. 'Forty years on Saturday. They said we'd never. — D & A.'",
+    "It was found on the sixth. Saturday was the seventh. You do the arithmetic and then wish you hadn't."
+  ]
+};
+
+function examine(k){
+  S.seen[k]=true;
+  render([{c:"note",t:ITEMS[k].tag}, ...EX[k]],[{label:"Back to the shelf",go:shelf}]);
+}
+
+function trace(k){
+  S.traced[k]=true;
+  const T = {
+    glove:()=>{
+      render([
+        "The card records for Route 9 on the third of November are a forest. You search for any card that rides Route 9 every day at the same time and then, from the fourth, stops.",
+        "One card does. A pensioner concession. Registered address: a care home on the hill. You call the night line.",
+        "A carer answers, sleepy and then not sleepy. Mrs. Mercer, yes. Room 31. She knits for everybody. She lost a glove and has been making a new one, but her hands are slow now and the wool is wrong and she will not let anyone buy her a pair.",
+        "'She keeps saying she can't go out until it matches,' the carer says. 'She hasn't been out since November.'"
+      ],[
+        {label:"Promise to bring the glove by on your way home",go:()=>{S.home.glove=true;after("You write MERCER, RM 31 on the tag and put the glove in your coat pocket, next to the envelope. It is warmer than the envelope.");}},
+      ]);
+    },
+    aid:()=>{
+      render([
+        "The clinic number on the case goes to an answering machine that has been taking messages since Friday. You try the transit records instead: Platform 2, the nineteenth, a bench. A card that taps in at 17:52 and never taps out.",
+        "Someone who sat down and did not get on a train.",
+        "The card is registered to an R. Okafor with an email address. Email, at this hour, is the gentlest thing you can do. You write: 'We have your hearing aid. It is safe. There is no charge. We are open until six, and after that it will be in the clinic's lost box, not the skip. I have made sure.'",
+        "You do not know if you have made sure. You telephone the clinic machine and leave a message, and then you take the hearing aid off the shelf entirely and put it in an envelope addressed to the clinic, which is technically not allowed."
+      ],[
+        {label:"Seal it. Technically is a big word for 3 a.m.",go:()=>{S.home.aid=true;after("At 04:12 a reply arrives, all lower case: 'thank you. i thought i had thrown it away on purpose. i hadn't decided yet. thank you for deciding for me.'");}}
+      ]);
+    },
+    drawing:()=>{
+      render([
+        "The drawing is not lost property in the usual sense. It was addressed. It simply never reached its addressee.",
+        "The duty roster for Route 14 on the twenty-seventh shows one driver on the afternoon run: K. Adeyemi. The roster also shows that he has not worked since the first. A note in the system: compassionate leave.",
+        "You cannot call a driver on compassionate leave at three in the morning to give him a child's drawing. You also cannot let a child's drawing go in a skip.",
+        "You find the depot's internal post tray, the one that goes out at seven."
+      ],[
+        {label:"Write a note and put the drawing in his pigeonhole",go:()=>{S.home.drawing=true;after("Your note says: 'This was left for you on the 27th. Someone noticed that you waited. — Night desk, Lost Property.' You almost add 'I'm sorry for your loss', and then do not, because you do not know what he lost, and the drawing is not about loss. It is about waiting.");}}
+      ]);
+    },
+    keys:()=>{
+      render([
+        "Night bus N3, the second of December. The card that tapped in nearest the seat where the keys were found belongs to an L. Varga, who has topped up every Friday for six years and then, the following week, did not.",
+        "There is a phone number on the account. It rings for a long time.",
+        "A woman answers. Not L. Varga, she says: L. is her brother. He moved out of the flat on the first of December. He was supposed to leave the keys with her, for the landlord. He said he had. She found out on Tuesday that he hadn't.",
+        "'The fob,' you say. 'There's something written on it.'",
+        "A pause like a held breath. 'Read it to me.'",
+        "You read it to her."
+      ],[
+        {label:"Ask whether she wants the keys",go:()=>{S.home.keys=true;after("'Yes,' she says, after a long time. 'Not for the landlord. For me.' She tells you he is fine, that he is in another city, that they have not spoken since October and that she will call him in the morning. 'Not about the keys,' she adds. 'About the fob.'");}}
+      ]);
+    },
+    topper:()=>{
+      render([
+        "Central Station ticket hall, the sixth, the busiest Friday of the year. No card records narrow it down. You try the florist on the card instead, which has a twenty-four-hour line because florists apparently know something about urgency that other businesses do not.",
+        "The night florist remembers the order: a cake for the seventh, collected on the sixth by a woman called Dorota, who had come in from the airport. The topper was a replacement; the original had been on their wedding cake, forty years ago, and had broken in a move.",
+        "'She was so worried about the head,' says the florist. 'She glued it herself. She said Anna would notice if it was crooked, and that Anna noticing was the whole point.'",
+        "You ask if the party happened. The florist does not know. The florist does have a phone number."
+      ],[
+        {label:"Call the number",go:()=>{S.home.topper=true;after("Dorota answers on the first ring, as if she had been expecting a call for two weeks. The party happened, she says. Anna laughed at the plain cake and said it looked like a cake for a funeral and then cried, and then they danced in the kitchen. 'I thought I lost the most important part,' she says. 'Turns out the most important part was the kitchen.' She will come for it on Monday. She wants to see if the head is still crooked.");}}
+      ]);
+    }
+  };
+  T[k]();
+}
+
+function after(text){
+  render([text],[{label:"Back to the shelf",go:shelf}]);
+}
+
+function letter(){
+  S.letterRead=true;
+  render([
+    "The envelope is the colour of a bus ticket. Your own handwriting on the front. Your father's address on it, and a first-class stamp that has gone up in price since you bought it.",
+    "Inside, a single page. You wrote it nine days ago, at this desk, on the night he was moved from the ward to the home on the hill. You have not posted it because posting it would mean it was finished, and you have not finished.",
+    "It is not on the shelf. Nobody has tagged it. Nobody is going to come for it at six."
+  ],[
+    {label:"Put it back in your pocket",go:shelf}
+  ]);
+}
+
+function selfCall(){
+  S.called.self=true;
+  const glove = S.home.glove;
+  const ps=[
+    "The number belongs to a nurses' station. You know the night nurse's voice before she says her name.",
+    "'He's asleep,' she says. 'He's comfortable. Do you want me to wake him?'",
+    "You say no. Then you say: could you tell him, in the morning, that I'll come by. That I've got something to bring him. That it isn't finished, but I'll read him what there is."
+  ];
+  if(glove) ps.push("'You're the one coming about Mrs. Mercer's glove too?' she says. 'Room 31? She's across the hall from him. They argue about the radio.' You had not known. The home on the hill. Of course it is the same home. The city only has one hill.");
+  ps.push("When you put the receiver down, the envelope is just an envelope again. It weighs what paper weighs.");
+  render(ps,[{label:"Back to the shelf",go:shelf}]);
+}
+
+function dawn(){
+  S.t=DAWN; document.getElementById("clock").textContent=clock();
+  const n=Object.keys(S.home).length;
+  const left=Object.keys(ITEMS).filter(k=>!S.home[k]).map(k=>ITEMS[k].name);
+  const ps=["At six the van backs down the ramp with its reversing alarm, the only bird that sings in this part of the station. Mr. Hale gets out, rubbing his hands, and looks at the shelf."];
+  if(n===0) ps.push("Five tags. Five things. He signs for them without reading the names, and they go into a plastic crate, the glove on top, as if it were waving.");
+  else if(n<5) ps.push(`He frowns at the gaps. 'Where's the rest?' You tell him: gone home. He looks at you the way people look at a clock that is running fast. Then he takes what is left (${left.join(", ")}) and puts it in the crate, and you make yourself watch.`);
+  else ps.push("The shelf is empty. He looks at it, then at you. 'All of them?' All of them, you say. He stands there for a moment, holding his clipboard like a man who has arrived at a party after everyone has gone home happy, and then he laughs, once, and goes to get a coffee.");
+  if(n>0 && n<5) ps.push({c:"quiet",t:"You could not do everything. Nobody ever can. That was the first thing anyone told you about this job, and it is still true, and it is still not a reason."});
+  if(S.called.self) ps.push("You walk up the hill in the blue morning with your hands in your pockets. In one pocket, an envelope. "+(S.home.glove?"In the other, a red glove, darned twice. You will deliver both to the same building, to two people who argue about the radio.":"In the other, nothing, and that is all right. You are carrying the one thing that was yours to carry."));
+  else if(S.letterRead) ps.push("You walk out into the blue morning. The envelope is still in your pocket. The post box on the corner opens at seven. You stand beside it for a while, which is not the same as posting it, but is closer than you have been.");
+  else ps.push("You walk out into the blue morning with your hands in your pockets. There is an envelope in one of them. You do not take it out. Some things stay lost because we keep them too close to find.");
+  ps.push({c:"note",t:`Shift log: ${n} of 5 returned. ${S.called.self?"1 personal call. ":""}Time on desk: 6 h 00 min.`});
+  render(ps,[{label:"Start the shift again",go:restart}]);
+}
+
+function restart(){
+  S.t=START; S.seen={}; S.traced={}; S.home={}; S.called={}; S.letterRead=false; intro();
+}
+
+intro();
+</script>
+</body>
+</html>
