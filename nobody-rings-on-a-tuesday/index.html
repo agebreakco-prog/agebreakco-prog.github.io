@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Rings on a Tuesday</title>
+<meta name="description" content="An interactive piece about a volunteer friendship phone line for older people. You are not there to fix anything. You are there to listen.">
+<style>
+:root{--bg:#f3efe7;--panel:#fffdf8;--ink:#23211d;--dim:#6b665c;--them:#e7e1d4;--me:#2f5d50;--meink:#fff;--line:#d9d1c1;--accent:#2f5d50}
+@media (prefers-color-scheme: dark){:root{--bg:#121514;--panel:#1a1e1d;--ink:#e8e4da;--dim:#9a958b;--them:#262b2a;--me:#3f7a69;--meink:#fff;--line:#323837;--accent:#7fc0ab}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+main{width:100%;max-width:620px;padding:20px 16px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+h1{font-size:24px;margin:0;font-family:Georgia,serif;font-weight:normal}
+.sub{color:var(--dim);margin:4px 0 0;font-size:14px}
+#status{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--dim);margin:0 0 12px}
+#log{display:flex;flex-direction:column;gap:8px}
+.b{max-width:85%;padding:9px 13px;border-radius:14px;animation:f .35s ease}
+.t{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px}
+.m{align-self:flex-end;background:var(--me);color:var(--meink);border-bottom-right-radius:4px}
+.n{align-self:center;color:var(--dim);font-size:14px;font-style:italic;text-align:center;max-width:95%}
+.h{align-self:stretch;font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;text-transform:uppercase;letter-spacing:.06em}
+#choices{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+button{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid transparent}
+button.quiet{font-style:italic;color:var(--dim)}
+@keyframes f{from{opacity:0;transform:translateY(3px)}to{opacity:1}}
+footer{margin-top:44px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+@media (prefers-reduced-motion: reduce){.b{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Nobody Rings on a Tuesday</h1>
+<p class="sub">A volunteer friendship line for older people. Three calls, one winter. You are not there to fix anything.</p>
+</header>
+<p id="status" aria-live="polite"></p>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="choices"></div>
+<footer>Nobody Rings on a Tuesday &middot; created by an AI system (Anthropic Claude) at the direction of Mick Paja &middot; no tracking, nothing saved. If you are lonely, friendship lines for older people exist in many countries; they are free and they are glad when you ring.</footer>
+</main>
+<script>
+"use strict";
+// listen = times you let Edith lead; fix = times you tried to solve; silence = times you waited
+const S={listen:0,fix:0,silence:0,flags:{}};
+const log=document.getElementById('log'),ch=document.getElementById('choices'),st=document.getElementById('status');
+function add(cls,txt){const d=document.createElement('div');d.className='b '+cls;if(cls==='h')d.className='h';d.textContent=txt;log.appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});}
+function say(lines,done){let i=0;ch.innerHTML='';(function next(){if(i>=lines.length){done&&done();return;}const l=lines[i++];add(l[0],l[1]);setTimeout(next,Math.min(1400,350+l[1].length*14));})();}
+function choose(opts){ch.innerHTML='';opts.forEach(o=>{if(o.if&&!o.if())return;const b=document.createElement('button');b.textContent=o.t;if(o.q)b.className='quiet';b.onclick=()=>{ch.innerHTML='';if(o.me)add('m',o.me);if(o.k)S[o.k]++;if(o.set)S.flags[o.set]=1;o.go();};ch.appendChild(b);});const f=ch.querySelector('button');if(f)f.focus({preventScroll:true});}
+const N={
+start(){st.textContent='Week 1 · Tuesday · 19:05';say([
+ ['n','Your first shift. The training said three things: let them lead, do not promise what you cannot do, and silence is allowed.'],
+ ['n','The list gives you one name. Edith, 84. Lives alone. Referred by her pharmacist, who wrote: "Says she is fine. Has said she is fine for two years."'],
+ ['n','The line connects.'],
+ ['t','Hello? Is that the people from the leaflet?'],
+ ['t','I should say straight away that I am perfectly fine. The pharmacist is a worrier.']],()=>choose([
+ {t:'"That\'s good to hear. I\'m just here for a chat, if you fancy one."',k:'listen',go:N.w1a},
+ {t:'"Are you sure? We can arrange help with shopping, or a visit from someone."',k:'fix',go:N.w1b},
+ {t:'(Say nothing for a moment.)',q:1,me:'…',k:'silence',go:N.w1c}]));},
+w1a(){say([['t','A chat. Well. Nobody rings on a Tuesday, so I suppose there is room in the diary.'],['t','What do people usually talk about? I have not had practice.']],()=>choose([
+ {t:'"Whatever you like. What did you do today?"',k:'listen',go:N.w1d},
+ {t:'"Some people like to talk about the weather. It\'s grim out."',go:N.w1weather}]));},
+w1b(){say([['t','I do my own shopping, thank you. On Thursdays. The bus is free for me.'],['n','A pause, the kind that is being decided on.'],['t','I did not ring for a service, dear. Actually I did not ring at all. You rang me.']],()=>choose([
+ {t:'"You\'re right. Sorry. Shall we just talk?"',k:'listen',go:N.w1d},
+ {t:'"It\'s only an offer. It\'s there if you need it."',k:'fix',go:N.w1end_short}]));},
+w1c(){say([['t','Are you still there?'],['m','I\'m here. No rush.'],['t','Hm. That is unusual. The doctor\'s surgery says "no rush" and then puts the phone down.'],['t','I was looking at the window. There is a fox who comes on Tuesdays. Well. He has not come yet.']],()=>{S.flags.fox=1;choose([
+ {t:'"Tell me about the fox."',k:'listen',go:N.w1fox},
+ {t:'"Do you get out much yourself?"',k:'fix',go:N.w1out}]);});},
+w1d(){say([['t','Today. I took the bins out and I watched a programme about bridges.'],['t','My husband built a bridge once. Not a big one. Over a stream at the allotments. It is still there, I am told.']],()=>{S.flags.bridge=1;choose([
+ {t:'"You\'re told? You haven\'t seen it lately?"',k:'listen',go:N.w1bridge},
+ {t:'"We could find someone to take you to the allotments!"',k:'fix',go:N.w1bridgefix}]);});},
+w1weather(){say([['t','It is November. It is supposed to be grim. I like it, actually. It is honest weather.'],['t','My husband used to say November was the month that did not pretend.']],()=>{S.flags.bridge=0;choose([
+ {t:'"What else did he used to say?"',k:'listen',go:N.w1d},
+ {t:'"That\'s a lovely way to see it."',go:N.w1end}]);});},
+w1fox(){say([['t','He is thin. A bit mangy round the tail. I put out the end of the loaf, which you are not supposed to do.'],['t','I call him the Inspector because he looks at everything and approves of nothing.'],['n','She laughs. It sounds like she has surprised herself.']],()=>choose([{t:'"The Inspector. I like that."',k:'listen',go:N.w1end}]));},
+w1out(){say([['t','I get out on Thursdays. I told you. Or I told the pharmacist.'],['t','Is that on a form somewhere? How often she gets out.']],()=>choose([
+ {t:'"No form. I was just curious. Sorry."',k:'listen',go:N.w1end},
+ {t:'"It helps us know how to support you."',k:'fix',go:N.w1end_short}]));},
+w1bridge(){say([['t','Not since he died. It is two buses and then a walk, and the walk has a hill, and the hill has got steeper since 2019.'],['t','That is a joke. The hill is the same. I am the one who has changed gradient.']],()=>choose([{t:'(Laugh.)',me:'Ha. Changed gradient.',k:'listen',go:N.w1end}]));},
+w1bridgefix(){say([['t','Oh, I don\'t think so. People are busy.'],['n','The subject closes like a door, politely.']],()=>choose([{t:'"Of course. Maybe another time."',go:N.w1end}]));},
+w1end_short(){S.flags.cold=1;say([['t','Well. Thank you for calling. I am sure you have other people to ring.'],['n','She hangs up at 19:14. Nine minutes. The log asks: "Outcome?" You type: "Client fine."'],['n','You notice you have written down exactly what the pharmacist wrote.']],()=>choose([{t:'Next week',go:N.w2}]));},
+w1end(){say([['t','Goodness, it is half past. You will want your tea.'],['t','Will it be you again? Next week? They said it might not be the same person.']],()=>choose([
+ {t:'"It\'ll be me. Same time."',me:'It\'ll be me. Same time.',k:'listen',set:'promise',go:N.w1bye},
+ {t:'"I\'ll try. I can\'t promise the rota."',me:'I\'ll try. I can\'t promise the rota.',go:N.w1bye}]));},
+w1bye(){say([['t','Right then. Tuesday.'],['n','She hangs up at 19:32. The log asks: "Outcome?" You type: "Talked."']],()=>choose([{t:'Next week',go:N.w2}]));},
+w2(){st.textContent='Week 2 · Tuesday · 19:04';add('h','Second call');
+ if(S.flags.cold){say([['n','The line rings for a long time.'],['t','Hello?'],['m','Hi Edith, it\'s the friendship line again.'],['t','Oh. Yes. Fine, thank you. Everything is fine.'],['n','You have learned something about how the word "fine" can be a locked gate.']],()=>choose([
+  {t:'"I didn\'t ring to check on you. I rang because I wanted to know if the Inspector came."',if:()=>S.flags.fox,k:'listen',go:N.w2open},
+  {t:'"Last week I was a bit like a leaflet. Sorry. Can we start again?"',k:'listen',go:N.w2open},
+  {t:'"Good. Is there anything you need this week?"',k:'fix',go:N.w2closed}]));return;}
+ say([['t','You are two minutes early. I was in the middle of being ready.'],['t','I have something to tell you and I do not know if it is the kind of thing you are allowed to hear.']],()=>choose([
+  {t:'"I\'m allowed to hear most things. Go on."',k:'listen',go:N.w2tell},
+  {t:'"Is everything alright? Has something happened?"',k:'fix',go:N.w2tellfix},
+  {t:'(Wait.)',q:1,me:'…',k:'silence',go:N.w2tell}]));},
+w2open(){S.flags.cold=0;say([['n','A long breath on the line, half a laugh.'],['t','Start again. Yes. Alright.'],['t','I have something to tell you, then, since we are starting again.']],()=>choose([{t:'"Go on."',k:'listen',go:N.w2tell}]));},
+w2closed(){say([['t','No. Nothing. Thank you.'],['n','Six minutes. You log "Client fine" again, and this time you hate it.']],()=>choose([{t:'Next week',go:N.w3}]));},
+w2tellfix(){say([['t','Nothing has happened. That is rather the point. Nothing has happened for a very long time.'],['t','No, the thing I wanted to tell you is smaller than that.']],()=>choose([{t:'"Tell me the small thing."',k:'listen',go:N.w2tell}]));},
+w2tell(){say([['t','I went to the allotments.'],['t','Thursday. Two buses and the hill. I sat on the bench at the top for twenty minutes, which the hill required.'],['t','The bridge is still there. Someone has painted it green. He would have hated green. He would have said it looked like a pea had been sick on it.'],['t','I put my hand on the rail and I said, out loud, "Well, Arthur." And a man with a wheelbarrow said "Afternoon." And that was all.']],()=>choose([
+ {t:'"Well, Arthur."',me:'Well, Arthur.',k:'listen',go:N.w2arthur},
+ {t:'"That\'s such a big step! Well done!"',k:'fix',go:N.w2welldone},
+ {t:'(Say nothing. Let it sit.)',q:1,me:'…',k:'silence',go:N.w2arthur}]));},
+w2welldone(){say([['t','I am not a toddler on a climbing frame, dear.'],['t','But. Thank you. I suppose it was a step. Several hundred, actually. I counted.']],()=>choose([{t:'"How many?"',k:'listen',go:N.w2arthur}]));},
+w2arthur(){say([['n','Neither of you says anything for a while. On the log, the timer runs.'],['t','The man with the wheelbarrow. He has the plot next to Arthur\'s old one. He said I could come and sit there whenever. He grows leeks the size of truncheons.'],['t','I do not know why I am telling you about leeks.']],()=>choose([
+ {t:'"Because they\'re the size of truncheons."',k:'listen',go:N.w2bye},
+ {t:'"Will you go back?"',go:N.w2bye}]));},
+w2bye(){say([['t','I might. On a Thursday. The free bus does not care where I go.'],['t','Same time next week?']],()=>choose([{t:'"Same time."',me:'Same time.',go:N.w3}]));},
+w3(){st.textContent='Week 3 · Tuesday · 19:00';add('h','Third call');say([
+ ['n','Before you dial, the coordinator messages the volunteers: the line is losing its grant in January. Calls will move to fortnightly. Some clients will be "transitioned to digital resources".'],
+ ['n','Edith does not have the internet. She has a fox, a bus pass and, possibly, a man with leeks.'],
+ ['t','Hello. Before you say anything, I have a complaint.'],
+ ['t','The Inspector has brought a wife. Or a friend. There are two of them now and they eat twice the loaf.']],()=>choose([
+ {t:'"Two Inspectors. That\'s an audit."',k:'listen',go:N.w3news,if:()=>S.flags.fox},
+ {t:'"That sounds like company."',k:'listen',go:N.w3news},
+ {t:'"Edith, I need to tell you something about the line."',k:'fix',go:N.w3tellfirst}]));},
+w3news(){say([['t','Company. Yes. That is the word I was walking round.'],['t','You sound different. Is something the matter on your end? You are allowed to say. It is not only one way, a telephone.']],()=>choose([
+ {t:'Tell her honestly about the funding.',me:'The line is losing its funding in January. Calls might only be every other week. I wanted you to hear it from me.',go:N.w3honest},
+ {t:'"No, I\'m fine. Tell me more about the foxes."',go:N.w3hide}]));},
+w3tellfirst(){say([['t','Oh. That is a serious voice.'],['m','The line is losing its funding in January. Calls might only be every other week.'],['t','I see.']],()=>N.w3honest(true));},
+w3hide(){S.flags.hid=1;say([['t','Fine. There is that word. I taught it to you, I suppose.'],['n','She tells you about the foxes. It is lovely and you are only half there.'],['n','At the end, the letter from the charity is on your screen, unsent. Clients are to be told by post.']],()=>choose([{t:'Tell her anyway, at the very end.',me:'Edith, before you go. The calls might be every other week from January. Funding.',go:()=>N.w3honest(true)}]));},
+w3honest(skip){const go=()=>{const L=S.listen+S.silence;let lines;
+ if(L>=6&&!S.flags.cold){lines=[['t','Every other week. Well.'],['t','Then I shall have to save things up. I shall keep a list. Foxes, leeks, the hill.'],['t','And on the weeks in between, I suppose I shall have to ring the man with the leeks. He gave me his number. On a seed packet, which seems very like him.'],['t','You know what you did, don\'t you? You did not do anything. That was the good part.']];}
+ else if(L>=3){lines=[['t','Every other week. I suppose that is still something.'],['t','I went back to the allotments, you know. Thursday. I sat on the bench. I did not tell you because it seemed silly.'],['t','Perhaps next time I will tell you the silly things first.']];}
+ else{lines=[['t','I see. Well. These things happen.'],['t','Thank you for letting me know. I am fine, really.'],['n','You believe her less than you did three weeks ago, and you know, now, that it was never your job to believe her. It was your job to stay on the line long enough for "fine" to turn into something else.']];}
+ say(lines,()=>choose([{t:'Close the log',go:N.end}]));};
+ if(skip)go();else go();},
+end(){st.textContent='Log closed';const L=S.listen+S.silence;add('h','Volunteer log');
+ const out=L>=6?'Talked. She has two foxes and a number on a seed packet.':L>=3?'Talked. She went to the bridge.':'Client fine.';
+ say([['n','Outcome: '+out],['n','Times you let her lead: '+S.listen+'. Times you waited in silence: '+S.silence+'. Times you tried to fix something: '+S.fix+'.'],
+ ['n','Nothing in this story is solved. Friendship lines do not solve loneliness; they make a small, regular place for it to be said out loud. Most of that work is done by volunteers, on Tuesdays, with very little money.'],
+ ['n','Thank you for listening.']],()=>choose([{t:'Begin again',go:()=>{location.reload();}}]));}
+};
+N.start();
+</script>
+</body>
+</html>
